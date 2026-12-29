@@ -1,0 +1,67 @@
+{
+  "operationId": "createDisputeDecision",
+  "method": "POST",
+  "path": "/v1/disputes/690464b6-cd06-4330-bb9a-5bead3848f21/decisions",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:58872",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "idempotency-key": "key-mv99qs5o-mlqsui",
+      "content-type": "application/json",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate",
+      "content-length": "62"
+    },
+    "body": {
+      "decision": "refund",
+      "reason": "The item was not as described"
+    }
+  },
+  "status": 201,
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "location": "/v1/disputes/690464b6-cd06-4330-bb9a-5bead3848f21"
+    },
+    "body": {
+      "dispute_id": "690464b6-cd06-4330-bb9a-5bead3848f21",
+      "order_id": "1d366132-67c2-4570-b098-fdda11b3b348",
+      "customer_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+      "seller_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+      "status": "refunded",
+      "history": [
+        {
+          "at": "2026-10-10T08:20:24.144Z",
+          "event": "order paid"
+        },
+        {
+          "at": "2026-10-10T08:20:24.144Z",
+          "event": "payment confirmed"
+        },
+        {
+          "at": "2026-10-15T08:20:24.172Z",
+          "event": "customer asked to return the order: The item does not fit"
+        },
+        {
+          "at": "2026-10-15T08:20:24.179Z",
+          "event": "seller declined the request: The item was as described"
+        },
+        {
+          "at": "2026-10-15T08:20:24.234Z",
+          "event": "refund issued"
+        }
+      ],
+      "opened_at": "2026-10-15T08:20:24.179Z",
+      "refund_amount_minor": 5000,
+      "decision_reason": "The item was not as described",
+      "decided_at": "2026-10-15T08:20:24.234Z"
+    }
+  },
+  "recorded_from": "returns-and-disputes-service",
+  "environment": "local-stand-in"
+}

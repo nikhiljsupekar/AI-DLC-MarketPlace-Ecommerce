@@ -1,0 +1,130 @@
+{
+  "service": "audit-and-insight-service",
+  "level": "contract",
+  "environment": "local-stand-in",
+  "command": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:49:07",
+  "finished": "2026-10-15T13:49:08",
+  "tool": "recording-proxy",
+  "passed": 9,
+  "failed": 0,
+  "skipped": 4,
+  "cases": [
+    {
+      "id": "TC-01-13",
+      "name": "TC-01-13 TC-04-130 Audit and Insight Service works with its real dependencies on dev: a decision becomes an audit entry ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-130",
+      "name": "TC-01-13 TC-04-130 Audit and Insight Service works with its real dependencies on dev: a decision becomes an audit entry ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-73",
+      "name": "TC-01-73 TC-02-166 Audit and Insight Service: retain the log of operator decisions for 12 months",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-166",
+      "name": "TC-01-73 TC-02-166 Audit and Insight Service: retain the log of operator decisions for 12 months",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-31",
+      "name": "TC-02-31 Audit and Insight Service handles listAuditEntries on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-32",
+      "name": "TC-02-32 Audit and Insight Service refuses listAuditEntries without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-33",
+      "name": "TC-02-33 Audit and Insight Service handles getTradeFigures on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-34",
+      "name": "TC-02-34 Audit and Insight Service refuses getTradeFigures without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-70",
+      "name": "TC-02-70 A decision is refused when the audit store is unavailable",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-02-77",
+      "name": "TC-02-77 A period without trade shows zero counts",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-78",
+      "name": "TC-02-78 A period of 12 months is accepted: the figures of each of the last 12 months are returned",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-80",
+      "name": "TC-02-80 API Entry refuses a call with an invalid or expired token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-116",
+      "name": "TC-02-116 Event Bus redelivers an event when a subscriber fails and a repeat changes nothing",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-02-118",
+      "name": "TC-02-118 Image Store refuses an upload without a signed link",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-02-125",
+      "name": "TC-02-125 Marketplace Store keeps documents separated by owner",
+      "status": "skipped"
+    }
+  ],
+  "target": "local stand-in",
+  "evidence": "real-run",
+  "exchanges": 29,
+  "operations": {
+    "listAuditEntries": {
+      "method": "GET",
+      "path": "/v1/audit-entries",
+      "exchanges": 9,
+      "statuses": [
+        200,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": []
+    },
+    "getTradeFigures": {
+      "method": "GET",
+      "path": "/v1/trade-figures/{period}",
+      "exchanges": 17,
+      "statuses": [
+        200,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-20"
+      ]
+    }
+  },
+  "violations": [
+    "POST /internal/v1/audit-entries -> 201: POST /internal/v1/audit-entries matches no operation of the OpenAPI documents",
+    "POST /internal/v1/audit-entries -> 201: POST /internal/v1/audit-entries matches no operation of the OpenAPI documents",
+    "POST /internal/v1/audit-entries -> 201: POST /internal/v1/audit-entries matches no operation of the OpenAPI documents"
+  ],
+  "fixtures": [
+    "qa/e2e/fixtures/recorded/listAuditEntries.json",
+    "qa/e2e/fixtures/recorded/getTradeFigures.json"
+  ]
+}

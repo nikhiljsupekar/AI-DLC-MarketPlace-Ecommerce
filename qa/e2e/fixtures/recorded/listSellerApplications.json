@@ -1,0 +1,58 @@
+{
+  "operationId": "listSellerApplications",
+  "method": "GET",
+  "path": "/v1/seller-applications",
+  "query": "page_size=100",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:62333",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "application_id": "9cb6172c-b543-40ba-988b-55e43fa57016",
+          "account_id": "2c96fd1e-1559-438a-bbd8-9110520c82dd",
+          "seller_name": "Shop s-mv99p2dd-4kl4ui",
+          "contact_email": "5d9dcd63-2f36-4b92-8669-78a343b21d28@example.test",
+          "status": "pending",
+          "expected_decision_days": 3,
+          "submitted_at": "2026-10-15T08:19:04.150Z"
+        },
+        {
+          "application_id": "cf0457ad-f150-4a9d-9ae1-20113a428a08",
+          "account_id": "ff57a358-d7b7-47a4-961e-be44199f6c5f",
+          "seller_name": "Shop s-mv99p2fi-x9iton",
+          "contact_email": "246ce32e-a33a-4d2b-a0cb-123e23ae4f5e@example.test",
+          "status": "pending",
+          "expected_decision_days": 3,
+          "submitted_at": "2026-10-15T08:19:04.228Z"
+        },
+        {
+          "application_id": "0f34025a-5733-4702-8a64-c6328daee81a",
+          "account_id": "f5ce7951-52ee-4c15-9dc5-f998bc1a7e3b",
+          "seller_name": "Shop s-mv99p2ir-rybpi3",
+          "contact_email": "7f2d76e6-0382-4a3d-809c-53fc62af8985@example.test",
+          "status": "pending",
+          "expected_decision_days": 3,
+          "submitted_at": "2026-10-15T08:19:04.338Z"
+        }
+      ]
+    }
+  },
+  "recorded_from": "account-and-seller-service",
+  "environment": "local-stand-in"
+}

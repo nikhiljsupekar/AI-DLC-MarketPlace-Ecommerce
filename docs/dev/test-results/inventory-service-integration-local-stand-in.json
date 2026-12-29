@@ -1,0 +1,62 @@
+{
+  "service": "inventory-service",
+  "level": "integration",
+  "environment": "local-stand-in",
+  "command": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:41:46",
+  "finished": "2026-10-15T13:41:47",
+  "tool": "tap",
+  "passed": 5,
+  "failed": 0,
+  "skipped": 3,
+  "cases": [
+    {
+      "id": "TC-01-30",
+      "name": "TC-01-30 TC-02-124 Inventory Service works with its real dependencies on dev: a stock change is stored and the availabil",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-124",
+      "name": "TC-01-30 TC-02-124 Inventory Service works with its real dependencies on dev: a stock change is stored and the availabil",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-88",
+      "name": "TC-03-88 Only one of 100 simultaneous orders for the last unit succeeds",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-23",
+      "name": "TC-04-23 Inventory Service handles getStock on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-24",
+      "name": "TC-04-24 Inventory Service refuses getStock without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-25",
+      "name": "TC-04-25 Inventory Service handles updateStock on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-26",
+      "name": "TC-04-26 Inventory Service refuses updateStock without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-100",
+      "name": "TC-04-100 Stock of zero blocks ordering",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-101",
+      "name": "TC-04-101 Stock is never set below the reserved units",
+      "status": "skipped"
+    }
+  ],
+  "target": "http://localhost:8110",
+  "evidence": "real-run"
+}

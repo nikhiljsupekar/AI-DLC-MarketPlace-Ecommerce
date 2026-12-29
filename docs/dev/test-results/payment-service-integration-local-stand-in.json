@@ -1,0 +1,72 @@
+{
+  "service": "payment-service",
+  "level": "integration",
+  "environment": "local-stand-in",
+  "command": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:41:56",
+  "finished": "2026-10-15T13:41:56",
+  "tool": "tap",
+  "passed": 8,
+  "failed": 0,
+  "skipped": 2,
+  "cases": [
+    {
+      "id": "TC-01-52",
+      "name": "TC-01-52 TC-04-184 Payment Service works with its real dependencies on dev: a payment starts on the hosted page and a si",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-184",
+      "name": "TC-01-52 TC-04-184 Payment Service works with its real dependencies on dev: a payment starts on the hosted page and a si",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-75",
+      "name": "TC-02-75 A failed refund keeps the decision and marks the refund pending repair",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-03-27",
+      "name": "TC-03-27 Payment Service handles getPayment on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-28",
+      "name": "TC-03-28 Payment Service refuses getPayment without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-29",
+      "name": "TC-03-29 Payment Service handles confirmPayment on dev: the signed notification is accepted once",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-84",
+      "name": "TC-03-84 A signed confirmation creates the order and turns reservations into sales",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-03-85",
+      "name": "TC-03-85 A confirmation with a wrong signature is rejected",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-86",
+      "name": "TC-03-86 A repeated confirmation records no second payment",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-89",
+      "name": "TC-03-89 No card data appears in requests, responses, stored records or logs",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-179",
+      "name": "TC-03-179 Payment Service: keeps card numbers out of its own storage by using the payment provider hosted entry",
+      "status": "passed"
+    }
+  ],
+  "target": "http://localhost:8110",
+  "evidence": "real-run"
+}

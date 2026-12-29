@@ -1,0 +1,14 @@
+{
+  "name": "infra-event-bus",
+  "kind": "infrastructure",
+  "service": "event-bus",
+  "environments": [
+    "dev",
+    "test",
+    "perf",
+    "stage",
+    "prod"
+  ],
+  "cloud": "GCP",
+  "tool": "Terraform"
+}

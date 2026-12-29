@@ -1,0 +1,17 @@
+# Success Measures: E-commerce Marketplace
+
+Discovery lineage: step 11 of 14 | Upstream: outcome-statement.md, mvp-scope.md, product-strategy.md | Date: 2026-10-08
+
+Targets are ASSUMPTION-based defaults for a new marketplace with no baseline and no supplied data; the product owner sets the final values (decision D9 and gap G2). Every baseline is "no baseline" because the marketplace does not exist yet. Collecting each baseline is a launch task in the launch plan.
+
+## Measures
+| ID | Measure | Category | Goal | Signal | Metric | Baseline | Target | Data source | Owner | Type |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MS-1 | Completed orders per month, and the share of customers who place a second order within 60 days | Outcome | Customers and sellers trade on the marketplace and return | Orders paid and not cancelled, and repeat orders by the same customer | Orders per month; percent of customers with a second order within 60 days | no baseline: collect by pilot week 1 | 1000 orders per month and 25% repeat within 60 days by month 6 after pilot start | Order records in the product event log | Product Manager | lagging |
+| MS-2 | Sellers who publish at least 5 products within 30 days of approval | Adoption | Sellers list goods in one shared place | Approved seller publishes listings | Percent of approved sellers with 5 or more published listings | no baseline: collect by pilot week 1 | 60% of approved sellers within 30 days | Listing records in the product event log | Product Manager | leading |
+| MS-3 | Time for a seller to publish a first product | Task success | Listing is a short guided task (AS-5) | First listing published after approval | Median minutes from starting a listing to publishing it | no baseline: collect in prototype test by 2027-01-31 | 10 minutes or less | Prototype test, then event log | Product Manager | leading |
+| MS-4 | Customers who complete an order in one visit | Task success | Customers go from first visit to order in one visit (AS-6) | Order placed in the same session as the first product view | Percent of sessions that reach checkout and end in an order | no baseline: collect by pilot week 1 | 2% of sessions and 6 of 8 test customers under 5 minutes | Product event log and prototype test | Product Manager | leading |
+| MS-5 | Orders shipped within 3 working days | Task success | Sellers ship reliably (AS-4) | Order marked shipped after payment | Percent of paid orders shipped within 3 working days | no baseline: collect by pilot week 2 | 90% | Order records in the product event log | Marketplace operator | leading |
+| MS-6 | Customers who return in week 4 after their first order | Retention | Customers come back | Customer active in week 4 after the first order | Percent of a customer cohort | no baseline: collect by pilot week 5 | 20% | Product event log | Product Manager | lagging |
+| MS-7 | Customer satisfaction with delivered orders | Happiness | Buyers trust what they buy | Rating of 4 or 5 on delivered orders | Percent of rated orders with 4 or 5 | no baseline: collect by pilot week 3 | 80% of rated orders | Ratings saved by the rating story | Marketplace operator | lagging |
+| MS-8 | Disputes per 100 orders | Engagement | Trade is safe and problems are rare | Dispute opened on an order | Disputes per 100 completed orders | no baseline: collect by pilot week 3 | 3 or fewer | Dispute records in the product event log | Marketplace operator | lagging |

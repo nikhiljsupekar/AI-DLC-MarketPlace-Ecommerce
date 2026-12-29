@@ -1,0 +1,31 @@
+name: qa-coverage-audit-and-insight-service
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/audit-and-insight-service/**'
+      - 'qa/coverage/plan.json'
+      - '.github/workflows/qa-coverage-audit-and-insight-service.yml'
+  pull_request:
+    paths:
+      - 'backend/audit-and-insight-service/**'
+      - 'qa/coverage/plan.json'
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+        working-directory: backend/audit-and-insight-service
+      - run: mkdir -p coverage
+        working-directory: backend/audit-and-insight-service
+      - run: node --test --experimental-test-coverage --test-coverage-include="src/**" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info "tests/unit/**/*.test.mjs"
+        working-directory: backend/audit-and-insight-service

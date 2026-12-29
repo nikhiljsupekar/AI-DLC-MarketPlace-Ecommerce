@@ -1,0 +1,348 @@
+{
+  "service": "account-and-seller-service",
+  "level": "contract",
+  "environment": "local-stand-in",
+  "command": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:49:03",
+  "finished": "2026-10-15T13:49:06",
+  "tool": "recording-proxy",
+  "passed": 24,
+  "failed": 0,
+  "skipped": 7,
+  "cases": [
+    {
+      "id": "TC-01-23",
+      "name": "TC-01-23 TC-02-115 Event Bus delivers a published event to every subscriber",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-02-115",
+      "name": "TC-01-23 TC-02-115 Event Bus delivers a published event to every subscriber",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-01-24",
+      "name": "TC-01-24 Event Bus redelivers an event when a subscriber fails and a repeat changes nothing",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-01-31",
+      "name": "TC-01-31 Marketplace Store keeps documents separated by owner",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-32",
+      "name": "TC-01-32 Marketplace Store rolls back a change when a write fails: neither document changes",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-02-01",
+      "name": "TC-02-01 Account and Seller Service handles getSellerApplication on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-02",
+      "name": "TC-02-02 Account and Seller Service refuses getSellerApplication without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-03",
+      "name": "TC-02-03 Account and Seller Service handles listSellerApplications on dev: pending first",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-04",
+      "name": "TC-02-04 Account and Seller Service refuses listSellerApplications without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-05",
+      "name": "TC-02-05 Account and Seller Service handles createSellerApplicationDecision on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-06",
+      "name": "TC-02-06 Account and Seller Service refuses createSellerApplicationDecision without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-07",
+      "name": "TC-02-07 createSellerApplicationDecision refuses a reason of 9 characters and accepts 10; the accepted action writes one",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-68",
+      "name": "TC-02-68 A caller without the operator role cannot decide an application",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-71",
+      "name": "TC-02-71 Approval grants the seller role so the seller can publish",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-02-82",
+      "name": "TC-02-82 API Entry applies the rate limit with a retry hint",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-117",
+      "name": "TC-02-117 Image Store accepts an upload on a signed link and refuses it after the link expires",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-02-165",
+      "name": "TC-02-165 Account and Seller Service: refuse an operator action without a reason",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-01",
+      "name": "TC-03-01 TC-04-01 Account and Seller Service handles createAccount on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-01",
+      "name": "TC-03-01 TC-04-01 Account and Seller Service handles createAccount on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-02",
+      "name": "TC-03-02 Account and Seller Service handles confirmEmailVerification on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-03",
+      "name": "TC-03-03 TC-04-02 Account and Seller Service handles getAccount on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-02",
+      "name": "TC-03-03 TC-04-02 Account and Seller Service handles getAccount on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-04",
+      "name": "TC-03-04 TC-04-03 Account and Seller Service refuses getAccount without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-03",
+      "name": "TC-03-04 TC-04-03 Account and Seller Service refuses getAccount without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-05",
+      "name": "TC-03-05 Account and Seller Service handles deleteAccount on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-06",
+      "name": "TC-03-06 Account and Seller Service refuses deleteAccount without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-80",
+      "name": "TC-03-80 Registering with an email that already exists is refused",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-115",
+      "name": "TC-03-115 TC-04-156 Identity Service issues a token with role claims and an expiry time",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-156",
+      "name": "TC-03-115 TC-04-156 Identity Service issues a token with role claims and an expiry time",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-03-116",
+      "name": "TC-03-116 TC-04-157 Identity Service refuses a registration for an existing email and a sign-in before verification",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-157",
+      "name": "TC-03-116 TC-04-157 Identity Service refuses a registration for an existing email and a sign-in before verification",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-03-184",
+      "name": "TC-03-184 Account and Seller Service: delete the personal data of a customer within 30 days of a verified request",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-04",
+      "name": "TC-04-04 Account and Seller Service handles createSellerApplication on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-05",
+      "name": "TC-04-05 Account and Seller Service refuses createSellerApplication without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-06",
+      "name": "TC-04-06 Account and Seller Service handles getSellerApplication on dev for the applicant",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-07",
+      "name": "TC-04-07 Account and Seller Service refuses getSellerApplication without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-88",
+      "name": "TC-04-88 Account and Seller Service stores the application pending with the payout details encrypted",
+      "status": "passed"
+    }
+  ],
+  "target": "local stand-in",
+  "evidence": "real-run",
+  "exchanges": 1118,
+  "operations": {
+    "createAccount": {
+      "method": "POST",
+      "path": "/v1/accounts",
+      "exchanges": 20,
+      "statuses": [
+        201,
+        409
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-05"
+      ]
+    },
+    "confirmEmailVerification": {
+      "method": "POST",
+      "path": "/v1/accounts/{account_id}/email-verifications",
+      "exchanges": 18,
+      "statuses": [
+        201,
+        400
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-05"
+      ]
+    },
+    "getAccount": {
+      "method": "GET",
+      "path": "/v1/accounts/{account_id}",
+      "exchanges": 8,
+      "statuses": [
+        200,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-05"
+      ]
+    },
+    "deleteAccount": {
+      "method": "DELETE",
+      "path": "/v1/accounts/{account_id}",
+      "exchanges": 4,
+      "statuses": [
+        202,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": []
+    },
+    "createSellerApplication": {
+      "method": "POST",
+      "path": "/v1/seller-applications",
+      "exchanges": 16,
+      "statuses": [
+        201,
+        409,
+        403,
+        401,
+        400
+      ],
+      "violations": [
+        "createSellerApplication POST /v1/seller-applications -> 400: request $.accepted_seller_terms: False is not one of [True]"
+      ],
+      "screens": [
+        "SCR-10"
+      ]
+    },
+    "listSellerApplications": {
+      "method": "GET",
+      "path": "/v1/seller-applications",
+      "exchanges": 1023,
+      "statuses": [
+        200,
+        403,
+        401,
+        429
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-17"
+      ]
+    },
+    "getSellerApplication": {
+      "method": "GET",
+      "path": "/v1/seller-applications/{application_id}",
+      "exchanges": 10,
+      "statuses": [
+        200,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-10",
+        "SCR-17"
+      ]
+    },
+    "createSellerApplicationDecision": {
+      "method": "POST",
+      "path": "/v1/seller-applications/{application_id}/decisions",
+      "exchanges": 11,
+      "statuses": [
+        201,
+        403,
+        401,
+        400
+      ],
+      "violations": [
+        "createSellerApplicationDecision POST /v1/seller-applications/61b8eeca-4ce4-40cf-a863-2bb93fb66220/decisions -> 400: request $.reason: shorter than minLength 10",
+        "createSellerApplicationDecision POST /v1/seller-applications/31fbd970-e7be-4dda-b157-e7799dc9cc7b/decisions -> 400: request $: required property 'reason' is missing",
+        "createSellerApplicationDecision POST /v1/seller-applications/31fbd970-e7be-4dda-b157-e7799dc9cc7b/decisions -> 400: request $.reason: shorter than minLength 10"
+      ],
+      "screens": [
+        "SCR-17"
+      ]
+    }
+  },
+  "violations": [
+    "PUT /__seed/accounts/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1 -> 204: PUT /__seed/accounts/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1 matches no operation of the OpenAPI documents",
+    "PUT /__seed/accounts/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2 -> 204: PUT /__seed/accounts/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2 matches no operation of the OpenAPI documents",
+    "PUT /__seed/accounts/bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1 -> 204: PUT /__seed/accounts/bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1 matches no operation of the OpenAPI documents",
+    "PUT /__seed/accounts/bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2 -> 204: PUT /__seed/accounts/bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2 matches no operation of the OpenAPI documents",
+    "PUT /__seed/accounts/cccccccc-cccc-4ccc-8ccc-ccccccccccc1 -> 204: PUT /__seed/accounts/cccccccc-cccc-4ccc-8ccc-ccccccccccc1 matches no operation of the OpenAPI documents",
+    "createSellerApplicationDecision POST /v1/seller-applications/61b8eeca-4ce4-40cf-a863-2bb93fb66220/decisions -> 400: request $.reason: shorter than minLength 10",
+    "GET /v1/audit-entries -> 404: GET /v1/audit-entries matches no operation of the OpenAPI documents",
+    "createSellerApplicationDecision POST /v1/seller-applications/31fbd970-e7be-4dda-b157-e7799dc9cc7b/decisions -> 400: request $: required property 'reason' is missing",
+    "createSellerApplicationDecision POST /v1/seller-applications/31fbd970-e7be-4dda-b157-e7799dc9cc7b/decisions -> 400: request $.reason: shorter than minLength 10",
+    "GET /__seed/deletion_requests/453856b1-ad06-422a-83c5-6d289ae3e01a -> 200: GET /__seed/deletion_requests/453856b1-ad06-422a-83c5-6d289ae3e01a matches no operation of the OpenAPI documents",
+    "createSellerApplication POST /v1/seller-applications -> 400: request $.accepted_seller_terms: False is not one of [True]",
+    "GET /__seed/seller_applications/350750b1-767f-4aa4-840d-29169822bf36 -> 200: GET /__seed/seller_applications/350750b1-767f-4aa4-840d-29169822bf36 matches no operation of the OpenAPI documents"
+  ],
+  "fixtures": [
+    "qa/e2e/fixtures/recorded/getAccount.json",
+    "qa/e2e/fixtures/recorded/createAccount.json",
+    "qa/e2e/fixtures/recorded/confirmEmailVerification.json",
+    "qa/e2e/fixtures/recorded/createSellerApplication.json",
+    "qa/e2e/fixtures/recorded/getSellerApplication.json",
+    "qa/e2e/fixtures/recorded/listSellerApplications.json",
+    "qa/e2e/fixtures/recorded/createSellerApplicationDecision.json",
+    "qa/e2e/fixtures/recorded/deleteAccount.json"
+  ]
+}

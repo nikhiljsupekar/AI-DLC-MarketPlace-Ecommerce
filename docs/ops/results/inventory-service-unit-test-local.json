@@ -1,0 +1,117 @@
+{
+  "service": "inventory-service",
+  "stage": "unit-test",
+  "environment": "local",
+  "command": "node --test --test-reporter=tap \"tests/unit/**/*.test.mjs\" && node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-16T18:02:35",
+  "finished": "2026-10-16T18:02:36",
+  "passed": 27,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "id": "TC-01-25",
+      "name": "TC-01-25 TC-02-119 TC-03-119 TC-04-160 Inventory Service step 1: a stock change stores a value that is not negative and ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-119",
+      "name": "TC-01-25 TC-02-119 TC-03-119 TC-04-160 Inventory Service step 1: a stock change stores a value that is not negative and ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-119",
+      "name": "TC-01-25 TC-02-119 TC-03-119 TC-04-160 Inventory Service step 1: a stock change stores a value that is not negative and ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-160",
+      "name": "TC-01-25 TC-02-119 TC-03-119 TC-04-160 Inventory Service step 1: a stock change stores a value that is not negative and ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-26",
+      "name": "TC-01-26 TC-02-120 TC-03-120 TC-04-161 Inventory Service step 2: a reserve request checks stock minus reserved units and",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-120",
+      "name": "TC-01-26 TC-02-120 TC-03-120 TC-04-161 Inventory Service step 2: a reserve request checks stock minus reserved units and",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-120",
+      "name": "TC-01-26 TC-02-120 TC-03-120 TC-04-161 Inventory Service step 2: a reserve request checks stock minus reserved units and",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-161",
+      "name": "TC-01-26 TC-02-120 TC-03-120 TC-04-161 Inventory Service step 2: a reserve request checks stock minus reserved units and",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-27",
+      "name": "TC-01-27 TC-02-121 TC-03-121 TC-04-162 Inventory Service step 3: a release request removes the reservation in one transa",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-121",
+      "name": "TC-01-27 TC-02-121 TC-03-121 TC-04-162 Inventory Service step 3: a release request removes the reservation in one transa",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-121",
+      "name": "TC-01-27 TC-02-121 TC-03-121 TC-04-162 Inventory Service step 3: a release request removes the reservation in one transa",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-162",
+      "name": "TC-01-27 TC-02-121 TC-03-121 TC-04-162 Inventory Service step 3: a release request removes the reservation in one transa",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-28",
+      "name": "TC-01-28 TC-02-122 TC-03-122 TC-04-163 Inventory Service step 4: a sell request turns the reservation into a sale, reduc",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-122",
+      "name": "TC-01-28 TC-02-122 TC-03-122 TC-04-163 Inventory Service step 4: a sell request turns the reservation into a sale, reduc",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-122",
+      "name": "TC-01-28 TC-02-122 TC-03-122 TC-04-163 Inventory Service step 4: a sell request turns the reservation into a sale, reduc",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-163",
+      "name": "TC-01-28 TC-02-122 TC-03-122 TC-04-163 Inventory Service step 4: a sell request turns the reservation into a sale, reduc",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-29",
+      "name": "TC-01-29 TC-02-123 TC-03-123 TC-04-164 Inventory Service failure handling: a transaction conflict is retried 3 times wit",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-123",
+      "name": "TC-01-29 TC-02-123 TC-03-123 TC-04-164 Inventory Service failure handling: a transaction conflict is retried 3 times wit",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-123",
+      "name": "TC-01-29 TC-02-123 TC-03-123 TC-04-164 Inventory Service failure handling: a transaction conflict is retried 3 times wit",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-164",
+      "name": "TC-01-29 TC-02-123 TC-03-123 TC-04-164 Inventory Service failure handling: a transaction conflict is retried 3 times wit",
+      "status": "passed"
+    }
+  ],
+  "target": "local",
+  "evidence": "real-run",
+  "output_tail": "\n\u2139   firestore-store.mjs | 100.00 |   100.00 |  100.00 | \n\u2139   log.mjs             | 100.00 |   100.00 |  100.00 | \n\u2139   memory-store.mjs    | 100.00 |   100.00 |  100.00 | \n\u2139   outbox.mjs          | 100.00 |   100.00 |  100.00 | \n\u2139   page.mjs            | 100.00 |   100.00 |  100.00 | \n\u2139   runtime.mjs         | 100.00 |   100.00 |  100.00 | \n\u2139   util.mjs            | 100.00 |   100.00 |  100.00 | \n\u2139   validate.mjs        | 100.00 |   100.00 |  100.00 | \n\u2139  routes.mjs           | 100.00 |   100.00 |  100.00 | \n\u2139  service.mjs          | 100.00 |   100.00 |  100.00 | \n\u2139 ----------------------------------------------------------------------\n\u2139 all files             | 100.00 |   100.00 |   97.44 | \n\u2139 ----------------------------------------------------------------------\n\u2139 end of coverage report\n\n"
+}

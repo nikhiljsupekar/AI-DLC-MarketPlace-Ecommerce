@@ -1,0 +1,21 @@
+{
+  "service": "reputation-service",
+  "stage": "build",
+  "environment": "local",
+  "command": "npm run build --if-present",
+  "exit_code": 0,
+  "started": "2026-10-16T18:02:42",
+  "finished": "2026-10-16T18:02:42",
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [],
+  "target": "local",
+  "evidence": "real-run",
+  "output_tail": "\n\nchecked the Dockerfile and digested the build context (22 files)",
+  "artifact": {
+    "path": "build context (Dockerfile, package files, src)",
+    "bytes": 148241,
+    "sha256": "2298a068bc6cdf5f94fd639d3e6f51b01595523e1c77a4b1e04b7ab3cb16ca56"
+  }
+}

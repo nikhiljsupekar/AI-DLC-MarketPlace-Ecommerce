@@ -1,0 +1,137 @@
+{
+  "service": "ordering-service",
+  "level": "unit",
+  "environment": "local",
+  "command": "node --test --test-reporter=tap \"tests/unit/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:41:24",
+  "finished": "2026-10-15T13:41:25",
+  "tool": "tap",
+  "passed": 30,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "id": "TC-01-39",
+      "name": "TC-01-39 TC-02-132 TC-03-132 TC-04-172 Ordering Service step 1: a cart change checks the quantity against the availabili",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-132",
+      "name": "TC-01-39 TC-02-132 TC-03-132 TC-04-172 Ordering Service step 1: a cart change checks the quantity against the availabili",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-132",
+      "name": "TC-01-39 TC-02-132 TC-03-132 TC-04-172 Ordering Service step 1: a cart change checks the quantity against the availabili",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-172",
+      "name": "TC-01-39 TC-02-132 TC-03-132 TC-04-172 Ordering Service step 1: a cart change checks the quantity against the availabili",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-40",
+      "name": "TC-01-40 TC-02-133 TC-03-133 TC-04-173 Ordering Service step 2: at checkout the prices, titles and sellers are snapshott",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-133",
+      "name": "TC-01-40 TC-02-133 TC-03-133 TC-04-173 Ordering Service step 2: at checkout the prices, titles and sellers are snapshott",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-133",
+      "name": "TC-01-40 TC-02-133 TC-03-133 TC-04-173 Ordering Service step 2: at checkout the prices, titles and sellers are snapshott",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-173",
+      "name": "TC-01-40 TC-02-133 TC-03-133 TC-04-173 Ordering Service step 2: at checkout the prices, titles and sellers are snapshott",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-41",
+      "name": "TC-01-41 TC-02-134 TC-03-134 TC-04-174 Ordering Service step 3: a confirmed payment creates the order with a unique numb",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-134",
+      "name": "TC-01-41 TC-02-134 TC-03-134 TC-04-174 Ordering Service step 3: a confirmed payment creates the order with a unique numb",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-134",
+      "name": "TC-01-41 TC-02-134 TC-03-134 TC-04-174 Ordering Service step 3: a confirmed payment creates the order with a unique numb",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-174",
+      "name": "TC-01-41 TC-02-134 TC-03-134 TC-04-174 Ordering Service step 3: a confirmed payment creates the order with a unique numb",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-42",
+      "name": "TC-01-42 TC-02-135 TC-03-135 TC-04-175 Ordering Service step 4: a shipment with carrier and tracking reference sets a pa",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-135",
+      "name": "TC-01-42 TC-02-135 TC-03-135 TC-04-175 Ordering Service step 4: a shipment with carrier and tracking reference sets a pa",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-135",
+      "name": "TC-01-42 TC-02-135 TC-03-135 TC-04-175 Ordering Service step 4: a shipment with carrier and tracking reference sets a pa",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-175",
+      "name": "TC-01-42 TC-02-135 TC-03-135 TC-04-175 Ordering Service step 4: a shipment with carrier and tracking reference sets a pa",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-43",
+      "name": "TC-01-43 TC-02-136 TC-03-136 TC-04-176 Ordering Service step 5: carts, orders and seller orders are returned only to the",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-136",
+      "name": "TC-01-43 TC-02-136 TC-03-136 TC-04-176 Ordering Service step 5: carts, orders and seller orders are returned only to the",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-136",
+      "name": "TC-01-43 TC-02-136 TC-03-136 TC-04-176 Ordering Service step 5: carts, orders and seller orders are returned only to the",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-176",
+      "name": "TC-01-43 TC-02-136 TC-03-136 TC-04-176 Ordering Service step 5: carts, orders and seller orders are returned only to the",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-44",
+      "name": "TC-01-44 TC-02-137 TC-03-137 TC-04-177 Ordering Service failure handling: a failed or expired payment releases the reser",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-137",
+      "name": "TC-01-44 TC-02-137 TC-03-137 TC-04-177 Ordering Service failure handling: a failed or expired payment releases the reser",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-137",
+      "name": "TC-01-44 TC-02-137 TC-03-137 TC-04-177 Ordering Service failure handling: a failed or expired payment releases the reser",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-177",
+      "name": "TC-01-44 TC-02-137 TC-03-137 TC-04-177 Ordering Service failure handling: a failed or expired payment releases the reser",
+      "status": "passed"
+    }
+  ],
+  "target": "local",
+  "evidence": "real-run"
+}

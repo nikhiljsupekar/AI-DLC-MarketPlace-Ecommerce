@@ -1,0 +1,48 @@
+{
+  "operationId": "getProduct",
+  "method": "GET",
+  "path": "/v1/products/74247934-e126-4a7c-8986-dd8576d7524e",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:60146",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "product_id": "74247934-e126-4a7c-8986-dd8576d7524e",
+      "title": "Lamp 74247934-e126-4a7c-8986-dd8576d7524e",
+      "category_id": "6b6b6b6b-0000-4000-8000-00000000000a",
+      "price_minor": 2000,
+      "currency": "EUR",
+      "available_quantity": 4,
+      "seller": {
+        "seller_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+        "display_name": "Synthetic Seller",
+        "rating_count": 0
+      },
+      "photos": [
+        {
+          "url": "https://images.example.test/lamp.png",
+          "alt_text": "Lamp"
+        }
+      ],
+      "published_at": "2026-10-15T08:19:12.979Z",
+      "description": "A synthetic lamp for the discovery tests",
+      "category_name": "Synthetic"
+    }
+  },
+  "recorded_from": "discovery-service",
+  "environment": "local-stand-in"
+}

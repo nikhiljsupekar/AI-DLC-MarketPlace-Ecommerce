@@ -1,0 +1,29 @@
+{
+  "operationId": "listCategories",
+  "method": "GET",
+  "path": "/v1/categories",
+  "query": "page_size=1",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57425",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": []
+    }
+  },
+  "recorded_from": "catalogue-service",
+  "environment": "local-stand-in"
+}

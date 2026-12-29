@@ -1,0 +1,44 @@
+{
+  "operationId": "confirmPayment",
+  "method": "POST",
+  "path": "/v1/payments/confirmations",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57599",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "x-payment-signature": "8e03810af378483d821c08fba755a5bf82f6da1862b12e37f5091f3fb6e0b194",
+      "content-type": "application/json",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate",
+      "content-length": "214"
+    },
+    "body": {
+      "event_id": "evt-mv99plnx-2mqt0x",
+      "payment_id": "e05039fd-f2af-40bb-b40a-fd475a3a67d0",
+      "outcome": "confirmed",
+      "provider_reference": "prov_e05039fd-f2af-40bb-b40a-fd475a3a67d0",
+      "occurred_at": "2026-10-15T08:19:29.133Z"
+    }
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "payment_id": "e05039fd-f2af-40bb-b40a-fd475a3a67d0",
+      "status": "confirmed",
+      "amount_minor": 4500,
+      "currency": "EUR",
+      "created_at": "2026-10-15T08:19:29.104Z",
+      "provider_reference": "prov_e05039fd-f2af-40bb-b40a-fd475a3a67d0",
+      "confirmed_at": "2026-10-15T08:19:29.133Z"
+    }
+  },
+  "recorded_from": "payment-service",
+  "environment": "local-stand-in"
+}

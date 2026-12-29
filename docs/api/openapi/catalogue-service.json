@@ -1,0 +1,1807 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Catalogue Service",
+    "version": "1.0.0",
+    "description": "Lets approved sellers draft, photograph, price, publish and unpublish listings and lets the operator manage categories and remove listings. Categories are data (decision D1 Proposed)."
+  },
+  "servers": [
+    {
+      "url": "https://api.example.com",
+      "description": "Placeholder; replace with the deployed base URL"
+    }
+  ],
+  "x-hosted-by": {
+    "container": "Catalogue Service",
+    "cloudService": "Cloud Run functions"
+  },
+  "tags": [
+    {
+      "name": "categories"
+    },
+    {
+      "name": "listings"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/categories": {
+      "get": {
+        "operationId": "listCategories",
+        "summary": "List the categories and their extra fields, which are data",
+        "description": "List the categories and their extra fields, which are data. Serves US-P2-01, US-P1-02, US-P3-01.",
+        "tags": [
+          "categories"
+        ],
+        "x-story": [
+          "US-P2-01",
+          "US-P1-02",
+          "US-P3-01"
+        ],
+        "x-persona": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "x-screens": [
+          "SCR-01",
+          "SCR-11",
+          "SCR-16"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of items to return",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "description": "Cursor returned by the previous page",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryList"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "category_id": "0000001e-1a2b-4c3d-8e4f-0123456789ab",
+                      "name": "Kitchenware",
+                      "display_order": 1,
+                      "extra_fields": [
+                        {
+                          "key": "material",
+                          "label": "Material",
+                          "kind": "text",
+                          "required": false
+                        }
+                      ]
+                    }
+                  ],
+                  "next_page_token": "eyJvZmZzZXQiOjF9"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-public-reason": "Categories are navigation data shown to visitors who are not signed in"
+      },
+      "post": {
+        "operationId": "createCategory",
+        "summary": "Add a category so new listings can use it",
+        "description": "Add a category so new listings can use it. Serves US-P3-01.",
+        "tags": [
+          "categories"
+        ],
+        "x-story": [
+          "US-P3-01"
+        ],
+        "x-persona": [
+          "P3"
+        ],
+        "x-screens": [
+          "SCR-16"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Client-chosen key that makes a retried request safe",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCategoryRequest"
+              },
+              "example": {
+                "name": "Kitchenware",
+                "display_order": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The resource was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Category"
+                },
+                "example": {
+                  "category_id": "0000001e-1a2b-4c3d-8e4f-0123456789ab",
+                  "name": "Kitchenware",
+                  "display_order": 1,
+                  "extra_fields": [
+                    {
+                      "key": "material",
+                      "label": "Material",
+                      "kind": "text",
+                      "required": false
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "URL of the created resource",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "description": "A category with this name already exists",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "A category with this name already exists",
+                  "status": 409
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/listings": {
+      "post": {
+        "operationId": "createListing",
+        "summary": "Save a draft listing for an approved seller and list the fields still missing",
+        "description": "Save a draft listing for an approved seller and list the fields still missing. Serves US-P1-02.",
+        "tags": [
+          "listings"
+        ],
+        "x-story": [
+          "US-P1-02"
+        ],
+        "x-persona": [
+          "P1"
+        ],
+        "x-screens": [
+          "SCR-11"
+        ],
+        "x-sequences": [
+          "seq-02-seller-publish-and-ship.md"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Client-chosen key that makes a retried request safe",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateListingRequest"
+              },
+              "example": {
+                "title": "Blue ceramic mug",
+                "description": "Hand-thrown 300 ml mug, dishwasher safe.",
+                "category_id": "0000001e-1a2b-4c3d-8e4f-0123456789ab",
+                "price_minor": 1800,
+                "currency": "USD",
+                "stock_quantity": 25
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The resource was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Listing"
+                },
+                "example": {
+                  "listing_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                  "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                  "status": "draft",
+                  "version": 1,
+                  "missing_fields": [],
+                  "photos": [
+                    {
+                      "photo_id": "00000033-1a2b-4c3d-8e4f-0123456789ab",
+                      "alt_text": "Blue ceramic mug seen from the front",
+                      "content_type": "image/jpeg",
+                      "size_bytes": 482113,
+                      "url": "https://images.example.com/listings/mug-front.jpg"
+                    }
+                  ],
+                  "removal_reason": null,
+                  "created_at": "2026-10-14T09:30:00Z",
+                  "updated_at": "2026-10-14T09:30:00Z",
+                  "title": "Blue ceramic mug",
+                  "description": "Hand-thrown 300 ml mug, dishwasher safe.",
+                  "category_id": "0000001e-1a2b-4c3d-8e4f-0123456789ab",
+                  "price_minor": 1800,
+                  "currency": "USD",
+                  "stock_quantity": 25
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "URL of the created resource",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listListings",
+        "summary": "List the seller's own listings, or for the operator any seller's listings, by status",
+        "description": "List the seller's own listings, or for the operator any seller's listings, by status. Serves US-P1-04, US-P1-05, US-P3-03.",
+        "tags": [
+          "listings"
+        ],
+        "x-story": [
+          "US-P1-04",
+          "US-P1-05",
+          "US-P3-03"
+        ],
+        "x-persona": [
+          "P1",
+          "P3"
+        ],
+        "x-screens": [
+          "SCR-12",
+          "SCR-18"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of items to return",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "description": "Cursor returned by the previous page",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Only listings with this status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "published",
+                "unpublished",
+                "removed"
+              ]
+            }
+          },
+          {
+            "name": "seller_id",
+            "in": "query",
+            "required": false,
+            "description": "Operator only: only this seller's listings",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListingList"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "listing_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                      "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                      "status": "draft",
+                      "version": 1,
+                      "missing_fields": [],
+                      "photos": [
+                        {
+                          "photo_id": "00000033-1a2b-4c3d-8e4f-0123456789ab",
+                          "alt_text": "Blue ceramic mug seen from the front",
+                          "content_type": "image/jpeg",
+                          "size_bytes": 482113,
+                          "url": "https://images.example.com/listings/mug-front.jpg"
+                        }
+                      ],
+                      "removal_reason": null,
+                      "created_at": "2026-10-14T09:30:00Z",
+                      "updated_at": "2026-10-14T09:30:00Z",
+                      "title": "Blue ceramic mug",
+                      "description": "Hand-thrown 300 ml mug, dishwasher safe.",
+                      "category_id": "0000001e-1a2b-4c3d-8e4f-0123456789ab",
+                      "price_minor": 1800,
+                      "currency": "USD",
+                      "stock_quantity": 25
+                    }
+                  ],
+                  "next_page_token": "eyJvZmZzZXQiOjF9"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/listings/{listing_id}": {
+      "get": {
+        "operationId": "getListing",
+        "summary": "Read one listing with its photos, missing fields and preview",
+        "description": "Read one listing with its photos, missing fields and preview. Serves US-P1-02, US-P1-03, US-P1-11.",
+        "tags": [
+          "listings"
+        ],
+        "x-story": [
+          "US-P1-02",
+          "US-P1-03",
+          "US-P1-11"
+        ],
+        "x-persona": [
+          "P1"
+        ],
+        "x-screens": [
+          "SCR-11",
+          "SCR-21",
+          "SCR-22"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "listing_id",
+            "in": "path",
+            "required": true,
+            "description": "The Listing identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Listing"
+                },
+                "example": {
+                  "listing_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                  "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                  "status": "draft",
+                  "version": 1,
+                  "missing_fields": [],
+                  "photos": [
+                    {
+                      "photo_id": "00000033-1a2b-4c3d-8e4f-0123456789ab",
+                      "alt_text": "Blue ceramic mug seen from the front",
+                      "content_type": "image/jpeg",
+                      "size_bytes": 482113,
+                      "url": "https://images.example.com/listings/mug-front.jpg"
+                    }
+                  ],
+                  "removal_reason": null,
+                  "created_at": "2026-10-14T09:30:00Z",
+                  "updated_at": "2026-10-14T09:30:00Z",
+                  "title": "Blue ceramic mug",
+                  "description": "Hand-thrown 300 ml mug, dishwasher safe.",
+                  "category_id": "0000001e-1a2b-4c3d-8e4f-0123456789ab",
+                  "price_minor": 1800,
+                  "currency": "USD",
+                  "stock_quantity": 25
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateListing",
+        "summary": "Change the details or the price of a listing",
+        "description": "Change the details or the price of a listing. Serves US-P1-02, US-P1-05.",
+        "tags": [
+          "listings"
+        ],
+        "x-story": [
+          "US-P1-02",
+          "US-P1-05"
+        ],
+        "x-persona": [
+          "P1"
+        ],
+        "x-screens": [
+          "SCR-11",
+          "SCR-12",
+          "SCR-22"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "listing_id",
+            "in": "path",
+            "required": true,
+            "description": "The Listing identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateListingRequest"
+              },
+              "example": {
+                "listing_version": 1,
+                "price_minor": 1900
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Listing"
+                },
+                "example": {
+                  "listing_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                  "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                  "status": "draft",
+                  "version": 1,
+                  "missing_fields": [],
+                  "photos": [
+                    {
+                      "photo_id": "00000033-1a2b-4c3d-8e4f-0123456789ab",
+                      "alt_text": "Blue ceramic mug seen from the front",
+                      "content_type": "image/jpeg",
+                      "size_bytes": 482113,
+                      "url": "https://images.example.com/listings/mug-front.jpg"
+                    }
+                  ],
+                  "removal_reason": null,
+                  "created_at": "2026-10-14T09:30:00Z",
+                  "updated_at": "2026-10-14T09:30:00Z",
+                  "title": "Blue ceramic mug",
+                  "description": "Hand-thrown 300 ml mug, dishwasher safe.",
+                  "category_id": "0000001e-1a2b-4c3d-8e4f-0123456789ab",
+                  "price_minor": 1800,
+                  "currency": "USD",
+                  "stock_quantity": 25
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "The listing changed since the version the seller read, or it is removed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "The listing changed since the version the seller read, or it is removed",
+                  "status": 409
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/listings/{listing_id}/photos": {
+      "post": {
+        "operationId": "createListingPhoto",
+        "summary": "Attach a photo (at most 8, at most 5 MB) and return a signed upload link",
+        "description": "Attach a photo (at most 8, at most 5 MB) and return a signed upload link. Serves US-P1-03.",
+        "tags": [
+          "listings"
+        ],
+        "x-story": [
+          "US-P1-03"
+        ],
+        "x-persona": [
+          "P1"
+        ],
+        "x-screens": [
+          "SCR-21"
+        ],
+        "x-sequences": [
+          "seq-02-seller-publish-and-ship.md"
+        ],
+        "parameters": [
+          {
+            "name": "listing_id",
+            "in": "path",
+            "required": true,
+            "description": "The Listing identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Client-chosen key that makes a retried request safe",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateListingPhotoRequest"
+              },
+              "example": {
+                "file_name": "mug-front.jpg",
+                "content_type": "image/jpeg",
+                "size_bytes": 482113,
+                "alt_text": "Blue ceramic mug seen from the front"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The resource was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhotoUpload"
+                },
+                "example": {
+                  "photo_id": "00000033-1a2b-4c3d-8e4f-0123456789ab",
+                  "upload_url": "https://uploads.example.com/signed/abc123",
+                  "expires_at": "2026-10-14T09:45:00Z"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "URL of the created resource",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "The listing already has 8 photos",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "The listing already has 8 photos",
+                  "status": 409
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/listings/{listing_id}/publication": {
+      "put": {
+        "operationId": "publishListing",
+        "summary": "Publish a complete listing of an approved seller so it appears in browse and search",
+        "description": "Publish a complete listing of an approved seller so it appears in browse and search. Serves US-P1-04.",
+        "tags": [
+          "listings"
+        ],
+        "x-story": [
+          "US-P1-04"
+        ],
+        "x-persona": [
+          "P1"
+        ],
+        "x-screens": [
+          "SCR-12"
+        ],
+        "x-sequences": [
+          "seq-02-seller-publish-and-ship.md"
+        ],
+        "parameters": [
+          {
+            "name": "listing_id",
+            "in": "path",
+            "required": true,
+            "description": "The Listing identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishListingRequest"
+              },
+              "example": {
+                "listing_version": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Listing"
+                },
+                "example": {
+                  "listing_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                  "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                  "status": "draft",
+                  "version": 1,
+                  "missing_fields": [],
+                  "photos": [
+                    {
+                      "photo_id": "00000033-1a2b-4c3d-8e4f-0123456789ab",
+                      "alt_text": "Blue ceramic mug seen from the front",
+                      "content_type": "image/jpeg",
+                      "size_bytes": 482113,
+                      "url": "https://images.example.com/listings/mug-front.jpg"
+                    }
+                  ],
+                  "removal_reason": null,
+                  "created_at": "2026-10-14T09:30:00Z",
+                  "updated_at": "2026-10-14T09:30:00Z",
+                  "title": "Blue ceramic mug",
+                  "description": "Hand-thrown 300 ml mug, dishwasher safe.",
+                  "category_id": "0000001e-1a2b-4c3d-8e4f-0123456789ab",
+                  "price_minor": 1800,
+                  "currency": "USD",
+                  "stock_quantity": 25
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "The listing is incomplete (see errors for the missing fields), changed since the reviewed version or is removed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "The listing is incomplete (see errors for the missing fields), changed since the reviewed version or is removed",
+                  "status": 409
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "unpublishListing",
+        "summary": "Take a listing down while its past orders remain",
+        "description": "Take a listing down while its past orders remain. Serves US-P1-04.",
+        "tags": [
+          "listings"
+        ],
+        "x-story": [
+          "US-P1-04"
+        ],
+        "x-persona": [
+          "P1"
+        ],
+        "x-screens": [
+          "SCR-12"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "listing_id",
+            "in": "path",
+            "required": true,
+            "description": "The Listing identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The request succeeded"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/listings/{listing_id}/removals": {
+      "post": {
+        "operationId": "createListingRemoval",
+        "summary": "Remove a rule-breaking listing with a reason of at least 10 characters",
+        "description": "Remove a rule-breaking listing with a reason of at least 10 characters. Serves US-P3-03. The reason must have at least 10 characters; the decision is written to the audit record kept for 12 months and is refused if the entry cannot be written.",
+        "tags": [
+          "listings"
+        ],
+        "x-story": [
+          "US-P3-03"
+        ],
+        "x-persona": [
+          "P3"
+        ],
+        "x-screens": [
+          "SCR-18"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "listing_id",
+            "in": "path",
+            "required": true,
+            "description": "The Listing identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Client-chosen key that makes a retried request safe",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateListingRemovalRequest"
+              },
+              "example": {
+                "reason": "Listing offers a prohibited item."
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The resource was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Listing"
+                },
+                "example": {
+                  "listing_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                  "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                  "status": "draft",
+                  "version": 1,
+                  "missing_fields": [],
+                  "photos": [
+                    {
+                      "photo_id": "00000033-1a2b-4c3d-8e4f-0123456789ab",
+                      "alt_text": "Blue ceramic mug seen from the front",
+                      "content_type": "image/jpeg",
+                      "size_bytes": 482113,
+                      "url": "https://images.example.com/listings/mug-front.jpg"
+                    }
+                  ],
+                  "removal_reason": null,
+                  "created_at": "2026-10-14T09:30:00Z",
+                  "updated_at": "2026-10-14T09:30:00Z",
+                  "title": "Blue ceramic mug",
+                  "description": "Hand-thrown 300 ml mug, dishwasher safe.",
+                  "category_id": "0000001e-1a2b-4c3d-8e4f-0123456789ab",
+                  "price_minor": 1800,
+                  "currency": "USD",
+                  "stock_quantity": 25
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "URL of the created resource",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "The listing is already removed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "The listing is already removed",
+                  "status": 409
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "required": [
+          "title",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri",
+            "description": "A URI reference that identifies the problem type"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem type"
+          },
+          "status": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599,
+            "description": "The HTTP status code"
+          },
+          "detail": {
+            "type": "string",
+            "description": "An explanation specific to this occurrence"
+          },
+          "instance": {
+            "type": "string",
+            "description": "A URI reference that identifies this occurrence"
+          },
+          "errors": {
+            "type": "array",
+            "description": "Field-level problems, for example the missing fields of a listing",
+            "items": {
+              "type": "object",
+              "description": "A field problem",
+              "required": [
+                "field",
+                "message"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Name of the field"
+                },
+                "message": {
+                  "type": "string",
+                  "description": "What is wrong"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Category": {
+        "type": "object",
+        "description": "A named group of listings; categories are data, not fixed in the model (decision D1 Proposed)",
+        "required": [
+          "category_id",
+          "name",
+          "display_order"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "category_id": {
+            "type": "string",
+            "description": "Identifier of the category",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name shown in navigation",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "display_order": {
+            "type": "integer",
+            "description": "Position in navigation, lowest first",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "extra_fields": {
+            "type": "array",
+            "description": "Extra fields the category asks of its listings",
+            "items": {
+              "type": "object",
+              "description": "An extra listing field defined as data",
+              "required": [
+                "key",
+                "label",
+                "kind",
+                "required"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "description": "snake_case key of the field",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "maxLength": 40
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Label shown to the seller",
+                  "maxLength": 80
+                },
+                "kind": {
+                  "type": "string",
+                  "description": "Type of value",
+                  "enum": [
+                    "text",
+                    "number",
+                    "choice"
+                  ]
+                },
+                "required": {
+                  "type": "boolean",
+                  "description": "Whether a listing must supply it before publication"
+                }
+              }
+            },
+            "maxItems": 20
+          }
+        }
+      },
+      "CategoryList": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            }
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "Cursor for the next page; absent on the last page"
+          }
+        }
+      },
+      "CreateCategoryRequest": {
+        "type": "object",
+        "description": "A new category",
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name shown in navigation, unique",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "display_order": {
+            "type": "integer",
+            "description": "Position in navigation",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "extra_fields": {
+            "type": "array",
+            "description": "Extra fields the category asks of its listings",
+            "items": {
+              "type": "object",
+              "description": "An extra listing field defined as data",
+              "required": [
+                "key",
+                "label",
+                "kind",
+                "required"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "description": "snake_case key of the field",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "maxLength": 40
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Label shown to the seller",
+                  "maxLength": 80
+                },
+                "kind": {
+                  "type": "string",
+                  "description": "Type of value",
+                  "enum": [
+                    "text",
+                    "number",
+                    "choice"
+                  ]
+                },
+                "required": {
+                  "type": "boolean",
+                  "description": "Whether a listing must supply it before publication"
+                }
+              }
+            },
+            "maxItems": 20
+          }
+        }
+      },
+      "CreateListingRequest": {
+        "type": "object",
+        "description": "A draft listing; only the title is required to save, the missing fields are reported until publication",
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Title shown to customers",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "description": "Description shown on the product page",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "category_id": {
+            "type": "string",
+            "description": "Category of the listing, read with listCategories",
+            "format": "uuid"
+          },
+          "price_minor": {
+            "type": "integer",
+            "description": "Asking price in minor units of the currency",
+            "minimum": 1,
+            "maximum": 100000000
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency code of the amounts (one currency in the pilot, decision D4 Proposed)",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "stock_quantity": {
+            "type": "integer",
+            "description": "Units the seller can supply; held by the Inventory Service",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        }
+      },
+      "Listing": {
+        "type": "object",
+        "description": "A seller's offer of one product",
+        "required": [
+          "listing_id",
+          "seller_id",
+          "status",
+          "version",
+          "missing_fields",
+          "photos",
+          "created_at",
+          "updated_at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "listing_id": {
+            "type": "string",
+            "description": "Identifier of the listing",
+            "format": "uuid"
+          },
+          "seller_id": {
+            "type": "string",
+            "description": "Seller who owns the listing",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "description": "draft until published; removed by the operator is final",
+            "enum": [
+              "draft",
+              "published",
+              "unpublished",
+              "removed"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "description": "Increases with every change",
+            "minimum": 1
+          },
+          "missing_fields": {
+            "type": "array",
+            "description": "Required fields still missing before publication",
+            "items": {
+              "type": "string",
+              "description": "Field name"
+            }
+          },
+          "photos": {
+            "type": "array",
+            "description": "Photos attached, at most 8",
+            "items": {
+              "type": "object",
+              "description": "A photo of the listing",
+              "required": [
+                "photo_id",
+                "alt_text",
+                "content_type",
+                "size_bytes",
+                "url"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "photo_id": {
+                  "type": "string",
+                  "description": "Identifier of the photo",
+                  "format": "uuid"
+                },
+                "alt_text": {
+                  "type": "string",
+                  "description": "Alternative text",
+                  "maxLength": 200
+                },
+                "content_type": {
+                  "type": "string",
+                  "description": "Image type",
+                  "enum": [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp"
+                  ]
+                },
+                "size_bytes": {
+                  "type": "integer",
+                  "description": "Size, at most 5 MB",
+                  "minimum": 1,
+                  "maximum": 5242880
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Address of the photo served through the edge cache",
+                  "format": "uri"
+                }
+              }
+            },
+            "maxItems": 8
+          },
+          "removal_reason": {
+            "type": "string",
+            "description": "Operator's reason when the listing was removed",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When the draft was created",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "When the listing last changed",
+            "format": "date-time"
+          },
+          "title": {
+            "type": "string",
+            "description": "Title shown to customers",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "description": "Description shown on the product page",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "category_id": {
+            "type": "string",
+            "description": "Category of the listing, read with listCategories",
+            "format": "uuid"
+          },
+          "price_minor": {
+            "type": "integer",
+            "description": "Asking price in minor units of the currency",
+            "minimum": 1,
+            "maximum": 100000000
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency code of the amounts (one currency in the pilot, decision D4 Proposed)",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "stock_quantity": {
+            "type": "integer",
+            "description": "Units the seller can supply; held by the Inventory Service",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        }
+      },
+      "ListingList": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Listing"
+            }
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "Cursor for the next page; absent on the last page"
+          }
+        }
+      },
+      "UpdateListingRequest": {
+        "type": "object",
+        "description": "Changes to a listing; send only what changes",
+        "required": [
+          "listing_version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Title shown to customers",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "description": "Description shown on the product page",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "category_id": {
+            "type": "string",
+            "description": "Category of the listing, read with listCategories",
+            "format": "uuid"
+          },
+          "price_minor": {
+            "type": "integer",
+            "description": "Asking price in minor units of the currency",
+            "minimum": 1,
+            "maximum": 100000000
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency code of the amounts (one currency in the pilot, decision D4 Proposed)",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "stock_quantity": {
+            "type": "integer",
+            "description": "Units the seller can supply; held by the Inventory Service",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "listing_version": {
+            "type": "integer",
+            "description": "Version the seller last read; a different current version gives 409",
+            "minimum": 1
+          }
+        }
+      },
+      "CreateListingPhotoRequest": {
+        "type": "object",
+        "description": "A photo the seller is about to upload",
+        "required": [
+          "file_name",
+          "content_type",
+          "size_bytes",
+          "alt_text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "description": "Original file name",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "content_type": {
+            "type": "string",
+            "description": "Accepted image type",
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ]
+          },
+          "size_bytes": {
+            "type": "integer",
+            "description": "Size of the file, at most 5 MB (NFR-18)",
+            "minimum": 1,
+            "maximum": 5242880
+          },
+          "alt_text": {
+            "type": "string",
+            "description": "Alternative text for the photo",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "PublishListingRequest": {
+        "type": "object",
+        "description": "Publish the version of the listing the seller reviewed",
+        "required": [
+          "listing_version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "listing_version": {
+            "type": "integer",
+            "description": "Version the seller reviewed; a different current version gives 409",
+            "minimum": 1
+          }
+        }
+      },
+      "CreateListingRemovalRequest": {
+        "type": "object",
+        "description": "Removal of a rule-breaking listing",
+        "required": [
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Reason for the decision, at least 10 characters, kept in the audit record for 12 months",
+            "minLength": 10,
+            "maxLength": 500
+          }
+        }
+      },
+      "PhotoUpload": {
+        "type": "object",
+        "description": "A signed link to upload one photo to the image store",
+        "required": [
+          "photo_id",
+          "upload_url",
+          "expires_at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "photo_id": {
+            "type": "string",
+            "description": "Identifier of the photo",
+            "format": "uuid"
+          },
+          "upload_url": {
+            "type": "string",
+            "description": "Time-limited signed address to send the file to",
+            "format": "uri"
+          },
+          "expires_at": {
+            "type": "string",
+            "description": "When the link stops working",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "The request is invalid",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The request is invalid",
+              "status": 400
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Authentication is missing or invalid",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Authentication is missing or invalid",
+              "status": 401
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "The resource does not exist",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The resource does not exist",
+              "status": 404
+            }
+          }
+        }
+      },
+      "TooManyRequests": {
+        "description": "Too many requests; retry after the time in Retry-After",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Too many requests; retry after the time in Retry-After",
+              "status": 429
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "The caller's role or ownership does not allow this operation",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The caller's role or ownership does not allow this operation",
+              "status": 403
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "The request conflicts with the current state of the resource",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The request conflicts with the current state of the resource",
+              "status": 409,
+              "detail": "The resource is not in a state that allows this request"
+            }
+          }
+        }
+      },
+      "ServiceUnavailable": {
+        "description": "A dependency is unavailable; retry later",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "A dependency is unavailable; retry later",
+              "status": 503
+            }
+          }
+        }
+      }
+    }
+  }
+}

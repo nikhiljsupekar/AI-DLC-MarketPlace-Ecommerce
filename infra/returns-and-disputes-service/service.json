@@ -1,0 +1,14 @@
+{
+  "name": "infra-returns-and-disputes-service",
+  "kind": "infrastructure",
+  "service": "returns-and-disputes-service",
+  "environments": [
+    "dev",
+    "test",
+    "perf",
+    "stage",
+    "prod"
+  ],
+  "cloud": "GCP",
+  "tool": "Terraform"
+}

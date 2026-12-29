@@ -1,0 +1,137 @@
+{
+  "service": "payment-service",
+  "level": "unit",
+  "environment": "local",
+  "command": "node --test --test-reporter=tap \"tests/unit/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:41:26",
+  "finished": "2026-10-15T13:41:26",
+  "tool": "tap",
+  "passed": 30,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "id": "TC-01-46",
+      "name": "TC-01-46 TC-02-138 TC-03-138 TC-04-178 Payment Service step 1: starting a payment asks the provider for a hosted session",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-138",
+      "name": "TC-01-46 TC-02-138 TC-03-138 TC-04-178 Payment Service step 1: starting a payment asks the provider for a hosted session",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-138",
+      "name": "TC-01-46 TC-02-138 TC-03-138 TC-04-178 Payment Service step 1: starting a payment asks the provider for a hosted session",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-178",
+      "name": "TC-01-46 TC-02-138 TC-03-138 TC-04-178 Payment Service step 1: starting a payment asks the provider for a hosted session",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-47",
+      "name": "TC-01-47 TC-02-139 TC-03-139 TC-04-179 Payment Service step 2: a confirmation is verified with the signing secret and re",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-139",
+      "name": "TC-01-47 TC-02-139 TC-03-139 TC-04-179 Payment Service step 2: a confirmation is verified with the signing secret and re",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-139",
+      "name": "TC-01-47 TC-02-139 TC-03-139 TC-04-179 Payment Service step 2: a confirmation is verified with the signing secret and re",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-179",
+      "name": "TC-01-47 TC-02-139 TC-03-139 TC-04-179 Payment Service step 2: a confirmation is verified with the signing secret and re",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-48",
+      "name": "TC-01-48 TC-02-140 TC-03-140 TC-04-180 Payment Service step 3: the outcome is recorded once per payment and a repeated c",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-140",
+      "name": "TC-01-48 TC-02-140 TC-03-140 TC-04-180 Payment Service step 3: the outcome is recorded once per payment and a repeated c",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-140",
+      "name": "TC-01-48 TC-02-140 TC-03-140 TC-04-180 Payment Service step 3: the outcome is recorded once per payment and a repeated c",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-180",
+      "name": "TC-01-48 TC-02-140 TC-03-140 TC-04-180 Payment Service step 3: the outcome is recorded once per payment and a repeated c",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-49",
+      "name": "TC-01-49 TC-02-141 TC-03-141 TC-04-181 Payment Service step 4: a refund never exceeds the amount paid less earlier refun",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-141",
+      "name": "TC-01-49 TC-02-141 TC-03-141 TC-04-181 Payment Service step 4: a refund never exceeds the amount paid less earlier refun",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-141",
+      "name": "TC-01-49 TC-02-141 TC-03-141 TC-04-181 Payment Service step 4: a refund never exceeds the amount paid less earlier refun",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-181",
+      "name": "TC-01-49 TC-02-141 TC-03-141 TC-04-181 Payment Service step 4: a refund never exceeds the amount paid less earlier refun",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-50",
+      "name": "TC-01-50 TC-02-142 TC-03-142 TC-04-182 Payment Service step 5: publishes payment-confirmed, payment-failed or refund-iss",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-142",
+      "name": "TC-01-50 TC-02-142 TC-03-142 TC-04-182 Payment Service step 5: publishes payment-confirmed, payment-failed or refund-iss",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-142",
+      "name": "TC-01-50 TC-02-142 TC-03-142 TC-04-182 Payment Service step 5: publishes payment-confirmed, payment-failed or refund-iss",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-182",
+      "name": "TC-01-50 TC-02-142 TC-03-142 TC-04-182 Payment Service step 5: publishes payment-confirmed, payment-failed or refund-iss",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-51",
+      "name": "TC-01-51 TC-02-143 TC-03-143 TC-04-183 Payment Service failure handling: when the provider does not answer the outcome i",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-143",
+      "name": "TC-01-51 TC-02-143 TC-03-143 TC-04-183 Payment Service failure handling: when the provider does not answer the outcome i",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-143",
+      "name": "TC-01-51 TC-02-143 TC-03-143 TC-04-183 Payment Service failure handling: when the provider does not answer the outcome i",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-183",
+      "name": "TC-01-51 TC-02-143 TC-03-143 TC-04-183 Payment Service failure handling: when the provider does not answer the outcome i",
+      "status": "passed"
+    }
+  ],
+  "target": "local",
+  "evidence": "real-run"
+}

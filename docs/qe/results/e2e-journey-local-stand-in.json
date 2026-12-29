@@ -1,0 +1,458 @@
+{
+  "service": "e2e",
+  "level": "journey",
+  "environment": "local-stand-in",
+  "command": "npx playwright test --project=journey",
+  "exit_code": 1,
+  "started": "2026-10-15T19:02:55",
+  "finished": "2026-10-15T19:04:35",
+  "tool": "playwright-json",
+  "passed": 18,
+  "failed": 48,
+  "skipped": 0,
+  "cases": [
+    {
+      "id": "TC-02-35",
+      "name": "TC-02-35 TC-04-49 The category navigation of the storefront shows the categories that the operator maintains",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-49",
+      "name": "TC-02-35 TC-04-49 The category navigation of the storefront shows the categories that the operator maintains",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-40",
+      "name": "TC-02-40 TC-03-65 The category choice of the listing form shows the categories that the operator maintains",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-65",
+      "name": "TC-02-40 TC-03-65 The category choice of the listing form shows the categories that the operator maintains",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-67",
+      "name": "TC-03-67 TC-04-72 The categories table of the operator console shows the categories that the API returns to customers and sellers",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-72",
+      "name": "TC-03-67 TC-04-72 The categories table of the operator console shows the categories that the API returns to customers and sellers",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-61",
+      "name": "TC-02-61 The fees screen shows the commission rate that the operator set and the net amount the API computes",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-50",
+      "name": "TC-04-50 The registration form asks for the data that the account operation requires",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-38",
+      "name": "TC-03-38 TC-03-39 Customer browses a category and sees its products with image, title, price and seller name, in pages",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-39",
+      "name": "TC-03-38 TC-03-39 Customer browses a category and sees its products with image, title, price and seller name, in pages",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-42",
+      "name": "TC-03-42 TC-03-43 Customer searches by keyword and sees matching products, or a message with a way to broaden the search",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-43",
+      "name": "TC-03-42 TC-03-43 Customer searches by keyword and sees matching products, or a message with a way to broaden the search",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-44",
+      "name": "TC-03-44 Customer applies a price range and a sort order and the list shows only matching products in that order",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-47",
+      "name": "TC-03-47 Customer opens a product page and sees photos, description, price, availability and the seller name",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-48",
+      "name": "TC-03-48 Customer sees the average rating and the count of ratings of the seller on the product page",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-70",
+      "name": "TC-03-70 A category without products shows the empty state and no error",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-50",
+      "name": "TC-03-50 Customer adds a product to the cart and sees it grouped by seller; a quantity above the stock names the maximum",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-53",
+      "name": "TC-03-53 Customer registers with an email and password, confirms the email and signs in",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-55",
+      "name": "TC-03-55 TC-03-56 Customer pays at checkout and sees the confirmation with the order number; the payment is taken once and the stock is reduced",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-56",
+      "name": "TC-03-55 TC-03-56 Customer pays at checkout and sees the confirmation with the order number; the payment is taken once and the stock is reduced",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-82",
+      "name": "TC-03-82 An expired token sends the customer to sign in and the cart is intact after signing in again",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-90",
+      "name": "TC-03-90 Checkout shows a waiting state until the payment is confirmed and then the confirmation with the order number",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-58",
+      "name": "TC-03-58 Customer opens the orders and sees each order with its status and no tracking reference before it is shipped",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-92",
+      "name": "TC-03-92 The tracking reference appears once the seller ships the order and is absent before",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-61",
+      "name": "TC-03-61 Customer submits a return request with a reason, it is sent to the seller and the customer sees its status",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-63",
+      "name": "TC-03-63 Customer rates a delivered purchase once and the rating is shown on the product and the seller",
+      "status": "failed"
+    },
+    {
+      "id": "TC-02-36",
+      "name": "TC-02-36 TC-02-37 The checkout and order screens show the same order values that the operator reads for a dispute",
+      "status": "failed"
+    },
+    {
+      "id": "TC-02-37",
+      "name": "TC-02-36 TC-02-37 The checkout and order screens show the same order values that the operator reads for a dispute",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-68",
+      "name": "TC-03-68 The dispute screen shows the order total and history that the customer sees at checkout",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-174",
+      "name": "TC-03-174 Keyword search answers within 1 second for 95% of searches on a catalogue of 50000 listings",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-175",
+      "name": "TC-03-175 An order is confirmed within 5 seconds of the signed payment confirmation for 95% of orders",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-201",
+      "name": "TC-04-201 A price change that the seller saves is shown to customers within 5 seconds for 95% of changes",
+      "status": "failed"
+    },
+    {
+      "id": "TC-02-161",
+      "name": "TC-02-161 The seller is notified of an application decision within 5 minutes for 95% of notifications",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-187",
+      "name": "TC-03-187 The customer is notified of order events within 5 minutes for 95% of notifications",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-202",
+      "name": "TC-04-202 The seller is notified of a new order within 5 minutes of the payment for 95% of notifications",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-181",
+      "name": "TC-03-181 TC-04-206 Every connection to the system is encrypted with TLS 1.2 or higher and plain HTTP and older TLS are refused",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-206",
+      "name": "TC-03-181 TC-04-206 Every connection to the system is encrypted with TLS 1.2 or higher and plain HTTP and older TLS are refused",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-182",
+      "name": "TC-03-182 TC-04-207 Concurrent orders and a stock reduction never sell more than the stock",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-207",
+      "name": "TC-03-182 TC-04-207 Concurrent orders and a stock reduction never sell more than the stock",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-183",
+      "name": "TC-03-183 A payment is taken exactly once however often the signed confirmation is repeated",
+      "status": "failed"
+    },
+    {
+      "id": "TC-02-167",
+      "name": "TC-02-167 Every attempt to change or delete an audit entry inside the retention period is refused and no entry changes",
+      "status": "failed"
+    },
+    {
+      "id": "TC-01-71",
+      "name": "TC-01-71 Every refund decision of a support agent above the limit is blocked in a test of 20 cases",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-70",
+      "name": "TC-01-70 TC-02-163 TC-03-177 TC-04-204 After a restore drill the data lost is at most 24 hours and the time to service at most 4 hours",
+      "status": "failed"
+    },
+    {
+      "id": "TC-02-163",
+      "name": "TC-01-70 TC-02-163 TC-03-177 TC-04-204 After a restore drill the data lost is at most 24 hours and the time to service at most 4 hours",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-177",
+      "name": "TC-01-70 TC-02-163 TC-03-177 TC-04-204 After a restore drill the data lost is at most 24 hours and the time to service at most 4 hours",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-204",
+      "name": "TC-01-70 TC-02-163 TC-03-177 TC-04-204 After a restore drill the data lost is at most 24 hours and the time to service at most 4 hours",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-178",
+      "name": "TC-03-178 When more than 2% of order attempts fail the on-call responder is alerted within 5 minutes",
+      "status": "failed"
+    },
+    {
+      "id": "TC-02-168",
+      "name": "TC-02-168 The operator screens and the reason dialogs have no contrast or target-size failures and work with the keyboard alone",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-209",
+      "name": "TC-04-209 The seller screens have no contrast or target-size failures and work with the keyboard alone",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-185",
+      "name": "TC-03-185 The storefront screens have no contrast or target-size failures and work with the keyboard alone",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-169",
+      "name": "TC-02-169 TC-04-210 The console screens show no horizontal scrolling from 360 px to 1920 px",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-210",
+      "name": "TC-02-169 TC-04-210 The console screens show no horizontal scrolling from 360 px to 1920 px",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-186",
+      "name": "TC-03-186 The storefront screens show no horizontal scrolling from 360 px to 1920 px",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-173",
+      "name": "TC-03-173 The category, search and product pages appear within 2 seconds for 95% of loads",
+      "status": "failed"
+    },
+    {
+      "id": "TC-02-159",
+      "name": "TC-02-159 TC-04-200 The console pages appear within 2 seconds for 95% of loads",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-200",
+      "name": "TC-02-159 TC-04-200 The console pages appear within 2 seconds for 95% of loads",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-160",
+      "name": "TC-02-160 The dashboard figures appear within 3 seconds for 95% of loads",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-02",
+      "name": "TC-01-02 TC-01-68 No console role offers a case queue or an agent screen",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-68",
+      "name": "TC-01-02 TC-01-68 No console role offers a case queue or an agent screen",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-45",
+      "name": "TC-02-45 Operator adds a category and sets a commission, new listings can use the category and the fee preview uses the new rate",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-48",
+      "name": "TC-02-48 TC-02-49 Operator approves a seller application with a reason, the seller is notified of the decision",
+      "status": "failed"
+    },
+    {
+      "id": "TC-02-49",
+      "name": "TC-02-48 TC-02-49 Operator approves a seller application with a reason, the seller is notified of the decision",
+      "status": "failed"
+    },
+    {
+      "id": "TC-02-52",
+      "name": "TC-02-52 Operator removes a listing with a reason, it disappears from browse and search, the seller is told why and the action is logged",
+      "status": "failed"
+    },
+    {
+      "id": "TC-02-55",
+      "name": "TC-02-55 Operator reviews the order history of a dispute and refunds it, both parties are notified and the refund is made",
+      "status": "failed"
+    },
+    {
+      "id": "TC-02-58",
+      "name": "TC-02-58 Operator opens the dashboard for a period and sees the counts that the API reports",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-38",
+      "name": "TC-02-38 TC-04-75 The application the applicant sees and the application the operator reviews show the same name and status",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-75",
+      "name": "TC-02-38 TC-04-75 The application the applicant sees and the application the operator reviews show the same name and status",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-56",
+      "name": "TC-04-56 TC-04-57 Seller publishes a complete draft so it appears in browse and search and unpublishes it so it no longer appears",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-57",
+      "name": "TC-04-56 TC-04-57 Seller publishes a complete draft so it appears in browse and search and unpublishes it so it no longer appears",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-58",
+      "name": "TC-04-58 Seller changes price and stock and customers see the new values; a listing with zero stock cannot be ordered",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-102",
+      "name": "TC-04-102 A price change that the seller saves is shown to customers on the product page",
+      "status": "failed"
+    },
+    {
+      "id": "TC-02-42",
+      "name": "TC-02-42 TC-04-78 The listings screens show the same listings and statuses that the API returns to the seller and to the operator",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-78",
+      "name": "TC-02-42 TC-04-78 The listings screens show the same listings and statuses that the API returns to the seller and to the operator",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-61",
+      "name": "TC-04-61 The seller is notified of a paid order and sees it with items, quantity, price and delivery address",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-62",
+      "name": "TC-04-62 TC-04-63 Seller marks an order shipped with carrier and tracking reference, the status becomes shipped and the customer is notified",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-63",
+      "name": "TC-04-62 TC-04-63 Seller marks an order shipped with carrier and tracking reference, the status becomes shipped and the customer is notified",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-66",
+      "name": "TC-04-66 Seller accepts a return request with a reason, the decision is recorded and the customer is notified",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-66",
+      "name": "TC-03-66 TC-04-51 The returns screens show the requests that the API lists, with the same status, for the customer and for the seller",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-51",
+      "name": "TC-03-66 TC-04-51 The returns screens show the requests that the API lists, with the same status, for the customer and for the seller",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-69",
+      "name": "TC-04-69 Seller opens the payout statement for a period and sees each order, the commission taken, the amount due and the payout date",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-111",
+      "name": "TC-04-111 A period without completed orders gives an empty statement list with no error",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-52",
+      "name": "TC-04-52 Seller submits name, contact and payout details and agrees to the terms and the application is recorded as pending with the expected approval time",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-89",
+      "name": "TC-04-89 The pending page says the application is pending and shows the expected approval time held in the setting",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-54",
+      "name": "TC-04-54 TC-04-84 Seller saves the required listing fields as a draft and sees which fields are still missing before publication",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-84",
+      "name": "TC-04-54 TC-04-84 Seller saves the required listing fields as a draft and sees which fields are still missing before publication",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-81",
+      "name": "TC-04-81 Seller uploads a picture of an accepted type and size and it is attached and shown in the listing preview",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-83",
+      "name": "TC-04-83 Seller sees the commission rate and the net amount received per sale in the price section",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-92",
+      "name": "TC-04-92 The listing form asks for the extra fields of the chosen category and for no other category",
+      "status": "failed"
+    }
+  ],
+  "target": "http://127.0.0.1:18081",
+  "evidence": "real-run",
+  "output_tail": "reason, the decision is recorded and the customer is notified \n    [journey] \u203a tests\\journey-seller-orders.spec.mjs:54:1 \u203a TC-03-66 TC-04-51 The returns screens show the requests that the API lists, with the same status, for the customer and for the seller \n    [journey] \u203a tests\\journey-seller-orders.spec.mjs:68:1 \u203a TC-04-69 Seller opens the payout statement for a period and sees each order, the commission taken, the amount due and the payout date \n    [journey] \u203a tests\\journey-seller-setup.spec.mjs:11:1 \u203a TC-04-52 Seller submits name, contact and payout details and agrees to the terms and the application is recorded as pending with the expected approval time \n    [journey] \u203a tests\\journey-seller-setup.spec.mjs:26:1 \u203a TC-04-89 The pending page says the application is pending and shows the expected approval time held in the setting \n    [journey] \u203a tests\\journey-seller-setup.spec.mjs:57:1 \u203a TC-04-81 Seller uploads a picture of an accepted type and size and it is attached and shown in the listing preview \n    [journey] \u203a tests\\journey-seller-setup.spec.mjs:84:1 \u203a TC-04-92 The listing form asks for the extra fields of the chosen category and for no other category \n  18 passed (1.6m)\n\n"
+}

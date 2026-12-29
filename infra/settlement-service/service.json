@@ -1,0 +1,14 @@
+{
+  "name": "infra-settlement-service",
+  "kind": "infrastructure",
+  "service": "settlement-service",
+  "environments": [
+    "dev",
+    "test",
+    "perf",
+    "stage",
+    "prod"
+  ],
+  "cloud": "GCP",
+  "tool": "Terraform"
+}

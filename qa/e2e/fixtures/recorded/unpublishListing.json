@@ -1,0 +1,26 @@
+{
+  "operationId": "unpublishListing",
+  "method": "DELETE",
+  "path": "/v1/listings/dd550b7c-689d-4a07-9037-8face4dc0f0d/publication",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57425",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 204,
+  "response": {
+    "headers": {},
+    "body": null
+  },
+  "recorded_from": "catalogue-service",
+  "environment": "local-stand-in"
+}

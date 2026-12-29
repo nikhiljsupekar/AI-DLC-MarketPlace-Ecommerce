@@ -1,0 +1,98 @@
+name: qa-e2e
+
+# The end-to-end journeys run on test or stage only. They start after a service pipeline of the Developer succeeded (workflow_run on test), when DevOps calls this workflow after its stage deployment
+# (workflow_call with target_env stage) or by hand. The tokens belong to the synthetic people of the environment and come from the secret store of the GitHub environment.
+on:
+  workflow_call:
+    inputs:
+      target_env:
+        description: test or stage
+        type: string
+        default: test
+    secrets:
+      E2E_TOKEN_CUSTOMER:
+        required: false
+      E2E_TOKEN_CUSTOMER_B:
+        required: false
+      E2E_TOKEN_CUSTOMER_POOL:
+        required: false
+      E2E_TOKEN_SELLER:
+        required: false
+      E2E_TOKEN_SELLER_B:
+        required: false
+      E2E_TOKEN_OPERATOR:
+        required: false
+      E2E_TOKEN_AGENT:
+        required: false
+      E2E_TOKEN_APPLICANT:
+        required: false
+      E2E_TOKEN_APPLICANT_B:
+        required: false
+      E2E_TOKEN_APPLICANT_C:
+        required: false
+      E2E_TOKEN_APPLICANT_D:
+        required: false
+      E2E_TOKEN_EXPIRED:
+        required: false
+      E2E_CONFIRMATION_CODE:
+        required: false
+      E2E_NEW_PASSWORD:
+        required: false
+      PAYMENT_SIGNING_SECRET:
+        required: false
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: test or stage
+        type: choice
+        options: [test, stage]
+        default: test
+  workflow_run:
+    workflows: ['api-entry', 'event-bus', 'identity-service', 'image-store', 'marketplace-store', 'account-and-seller-service', 'audit-and-insight-service', 'catalogue-service', 'discovery-service', 'inventory-service', 'notification-service', 'ordering-service', 'payment-service', 'reputation-service', 'returns-and-disputes-service', 'settlement-service', 'console-web', 'storefront-web']
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target_env || 'test' }}
+    env:
+      TARGET_ENV: ${{ inputs.target_env || 'test' }}
+      BASE_URL: ${{ vars.WEB_URL }}
+      CONSOLE_URL: ${{ vars.CONSOLE_URL }}
+      API_BASE_URL: ${{ vars.API_BASE_URL }}
+      RESTORE_DRILL_REPORT: ${{ vars.RESTORE_DRILL_REPORT }}
+      ALARM_DRILL_REPORT: ${{ vars.ALARM_DRILL_REPORT }}
+      E2E_TOKEN_CUSTOMER: ${{ secrets.E2E_TOKEN_CUSTOMER }}
+      E2E_TOKEN_CUSTOMER_B: ${{ secrets.E2E_TOKEN_CUSTOMER_B }}
+      E2E_TOKEN_CUSTOMER_POOL: ${{ secrets.E2E_TOKEN_CUSTOMER_POOL }}
+      E2E_TOKEN_SELLER: ${{ secrets.E2E_TOKEN_SELLER }}
+      E2E_TOKEN_SELLER_B: ${{ secrets.E2E_TOKEN_SELLER_B }}
+      E2E_TOKEN_OPERATOR: ${{ secrets.E2E_TOKEN_OPERATOR }}
+      E2E_TOKEN_AGENT: ${{ secrets.E2E_TOKEN_AGENT }}
+      E2E_TOKEN_APPLICANT: ${{ secrets.E2E_TOKEN_APPLICANT }}
+      E2E_TOKEN_APPLICANT_B: ${{ secrets.E2E_TOKEN_APPLICANT_B }}
+      E2E_TOKEN_APPLICANT_C: ${{ secrets.E2E_TOKEN_APPLICANT_C }}
+      E2E_TOKEN_APPLICANT_D: ${{ secrets.E2E_TOKEN_APPLICANT_D }}
+      E2E_TOKEN_EXPIRED: ${{ secrets.E2E_TOKEN_EXPIRED }}
+      E2E_CONFIRMATION_CODE: ${{ secrets.E2E_CONFIRMATION_CODE }}
+      E2E_NEW_PASSWORD: ${{ secrets.E2E_NEW_PASSWORD }}
+      PAYMENT_SIGNING_SECRET: ${{ secrets.PAYMENT_SIGNING_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: qa/e2e
+      - run: npx playwright test --project=journey
+        working-directory: qa/e2e
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: e2e-report-${{ env.TARGET_ENV }}
+          path: qa/e2e/test-results

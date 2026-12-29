@@ -1,0 +1,429 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Inventory Service",
+    "version": "1.0.0",
+    "description": "Holds the stock level of each listing. Reservations at checkout are internal calls of the Ordering Service and are not part of this API."
+  },
+  "servers": [
+    {
+      "url": "https://api.example.com",
+      "description": "Placeholder; replace with the deployed base URL"
+    }
+  ],
+  "x-hosted-by": {
+    "container": "Inventory Service",
+    "cloudService": "Cloud Run functions"
+  },
+  "tags": [
+    {
+      "name": "stocks"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/stocks/{listing_id}": {
+      "get": {
+        "operationId": "getStock",
+        "summary": "Read the stock, the reserved units and the availability of a listing",
+        "description": "Read the stock, the reserved units and the availability of a listing. Serves US-P1-05.",
+        "tags": [
+          "stocks"
+        ],
+        "x-story": [
+          "US-P1-05"
+        ],
+        "x-persona": [
+          "P1"
+        ],
+        "x-screens": [
+          "SCR-12"
+        ],
+        "x-sequences": [
+          "seq-01-customer-browse-and-pay.md"
+        ],
+        "parameters": [
+          {
+            "name": "listing_id",
+            "in": "path",
+            "required": true,
+            "description": "The Stock identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stock"
+                },
+                "example": {
+                  "listing_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                  "stock_quantity": 25,
+                  "reserved_quantity": 2,
+                  "available_quantity": 23,
+                  "updated_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "updateStock",
+        "summary": "Set the stock quantity of a listing; a zero stock cannot be ordered",
+        "description": "Set the stock quantity of a listing; a zero stock cannot be ordered. Serves US-P1-05.",
+        "tags": [
+          "stocks"
+        ],
+        "x-story": [
+          "US-P1-05"
+        ],
+        "x-persona": [
+          "P1"
+        ],
+        "x-screens": [
+          "SCR-12"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "listing_id",
+            "in": "path",
+            "required": true,
+            "description": "The Stock identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateStockRequest"
+              },
+              "example": {
+                "stock_quantity": 25
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stock"
+                },
+                "example": {
+                  "listing_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                  "stock_quantity": 25,
+                  "reserved_quantity": 2,
+                  "available_quantity": 23,
+                  "updated_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "required": [
+          "title",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri",
+            "description": "A URI reference that identifies the problem type"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem type"
+          },
+          "status": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599,
+            "description": "The HTTP status code"
+          },
+          "detail": {
+            "type": "string",
+            "description": "An explanation specific to this occurrence"
+          },
+          "instance": {
+            "type": "string",
+            "description": "A URI reference that identifies this occurrence"
+          },
+          "errors": {
+            "type": "array",
+            "description": "Field-level problems, for example the missing fields of a listing",
+            "items": {
+              "type": "object",
+              "description": "A field problem",
+              "required": [
+                "field",
+                "message"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Name of the field"
+                },
+                "message": {
+                  "type": "string",
+                  "description": "What is wrong"
+                }
+              }
+            }
+          },
+          "max_available_quantity": {
+            "type": "integer",
+            "description": "Maximum quantity that can be ordered now",
+            "minimum": 0
+          }
+        }
+      },
+      "Stock": {
+        "type": "object",
+        "description": "The stock of one listing",
+        "required": [
+          "listing_id",
+          "stock_quantity",
+          "reserved_quantity",
+          "available_quantity",
+          "updated_at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "listing_id": {
+            "type": "string",
+            "description": "Listing the stock belongs to",
+            "format": "uuid"
+          },
+          "stock_quantity": {
+            "type": "integer",
+            "description": "Units the seller can supply, never below zero",
+            "minimum": 0
+          },
+          "reserved_quantity": {
+            "type": "integer",
+            "description": "Units held for checkouts in progress, never above the stock",
+            "minimum": 0
+          },
+          "available_quantity": {
+            "type": "integer",
+            "description": "Units that can still be ordered: stock minus reserved",
+            "minimum": 0
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "When the stock last changed",
+            "format": "date-time"
+          }
+        }
+      },
+      "UpdateStockRequest": {
+        "type": "object",
+        "description": "The new stock quantity",
+        "required": [
+          "stock_quantity"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "stock_quantity": {
+            "type": "integer",
+            "description": "Units the seller can supply",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "The request is invalid",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The request is invalid",
+              "status": 400
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Authentication is missing or invalid",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Authentication is missing or invalid",
+              "status": 401
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "The resource does not exist",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The resource does not exist",
+              "status": 404
+            }
+          }
+        }
+      },
+      "TooManyRequests": {
+        "description": "Too many requests; retry after the time in Retry-After",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Too many requests; retry after the time in Retry-After",
+              "status": 429
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "The caller's role or ownership does not allow this operation",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The caller's role or ownership does not allow this operation",
+              "status": 403
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "The request conflicts with the current state of the resource",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The request conflicts with the current state of the resource",
+              "status": 409,
+              "detail": "The resource is not in a state that allows this request"
+            }
+          }
+        }
+      },
+      "ServiceUnavailable": {
+        "description": "A dependency is unavailable; retry later",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "A dependency is unavailable; retry later",
+              "status": 503
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "operationId": "deleteAccount",
+  "method": "DELETE",
+  "path": "/v1/accounts/29c70383-475d-44b0-bc4c-146ff9076a86",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:62333",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 202,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "status": "scheduled",
+      "completion_due": "2026-11-14T08:19:05.993Z"
+    }
+  },
+  "recorded_from": "account-and-seller-service",
+  "environment": "local-stand-in"
+}

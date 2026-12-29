@@ -1,0 +1,53 @@
+{
+  "operationId": "getDispute",
+  "method": "GET",
+  "path": "/v1/disputes/fb910a83-516b-49be-b145-6281c77bca17",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:58872",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "dispute_id": "fb910a83-516b-49be-b145-6281c77bca17",
+      "order_id": "fc4f7832-b879-427c-9edd-715709b1a190",
+      "customer_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+      "seller_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+      "status": "open",
+      "history": [
+        {
+          "at": "2026-10-10T08:20:23.889Z",
+          "event": "order paid"
+        },
+        {
+          "at": "2026-10-10T08:20:23.889Z",
+          "event": "payment confirmed"
+        },
+        {
+          "at": "2026-10-15T08:20:23.923Z",
+          "event": "customer asked to return the order: The item does not fit"
+        },
+        {
+          "at": "2026-10-15T08:20:23.954Z",
+          "event": "seller declined the request: The item was as described"
+        }
+      ],
+      "opened_at": "2026-10-15T08:20:23.954Z"
+    }
+  },
+  "recorded_from": "returns-and-disputes-service",
+  "environment": "local-stand-in"
+}

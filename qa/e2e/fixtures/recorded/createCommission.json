@@ -1,0 +1,41 @@
+{
+  "operationId": "createCommission",
+  "method": "POST",
+  "path": "/v1/commissions",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57746",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "idempotency-key": "key-mv99ppyg-ozt7j2",
+      "content-type": "application/json",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate",
+      "content-length": "59"
+    },
+    "body": {
+      "rate_percent": 12,
+      "reason": "Integration test sets a rate"
+    }
+  },
+  "status": 201,
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "location": "/v1/commissions/ee4e33b9-cc54-4f4a-aff8-d3be41022cf1"
+    },
+    "body": {
+      "commission_id": "ee4e33b9-cc54-4f4a-aff8-d3be41022cf1",
+      "rate_percent": 12,
+      "reason": "Integration test sets a rate",
+      "set_by": "cccccccc-cccc-4ccc-8ccc-ccccccccccc1",
+      "effective_from": "2026-10-15T08:19:34.729Z"
+    }
+  },
+  "recorded_from": "settlement-service",
+  "environment": "local-stand-in"
+}

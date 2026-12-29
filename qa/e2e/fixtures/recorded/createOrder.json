@@ -1,0 +1,50 @@
+{
+  "operationId": "createOrder",
+  "method": "POST",
+  "path": "/v1/orders",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57201",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "idempotency-key": "key-mv99pi1p-ku60th",
+      "content-type": "application/json",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate",
+      "content-length": "267"
+    },
+    "body": {
+      "cart_id": "a2efdd2c-3bf7-4be5-b38e-298465cf2448",
+      "delivery_address": {
+        "recipient_name": "Synthetic Customer",
+        "line1": "1 Test Street",
+        "city": "Testville",
+        "postal_code": "1000 AA",
+        "country": "NL"
+      },
+      "expected_total_minor": 5000,
+      "return_url": "https://shop.example.test/return"
+    }
+  },
+  "status": 202,
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "location": "/v1/payments/94bc1fc3-96c1-496b-b575-b9bb71bbae8d"
+    },
+    "body": {
+      "payment_id": "94bc1fc3-96c1-496b-b575-b9bb71bbae8d",
+      "payment_status": "pending",
+      "hosted_payment_url": "https://hosted.example.test/pay/94bc1fc3-96c1-496b-b575-b9bb71bbae8d",
+      "expires_at": "2026-10-15T08:49:24.473Z",
+      "total_minor": 5000,
+      "currency": "EUR"
+    }
+  },
+  "recorded_from": "ordering-service",
+  "environment": "local-stand-in"
+}

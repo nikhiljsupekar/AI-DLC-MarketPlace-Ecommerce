@@ -1,0 +1,158 @@
+{
+  "evidence": "real-run",
+  "kind": "terraform-validate",
+  "tool": "Terraform v1.16.5",
+  "started": "2026-11-16T20:10:49",
+  "finished": "2026-11-16T20:12:48",
+  "tree_sha256": "b9ae73db711514e915cefa71751f3f366ab370cb79ea7ce23deabbd571fef057",
+  "results": [
+    {
+      "folder": "infra/observability/environments/stage",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/observability/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/api-entry/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/event-bus/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/identity-service/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/image-store/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/marketplace-store/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/account-and-seller-service/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/audit-and-insight-service/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/catalogue-service/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/discovery-service/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/inventory-service/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/notification-service/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/ordering-service/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/payment-service/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/reputation-service/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/returns-and-disputes-service/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/settlement-service/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/console-web/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/storefront-web/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    {
+      "folder": "infra/synthetic-monitoring/environments/prod",
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    }
+  ],
+  "note": "terraform validate checks the syntax and the references of the configuration; it does not plan, apply or touch an account"
+}

@@ -1,0 +1,40 @@
+{
+  "operationId": "listNotifications",
+  "method": "GET",
+  "path": "/v1/notifications",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57179",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "notification_id": "3a6d745a-f776-503b-8212-93e8059fa478",
+          "event_type": "application_decided",
+          "subject": "Your seller application was approved",
+          "message": "Your seller application was approved. Reason: Synthetic reason r-mv99pgp0-y5bxh0",
+          "delivery_status": "delivered",
+          "created_at": "2026-10-15T08:19:22.774Z",
+          "delivered_at": "2026-10-15T08:19:22.784Z"
+        }
+      ]
+    }
+  },
+  "recorded_from": "notification-service",
+  "environment": "local-stand-in"
+}

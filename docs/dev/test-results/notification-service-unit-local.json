@@ -1,0 +1,117 @@
+{
+  "service": "notification-service",
+  "level": "unit",
+  "environment": "local",
+  "command": "node --test --test-reporter=tap \"tests/unit/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:41:23",
+  "finished": "2026-10-15T13:41:23",
+  "tool": "tap",
+  "passed": 26,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "id": "TC-01-33",
+      "name": "TC-01-33 TC-02-127 TC-03-126 TC-04-167 Notification Service step 1: picks the recipients of the event from the event its",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-127",
+      "name": "TC-01-33 TC-02-127 TC-03-126 TC-04-167 Notification Service step 1: picks the recipients of the event from the event its",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-126",
+      "name": "TC-01-33 TC-02-127 TC-03-126 TC-04-167 Notification Service step 1: picks the recipients of the event from the event its",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-167",
+      "name": "TC-01-33 TC-02-127 TC-03-126 TC-04-167 Notification Service step 1: picks the recipients of the event from the event its",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-34",
+      "name": "TC-01-34 TC-02-128 TC-03-127 TC-04-168 Notification Service step 2: creates one notification per event and recipient so ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-128",
+      "name": "TC-01-34 TC-02-128 TC-03-127 TC-04-168 Notification Service step 2: creates one notification per event and recipient so ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-127",
+      "name": "TC-01-34 TC-02-128 TC-03-127 TC-04-168 Notification Service step 2: creates one notification per event and recipient so ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-168",
+      "name": "TC-01-34 TC-02-128 TC-03-127 TC-04-168 Notification Service step 2: creates one notification per event and recipient so ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-35",
+      "name": "TC-01-35 TC-02-129 TC-03-128 TC-04-169 Notification Service step 3: builds the message from a template with the reason o",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-129",
+      "name": "TC-01-35 TC-02-129 TC-03-128 TC-04-169 Notification Service step 3: builds the message from a template with the reason o",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-128",
+      "name": "TC-01-35 TC-02-129 TC-03-128 TC-04-169 Notification Service step 3: builds the message from a template with the reason o",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-169",
+      "name": "TC-01-35 TC-02-129 TC-03-128 TC-04-169 Notification Service step 3: builds the message from a template with the reason o",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-36",
+      "name": "TC-01-36 TC-02-130 TC-03-129 TC-04-170 Notification Service step 4: records delivered or failed and retries with back-of",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-130",
+      "name": "TC-01-36 TC-02-130 TC-03-129 TC-04-170 Notification Service step 4: records delivered or failed and retries with back-of",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-129",
+      "name": "TC-01-36 TC-02-130 TC-03-129 TC-04-170 Notification Service step 4: records delivered or failed and retries with back-of",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-170",
+      "name": "TC-01-36 TC-02-130 TC-03-129 TC-04-170 Notification Service step 4: records delivered or failed and retries with back-of",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-37",
+      "name": "TC-01-37 TC-02-131 TC-03-130 TC-04-171 Notification Service failure handling: after repeated failure the notification is",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-131",
+      "name": "TC-01-37 TC-02-131 TC-03-130 TC-04-171 Notification Service failure handling: after repeated failure the notification is",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-130",
+      "name": "TC-01-37 TC-02-131 TC-03-130 TC-04-171 Notification Service failure handling: after repeated failure the notification is",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-171",
+      "name": "TC-01-37 TC-02-131 TC-03-130 TC-04-171 Notification Service failure handling: after repeated failure the notification is",
+      "status": "passed"
+    }
+  ],
+  "target": "local",
+  "evidence": "real-run"
+}

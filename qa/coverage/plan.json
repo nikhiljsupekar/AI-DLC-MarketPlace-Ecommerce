@@ -1,0 +1,281 @@
+{
+  "thresholds": {
+    "lines": 100,
+    "branches": 100
+  },
+  "services": [
+    {
+      "service": "account-and-seller-service",
+      "folder": "backend/account-and-seller-service",
+      "language": "nodejs",
+      "tool": "node:test",
+      "command": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\"",
+      "report": {
+        "format": "lcov",
+        "path": "coverage/lcov.info"
+      },
+      "sources": {
+        "folder": "src",
+        "extensions": [
+          ".js",
+          ".mjs",
+          ".cjs",
+          ".ts"
+        ]
+      },
+      "exclude": []
+    },
+    {
+      "service": "audit-and-insight-service",
+      "folder": "backend/audit-and-insight-service",
+      "language": "nodejs",
+      "tool": "node:test",
+      "command": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\"",
+      "report": {
+        "format": "lcov",
+        "path": "coverage/lcov.info"
+      },
+      "sources": {
+        "folder": "src",
+        "extensions": [
+          ".js",
+          ".mjs",
+          ".cjs",
+          ".ts"
+        ]
+      },
+      "exclude": []
+    },
+    {
+      "service": "catalogue-service",
+      "folder": "backend/catalogue-service",
+      "language": "nodejs",
+      "tool": "node:test",
+      "command": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\"",
+      "report": {
+        "format": "lcov",
+        "path": "coverage/lcov.info"
+      },
+      "sources": {
+        "folder": "src",
+        "extensions": [
+          ".js",
+          ".mjs",
+          ".cjs",
+          ".ts"
+        ]
+      },
+      "exclude": []
+    },
+    {
+      "service": "discovery-service",
+      "folder": "backend/discovery-service",
+      "language": "nodejs",
+      "tool": "node:test",
+      "command": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\"",
+      "report": {
+        "format": "lcov",
+        "path": "coverage/lcov.info"
+      },
+      "sources": {
+        "folder": "src",
+        "extensions": [
+          ".js",
+          ".mjs",
+          ".cjs",
+          ".ts"
+        ]
+      },
+      "exclude": []
+    },
+    {
+      "service": "inventory-service",
+      "folder": "backend/inventory-service",
+      "language": "nodejs",
+      "tool": "node:test",
+      "command": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\"",
+      "report": {
+        "format": "lcov",
+        "path": "coverage/lcov.info"
+      },
+      "sources": {
+        "folder": "src",
+        "extensions": [
+          ".js",
+          ".mjs",
+          ".cjs",
+          ".ts"
+        ]
+      },
+      "exclude": []
+    },
+    {
+      "service": "notification-service",
+      "folder": "backend/notification-service",
+      "language": "nodejs",
+      "tool": "node:test",
+      "command": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\"",
+      "report": {
+        "format": "lcov",
+        "path": "coverage/lcov.info"
+      },
+      "sources": {
+        "folder": "src",
+        "extensions": [
+          ".js",
+          ".mjs",
+          ".cjs",
+          ".ts"
+        ]
+      },
+      "exclude": []
+    },
+    {
+      "service": "ordering-service",
+      "folder": "backend/ordering-service",
+      "language": "nodejs",
+      "tool": "node:test",
+      "command": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\"",
+      "report": {
+        "format": "lcov",
+        "path": "coverage/lcov.info"
+      },
+      "sources": {
+        "folder": "src",
+        "extensions": [
+          ".js",
+          ".mjs",
+          ".cjs",
+          ".ts"
+        ]
+      },
+      "exclude": []
+    },
+    {
+      "service": "payment-service",
+      "folder": "backend/payment-service",
+      "language": "nodejs",
+      "tool": "node:test",
+      "command": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\"",
+      "report": {
+        "format": "lcov",
+        "path": "coverage/lcov.info"
+      },
+      "sources": {
+        "folder": "src",
+        "extensions": [
+          ".js",
+          ".mjs",
+          ".cjs",
+          ".ts"
+        ]
+      },
+      "exclude": []
+    },
+    {
+      "service": "reputation-service",
+      "folder": "backend/reputation-service",
+      "language": "nodejs",
+      "tool": "node:test",
+      "command": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\"",
+      "report": {
+        "format": "lcov",
+        "path": "coverage/lcov.info"
+      },
+      "sources": {
+        "folder": "src",
+        "extensions": [
+          ".js",
+          ".mjs",
+          ".cjs",
+          ".ts"
+        ]
+      },
+      "exclude": []
+    },
+    {
+      "service": "returns-and-disputes-service",
+      "folder": "backend/returns-and-disputes-service",
+      "language": "nodejs",
+      "tool": "node:test",
+      "command": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\"",
+      "report": {
+        "format": "lcov",
+        "path": "coverage/lcov.info"
+      },
+      "sources": {
+        "folder": "src",
+        "extensions": [
+          ".js",
+          ".mjs",
+          ".cjs",
+          ".ts"
+        ]
+      },
+      "exclude": []
+    },
+    {
+      "service": "settlement-service",
+      "folder": "backend/settlement-service",
+      "language": "nodejs",
+      "tool": "node:test",
+      "command": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\"",
+      "report": {
+        "format": "lcov",
+        "path": "coverage/lcov.info"
+      },
+      "sources": {
+        "folder": "src",
+        "extensions": [
+          ".js",
+          ".mjs",
+          ".cjs",
+          ".ts"
+        ]
+      },
+      "exclude": []
+    },
+    {
+      "service": "console-web",
+      "folder": "frontend/console-web",
+      "language": "react",
+      "tool": "vitest",
+      "command": "npx vitest run --coverage --coverage.include=\"src/**\" --coverage.reporter=lcov --coverage.reportsDirectory=coverage --coverage.thresholds.lines=100 --coverage.thresholds.branches=100",
+      "report": {
+        "format": "lcov",
+        "path": "coverage/lcov.info"
+      },
+      "sources": {
+        "folder": "src",
+        "extensions": [
+          ".js",
+          ".jsx",
+          ".ts",
+          ".tsx"
+        ]
+      },
+      "exclude": []
+    },
+    {
+      "service": "storefront-web",
+      "folder": "frontend/storefront-web",
+      "language": "react",
+      "tool": "vitest",
+      "command": "npx vitest run --coverage --coverage.include=\"src/**\" --coverage.reporter=lcov --coverage.reportsDirectory=coverage --coverage.thresholds.lines=100 --coverage.thresholds.branches=100",
+      "report": {
+        "format": "lcov",
+        "path": "coverage/lcov.info"
+      },
+      "sources": {
+        "folder": "src",
+        "extensions": [
+          ".js",
+          ".jsx",
+          ".ts",
+          ".tsx"
+        ]
+      },
+      "exclude": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "infra-marketplace-store",
+  "kind": "infrastructure",
+  "service": "marketplace-store",
+  "environments": [
+    "dev",
+    "test",
+    "perf",
+    "stage",
+    "prod"
+  ],
+  "cloud": "GCP",
+  "tool": "Terraform"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "ordering-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "functions-framework --source=src/handler.mjs --target=api",
+    "start:local": "node local/server.mjs",
+    "test": "node --test --test-reporter=tap \"tests/unit/**/*.test.mjs\"",
+    "test:integration": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "@google-cloud/firestore": "^9.3.1",
+    "@google-cloud/functions-framework": "^5.0.5",
+    "@google-cloud/kms": "^6.3.0",
+    "@google-cloud/pubsub": "^6.3.0"
+  }
+}

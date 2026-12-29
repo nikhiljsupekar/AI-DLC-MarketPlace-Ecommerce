@@ -1,0 +1,13 @@
+region                   = "us-central1"
+environment              = "dev"
+owner                    = "developer"
+min_instances            = 0
+max_instances            = 2
+concurrency              = 80
+timeout_seconds          = 30
+memory_mb                = 256
+log_retention_days       = 7
+alarm_error_threshold    = 50
+confirmation_dedup_hours = 24
+name_prefix              = "mkt"
+cors_allowed_origins     = ["https://mkt-dev-storefront-web-web-px64u3ck2q-uc.a.run.app", "https://mkt-dev-console-web-web-px64u3ck2q-uc.a.run.app"]

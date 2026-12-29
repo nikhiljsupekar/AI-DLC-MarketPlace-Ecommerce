@@ -1,0 +1,399 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Notification Service",
+    "version": "1.0.0",
+    "description": "Turns events into messages; this API lets a person read their notifications and delivery outcome."
+  },
+  "servers": [
+    {
+      "url": "https://api.example.com",
+      "description": "Placeholder; replace with the deployed base URL"
+    }
+  ],
+  "x-hosted-by": {
+    "container": "Notification Service",
+    "cloudService": "Cloud Run functions and Cloud Tasks"
+  },
+  "tags": [
+    {
+      "name": "notifications"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/notifications": {
+      "get": {
+        "operationId": "listNotifications",
+        "summary": "List the person's notifications and their delivery outcome",
+        "description": "List the person's notifications and their delivery outcome. Serves US-P1-06, US-P1-07, US-P3-02.",
+        "tags": [
+          "notifications"
+        ],
+        "x-story": [
+          "US-P1-06",
+          "US-P1-07",
+          "US-P3-02"
+        ],
+        "x-persona": [
+          "P1",
+          "P3"
+        ],
+        "x-screens": [],
+        "x-sequences": [
+          "seq-02-seller-publish-and-ship.md",
+          "seq-03-operator-commission-and-approval.md"
+        ],
+        "parameters": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of items to return",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "description": "Cursor returned by the previous page",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "delivery_status",
+            "in": "query",
+            "required": false,
+            "description": "Only notifications with this delivery status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "queued",
+                "delivered",
+                "failed"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationList"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "notification_id": "00000050-1a2b-4c3d-8e4f-0123456789ab",
+                      "event_type": "order_paid",
+                      "subject": "New order to ship",
+                      "message": "Order ORD-00000042 is paid. Please ship it.",
+                      "delivery_status": "delivered",
+                      "created_at": "2026-10-14T09:30:00Z",
+                      "delivered_at": "2026-10-14T09:31:10Z"
+                    }
+                  ],
+                  "next_page_token": "eyJvZmZzZXQiOjF9"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "required": [
+          "title",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri",
+            "description": "A URI reference that identifies the problem type"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem type"
+          },
+          "status": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599,
+            "description": "The HTTP status code"
+          },
+          "detail": {
+            "type": "string",
+            "description": "An explanation specific to this occurrence"
+          },
+          "instance": {
+            "type": "string",
+            "description": "A URI reference that identifies this occurrence"
+          },
+          "errors": {
+            "type": "array",
+            "description": "Field-level problems, for example the missing fields of a listing",
+            "items": {
+              "type": "object",
+              "description": "A field problem",
+              "required": [
+                "field",
+                "message"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Name of the field"
+                },
+                "message": {
+                  "type": "string",
+                  "description": "What is wrong"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Notification": {
+        "type": "object",
+        "description": "A message about an event and its delivery outcome",
+        "required": [
+          "notification_id",
+          "event_type",
+          "subject",
+          "message",
+          "delivery_status",
+          "created_at",
+          "delivered_at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "notification_id": {
+            "type": "string",
+            "description": "Identifier of the notification",
+            "format": "uuid"
+          },
+          "event_type": {
+            "type": "string",
+            "description": "Event the message tells about",
+            "enum": [
+              "order_paid",
+              "order_shipped",
+              "application_decided",
+              "listing_removed",
+              "request_decided",
+              "dispute_decided"
+            ]
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject line",
+            "maxLength": 160
+          },
+          "message": {
+            "type": "string",
+            "description": "Message text",
+            "maxLength": 2000
+          },
+          "delivery_status": {
+            "type": "string",
+            "description": "queued, then delivered or failed after retries for up to 5 minutes (NFR-17)",
+            "enum": [
+              "queued",
+              "delivered",
+              "failed"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When the event happened",
+            "format": "date-time"
+          },
+          "delivered_at": {
+            "type": "string",
+            "description": "When delivery succeeded",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "NotificationList": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Notification"
+            }
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "Cursor for the next page; absent on the last page"
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "The request is invalid",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The request is invalid",
+              "status": 400
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Authentication is missing or invalid",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Authentication is missing or invalid",
+              "status": 401
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "The resource does not exist",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The resource does not exist",
+              "status": 404
+            }
+          }
+        }
+      },
+      "TooManyRequests": {
+        "description": "Too many requests; retry after the time in Retry-After",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Too many requests; retry after the time in Retry-After",
+              "status": 429
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "The caller's role or ownership does not allow this operation",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The caller's role or ownership does not allow this operation",
+              "status": 403
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "The request conflicts with the current state of the resource",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The request conflicts with the current state of the resource",
+              "status": 409,
+              "detail": "The resource is not in a state that allows this request"
+            }
+          }
+        }
+      },
+      "ServiceUnavailable": {
+        "description": "A dependency is unavailable; retry later",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "A dependency is unavailable; retry later",
+              "status": 503
+            }
+          }
+        }
+      }
+    }
+  }
+}

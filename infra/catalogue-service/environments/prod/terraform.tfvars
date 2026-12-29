@@ -1,0 +1,11 @@
+region                = "us-central1"
+environment           = "prod"
+owner                 = "devops"
+min_instances         = 0
+max_instances         = 10
+concurrency           = 80
+timeout_seconds       = 30
+memory_mb             = 512
+log_retention_days    = 30
+alarm_error_threshold = 5
+name_prefix           = "mkt"

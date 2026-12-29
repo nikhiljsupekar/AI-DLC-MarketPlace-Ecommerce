@@ -1,0 +1,37 @@
+{
+  "operationId": "getAccount",
+  "method": "GET",
+  "path": "/v1/accounts/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:62333",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "account_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+      "email": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1@example.test",
+      "display_name": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+      "roles": [
+        "customer"
+      ],
+      "email_verified": true,
+      "created_at": "2026-10-15T08:19:03.910Z"
+    }
+  },
+  "recorded_from": "account-and-seller-service",
+  "environment": "local-stand-in"
+}

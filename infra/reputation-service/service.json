@@ -1,0 +1,14 @@
+{
+  "name": "infra-reputation-service",
+  "kind": "infrastructure",
+  "service": "reputation-service",
+  "environments": [
+    "dev",
+    "test",
+    "perf",
+    "stage",
+    "prod"
+  ],
+  "cloud": "GCP",
+  "tool": "Terraform"
+}

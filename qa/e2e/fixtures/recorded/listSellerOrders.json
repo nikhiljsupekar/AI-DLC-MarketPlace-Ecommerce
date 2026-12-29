@@ -1,0 +1,56 @@
+{
+  "operationId": "listSellerOrders",
+  "method": "GET",
+  "path": "/v1/seller-orders",
+  "query": "page_size=100",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57201",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "seller_order_id": "b7ed5b6e-2712-4cd0-996d-7ec1ed19bd31",
+          "order_id": "900eb8bd-8e13-416c-abc7-fd5ce0bb2470",
+          "order_number": "ORD-00000001",
+          "status": "paid",
+          "lines": [
+            {
+              "listing_id": "9e4340d6-f8ae-406c-a1a2-ed6a0762cebe",
+              "title": "Lamp 9e4340d6-f8ae-406c-a1a2-ed6a0762cebe",
+              "quantity": 2,
+              "unit_price_minor": 2500,
+              "line_total_minor": 5000
+            }
+          ],
+          "delivery_address": {
+            "recipient_name": "Synthetic Customer",
+            "line1": "1 Test Street",
+            "city": "Testville",
+            "postal_code": "1000 AA",
+            "country": "NL"
+          },
+          "total_minor": 5000,
+          "currency": "EUR",
+          "placed_at": "2026-10-15T08:19:24.481Z"
+        }
+      ]
+    }
+  },
+  "recorded_from": "ordering-service",
+  "environment": "local-stand-in"
+}

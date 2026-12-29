@@ -1,0 +1,14 @@
+{
+  "name": "infra-identity-service",
+  "kind": "infrastructure",
+  "service": "identity-service",
+  "environments": [
+    "dev",
+    "test",
+    "perf",
+    "stage",
+    "prod"
+  ],
+  "cloud": "GCP",
+  "tool": "Terraform"
+}

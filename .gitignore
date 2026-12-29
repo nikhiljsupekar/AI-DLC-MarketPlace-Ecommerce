@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+# coverage plan is source, not output
+!qa/coverage/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.log
+.env
+.env.*
+.playwright-mcp/
+/storefront-home.png

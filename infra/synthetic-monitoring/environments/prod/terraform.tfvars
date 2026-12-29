@@ -1,0 +1,15 @@
+region                      = "us-central1"
+environment                 = "prod"
+owner                       = "devops"
+name_prefix                 = "mkt"
+base_url                    = "https://prod.shop.example.invalid"
+console_url                 = "https://prod.console.example.invalid"
+api_base_url                = "https://prod.api.example.invalid"
+identity_base_url           = "https://identitytoolkit.googleapis.com"
+secret_id                   = "mkt-prod-synthetic-accounts"
+notification_endpoint       = "sre-alerts@example.invalid"
+schedule_minutes            = 5
+alarm_period_seconds        = 300
+alarm_evaluation_periods    = 2
+timeout_seconds             = 300
+availability_target_percent = 99.5

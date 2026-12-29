@@ -1,0 +1,107 @@
+{
+  "service": "account-and-seller-service",
+  "stage": "unit-test",
+  "environment": "local",
+  "command": "node --test --test-reporter=tap \"tests/unit/**/*.test.mjs\" && node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-16T18:02:30",
+  "finished": "2026-10-16T18:02:31",
+  "passed": 33,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "id": "TC-02-83",
+      "name": "TC-02-83 TC-03-102 TC-04-120 Account and Seller Service step 1: an application is checked and stored pending with the pa",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-102",
+      "name": "TC-02-83 TC-03-102 TC-04-120 Account and Seller Service step 1: an application is checked and stored pending with the pa",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-120",
+      "name": "TC-02-83 TC-03-102 TC-04-120 Account and Seller Service step 1: an application is checked and stored pending with the pa",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-84",
+      "name": "TC-02-84 TC-03-103 TC-04-121 Account and Seller Service step 2: a decision needs an operator and a reason of at least 10",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-103",
+      "name": "TC-02-84 TC-03-103 TC-04-121 Account and Seller Service step 2: a decision needs an operator and a reason of at least 10",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-121",
+      "name": "TC-02-84 TC-03-103 TC-04-121 Account and Seller Service step 2: a decision needs an operator and a reason of at least 10",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-85",
+      "name": "TC-02-85 TC-03-104 TC-04-122 Account and Seller Service step 3: on approval the seller role is granted and an applicatio",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-104",
+      "name": "TC-02-85 TC-03-104 TC-04-122 Account and Seller Service step 3: on approval the seller role is granted and an applicatio",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-122",
+      "name": "TC-02-85 TC-03-104 TC-04-122 Account and Seller Service step 3: on approval the seller role is granted and an applicatio",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-86",
+      "name": "TC-02-86 TC-03-105 TC-04-123 Account and Seller Service step 4: a verified deletion request removes or anonymises the pe",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-105",
+      "name": "TC-02-86 TC-03-105 TC-04-123 Account and Seller Service step 4: a verified deletion request removes or anonymises the pe",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-123",
+      "name": "TC-02-86 TC-03-105 TC-04-123 Account and Seller Service step 4: a verified deletion request removes or anonymises the pe",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-87",
+      "name": "TC-02-87 TC-03-106 TC-04-124 Account and Seller Service failure handling: on a store error the change is rolled back and",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-106",
+      "name": "TC-02-87 TC-03-106 TC-04-124 Account and Seller Service failure handling: on a store error the change is rolled back and",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-124",
+      "name": "TC-02-87 TC-03-106 TC-04-124 Account and Seller Service failure handling: on a store error the change is rolled back and",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-81",
+      "name": "TC-03-81 Sign-in is refused until the email address is verified",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-87",
+      "name": "TC-04-87 Account and Seller Service refuses an application without acceptance of the terms and stores nothing",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-69",
+      "name": "TC-02-69 A decision is recorded only once: the second decision is refused and the first stays",
+      "status": "passed"
+    }
+  ],
+  "target": "local",
+  "evidence": "real-run",
+  "output_tail": "\n\u2139   log.mjs             | 100.00 |   100.00 |  100.00 | \n\u2139   memory-store.mjs    | 100.00 |   100.00 |  100.00 | \n\u2139   outbox.mjs          | 100.00 |   100.00 |  100.00 | \n\u2139   page.mjs            | 100.00 |   100.00 |  100.00 | \n\u2139   runtime.mjs         | 100.00 |   100.00 |  100.00 | \n\u2139   util.mjs            | 100.00 |   100.00 |  100.00 | \n\u2139   validate.mjs        | 100.00 |   100.00 |  100.00 | \n\u2139  ports.mjs            | 100.00 |   100.00 |  100.00 | \n\u2139  routes.mjs           | 100.00 |   100.00 |  100.00 | \n\u2139  service.mjs          | 100.00 |   100.00 |  100.00 | \n\u2139 ----------------------------------------------------------------------\n\u2139 all files             | 100.00 |   100.00 |   97.13 | \n\u2139 ----------------------------------------------------------------------\n\u2139 end of coverage report\n\n"
+}

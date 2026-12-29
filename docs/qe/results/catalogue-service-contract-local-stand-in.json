@@ -1,0 +1,419 @@
+{
+  "service": "catalogue-service",
+  "level": "contract",
+  "environment": "local-stand-in",
+  "command": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:49:09",
+  "finished": "2026-10-15T13:49:11",
+  "tool": "recording-proxy",
+  "passed": 30,
+  "failed": 0,
+  "skipped": 8,
+  "cases": [
+    {
+      "id": "TC-02-08",
+      "name": "TC-02-08 TC-04-08 Catalogue Service handles listCategories on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-08",
+      "name": "TC-02-08 TC-04-08 Catalogue Service handles listCategories on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-09",
+      "name": "TC-02-09 Catalogue Service handles createCategory on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-10",
+      "name": "TC-02-10 Catalogue Service refuses createCategory without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-11",
+      "name": "TC-02-11 Catalogue Service handles listListings on dev for the operator",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-12",
+      "name": "TC-02-12 TC-04-12 Catalogue Service refuses listListings without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-12",
+      "name": "TC-02-12 TC-04-12 Catalogue Service refuses listListings without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-13",
+      "name": "TC-02-13 Catalogue Service handles createListingRemoval on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-14",
+      "name": "TC-02-14 Catalogue Service refuses createListingRemoval without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-15",
+      "name": "TC-02-15 createListingRemoval refuses a reason of 9 characters and accepts 10; the accepted action writes one audit entr",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-67",
+      "name": "TC-02-67 A category name that already exists is refused",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-72",
+      "name": "TC-02-72 A removal without a reason is refused and the listing stays published",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-81",
+      "name": "TC-02-81 TC-03-100 API Entry refuses a call when the role does not fit the route",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-100",
+      "name": "TC-02-81 TC-03-100 API Entry refuses a call when the role does not fit the route",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-126",
+      "name": "TC-02-126 TC-04-166 Marketplace Store rolls back a change when a write fails: neither document changes",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-166",
+      "name": "TC-02-126 TC-04-166 Marketplace Store rolls back a change when a write fails: neither document changes",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-03-117",
+      "name": "TC-03-117 TC-04-158 Image Store accepts an upload on a signed link and refuses it after the link expires",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-158",
+      "name": "TC-03-117 TC-04-158 Image Store accepts an upload on a signed link and refuses it after the link expires",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-03-118",
+      "name": "TC-03-118 TC-04-159 Image Store refuses an upload without a signed link",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-159",
+      "name": "TC-03-118 TC-04-159 Image Store refuses an upload without a signed link",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-09",
+      "name": "TC-04-09 Catalogue Service handles createListing on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-10",
+      "name": "TC-04-10 Catalogue Service refuses createListing without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-11",
+      "name": "TC-04-11 Catalogue Service handles listListings on dev for the seller",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-13",
+      "name": "TC-04-13 Catalogue Service handles getListing on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-14",
+      "name": "TC-04-14 Catalogue Service refuses getListing without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-15",
+      "name": "TC-04-15 Catalogue Service handles updateListing on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-16",
+      "name": "TC-04-16 Catalogue Service refuses updateListing without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-17",
+      "name": "TC-04-17 Catalogue Service handles createListingPhoto on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-18",
+      "name": "TC-04-18 Catalogue Service refuses createListingPhoto without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-19",
+      "name": "TC-04-19 Catalogue Service handles publishListing on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-20",
+      "name": "TC-04-20 Catalogue Service refuses publishListing without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-21",
+      "name": "TC-04-21 Catalogue Service handles unpublishListing on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-22",
+      "name": "TC-04-22 Catalogue Service refuses unpublishListing without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-93",
+      "name": "TC-04-93 Catalogue Service accepts the eighth photo and refuses the ninth",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-94",
+      "name": "TC-04-94 Image Store accepts 5 MB and refuses more than 5 MB",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-96",
+      "name": "TC-04-96 Catalogue Service refuses to publish an incomplete listing",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-97",
+      "name": "TC-04-97 Catalogue Service refuses to publish for a seller who is not approved",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-98",
+      "name": "TC-04-98 Catalogue Service keeps a change and retries when the event cannot be published",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-99",
+      "name": "TC-04-99 Unpublishing keeps the past orders of the listing",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-112",
+      "name": "TC-04-112 Scope guard: bulk upload is not offered in release 1",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-115",
+      "name": "TC-04-115 Scope guard: listing performance is not offered in release 1",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-154",
+      "name": "TC-04-154 Event Bus delivers a published event to every subscriber",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-165",
+      "name": "TC-04-165 Marketplace Store keeps documents separated by owner",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-208",
+      "name": "TC-04-208 Catalogue Service: accept listing photos within the stated limits of 8 photos and 5 MB",
+      "status": "passed"
+    }
+  ],
+  "target": "local stand-in",
+  "evidence": "real-run",
+  "exchanges": 128,
+  "operations": {
+    "listCategories": {
+      "method": "GET",
+      "path": "/v1/categories",
+      "exchanges": 14,
+      "statuses": [
+        200
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-01",
+        "SCR-11",
+        "SCR-16"
+      ]
+    },
+    "createCategory": {
+      "method": "POST",
+      "path": "/v1/categories",
+      "exchanges": 7,
+      "statuses": [
+        201,
+        403,
+        401,
+        409
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-16"
+      ]
+    },
+    "createListing": {
+      "method": "POST",
+      "path": "/v1/listings",
+      "exchanges": 25,
+      "statuses": [
+        201,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-11"
+      ]
+    },
+    "listListings": {
+      "method": "GET",
+      "path": "/v1/listings",
+      "exchanges": 8,
+      "statuses": [
+        200,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-12",
+        "SCR-18"
+      ]
+    },
+    "getListing": {
+      "method": "GET",
+      "path": "/v1/listings/{listing_id}",
+      "exchanges": 15,
+      "statuses": [
+        200,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-11",
+        "SCR-21",
+        "SCR-22"
+      ]
+    },
+    "updateListing": {
+      "method": "PATCH",
+      "path": "/v1/listings/{listing_id}",
+      "exchanges": 5,
+      "statuses": [
+        200,
+        409,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-11",
+        "SCR-12",
+        "SCR-22"
+      ]
+    },
+    "createListingPhoto": {
+      "method": "POST",
+      "path": "/v1/listings/{listing_id}/photos",
+      "exchanges": 31,
+      "statuses": [
+        201,
+        403,
+        401,
+        409,
+        400
+      ],
+      "violations": [
+        "createListingPhoto POST /v1/listings/c68485b4-b813-4877-acee-d2c85b5bc5e7/photos -> 400: request $.size_bytes: above maximum 5242880",
+        "createListingPhoto POST /v1/listings/c68485b4-b813-4877-acee-d2c85b5bc5e7/photos -> 400: request $.content_type: 'application/pdf' is not one of ['image/jpeg', 'image/png', 'image/webp']"
+      ],
+      "screens": [
+        "SCR-21"
+      ]
+    },
+    "publishListing": {
+      "method": "PUT",
+      "path": "/v1/listings/{listing_id}/publication",
+      "exchanges": 10,
+      "statuses": [
+        200,
+        403,
+        401,
+        409
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-12"
+      ]
+    },
+    "unpublishListing": {
+      "method": "DELETE",
+      "path": "/v1/listings/{listing_id}/publication",
+      "exchanges": 3,
+      "statuses": [
+        204,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-12"
+      ]
+    },
+    "createListingRemoval": {
+      "method": "POST",
+      "path": "/v1/listings/{listing_id}/removals",
+      "exchanges": 9,
+      "statuses": [
+        201,
+        409,
+        403,
+        401,
+        400
+      ],
+      "violations": [
+        "createListingRemoval POST /v1/listings/b94ec7d7-4c35-4937-925d-6dfae8ed24f7/removals -> 400: request $.reason: shorter than minLength 10",
+        "createListingRemoval POST /v1/listings/2e7ebb0c-835f-4e27-b13a-2ae57716d654/removals -> 400: request $.reason: shorter than minLength 10",
+        "createListingRemoval POST /v1/listings/2e7ebb0c-835f-4e27-b13a-2ae57716d654/removals -> 400: request $: required property 'reason' is missing"
+      ],
+      "screens": [
+        "SCR-18"
+      ]
+    }
+  },
+  "violations": [
+    "createListingRemoval POST /v1/listings/b94ec7d7-4c35-4937-925d-6dfae8ed24f7/removals -> 400: request $.reason: shorter than minLength 10",
+    "GET /v1/audit-entries -> 404: GET /v1/audit-entries matches no operation of the OpenAPI documents",
+    "createListingRemoval POST /v1/listings/2e7ebb0c-835f-4e27-b13a-2ae57716d654/removals -> 400: request $.reason: shorter than minLength 10",
+    "createListingRemoval POST /v1/listings/2e7ebb0c-835f-4e27-b13a-2ae57716d654/removals -> 400: request $: required property 'reason' is missing",
+    "createListingPhoto POST /v1/listings/c68485b4-b813-4877-acee-d2c85b5bc5e7/photos -> 400: request $.size_bytes: above maximum 5242880",
+    "createListingPhoto POST /v1/listings/c68485b4-b813-4877-acee-d2c85b5bc5e7/photos -> 400: request $.content_type: 'application/pdf' is not one of ['image/jpeg', 'image/png', 'image/webp']"
+  ],
+  "fixtures": [
+    "qa/e2e/fixtures/recorded/listCategories.json",
+    "qa/e2e/fixtures/recorded/createCategory.json",
+    "qa/e2e/fixtures/recorded/createListing.json",
+    "qa/e2e/fixtures/recorded/listListings.json",
+    "qa/e2e/fixtures/recorded/createListingPhoto.json",
+    "qa/e2e/fixtures/recorded/publishListing.json",
+    "qa/e2e/fixtures/recorded/createListingRemoval.json",
+    "qa/e2e/fixtures/recorded/getListing.json",
+    "qa/e2e/fixtures/recorded/updateListing.json",
+    "qa/e2e/fixtures/recorded/unpublishListing.json"
+  ]
+}

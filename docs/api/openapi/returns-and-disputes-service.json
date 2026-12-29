@@ -1,0 +1,1219 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Returns and Disputes Service",
+    "version": "1.0.0",
+    "description": "Handles cancellation and return requests, the seller's answer and the operator's dispute settlement. Refunds are issued by internal calls to the Payment Service."
+  },
+  "servers": [
+    {
+      "url": "https://api.example.com",
+      "description": "Placeholder; replace with the deployed base URL"
+    }
+  ],
+  "x-hosted-by": {
+    "container": "Returns and Disputes Service",
+    "cloudService": "Cloud Run functions"
+  },
+  "tags": [
+    {
+      "name": "requests"
+    },
+    {
+      "name": "disputes"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/requests": {
+      "post": {
+        "operationId": "createRequest",
+        "summary": "Ask to cancel or return an eligible order with a reason",
+        "description": "Ask to cancel or return an eligible order with a reason. Serves US-P2-10.",
+        "tags": [
+          "requests"
+        ],
+        "x-story": [
+          "US-P2-10"
+        ],
+        "x-persona": [
+          "P2"
+        ],
+        "x-screens": [
+          "SCR-08"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Client-chosen key that makes a retried request safe",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRequestRequest"
+              },
+              "example": {
+                "order_id": "0000000a-1a2b-4c3d-8e4f-0123456789ab",
+                "kind": "return",
+                "reason": "The mug arrived with a chipped handle."
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The resource was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Request"
+                },
+                "example": {
+                  "request_id": "00000064-1a2b-4c3d-8e4f-0123456789ab",
+                  "order_id": "0000000a-1a2b-4c3d-8e4f-0123456789ab",
+                  "kind": "return",
+                  "reason": "The mug arrived with a chipped handle.",
+                  "status": "pending",
+                  "decision_reason": null,
+                  "created_at": "2026-10-14T09:30:00Z",
+                  "decided_at": null
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "URL of the created resource",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "description": "The order is not eligible: delivered outside the return period or already cancelled",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "The order is not eligible: delivered outside the return period or already cancelled",
+                  "status": 409
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listRequests",
+        "summary": "List the customer's requests, or the requests on the seller's orders, with their status",
+        "description": "List the customer's requests, or the requests on the seller's orders, with their status. Serves US-P2-10, US-P1-08.",
+        "tags": [
+          "requests"
+        ],
+        "x-story": [
+          "US-P2-10",
+          "US-P1-08"
+        ],
+        "x-persona": [
+          "P2",
+          "P1"
+        ],
+        "x-screens": [
+          "SCR-08",
+          "SCR-14"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of items to return",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "description": "Cursor returned by the previous page",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Only requests with this status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "accepted",
+                "declined"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestList"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "request_id": "00000064-1a2b-4c3d-8e4f-0123456789ab",
+                      "order_id": "0000000a-1a2b-4c3d-8e4f-0123456789ab",
+                      "kind": "return",
+                      "reason": "The mug arrived with a chipped handle.",
+                      "status": "pending",
+                      "decision_reason": null,
+                      "created_at": "2026-10-14T09:30:00Z",
+                      "decided_at": null
+                    }
+                  ],
+                  "next_page_token": "eyJvZmZzZXQiOjF9"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/requests/{request_id}": {
+      "get": {
+        "operationId": "getRequest",
+        "summary": "Read one request with its status and the seller's decision",
+        "description": "Read one request with its status and the seller's decision. Serves US-P2-10, US-P1-08.",
+        "tags": [
+          "requests"
+        ],
+        "x-story": [
+          "US-P2-10",
+          "US-P1-08"
+        ],
+        "x-persona": [
+          "P2",
+          "P1"
+        ],
+        "x-screens": [
+          "SCR-08",
+          "SCR-14"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "description": "The Request identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Request"
+                },
+                "example": {
+                  "request_id": "00000064-1a2b-4c3d-8e4f-0123456789ab",
+                  "order_id": "0000000a-1a2b-4c3d-8e4f-0123456789ab",
+                  "kind": "return",
+                  "reason": "The mug arrived with a chipped handle.",
+                  "status": "pending",
+                  "decision_reason": null,
+                  "created_at": "2026-10-14T09:30:00Z",
+                  "decided_at": null
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/requests/{request_id}/decisions": {
+      "post": {
+        "operationId": "createRequestDecision",
+        "summary": "Accept or decline a request with a reason; an accepted request triggers a refund",
+        "description": "Accept or decline a request with a reason; an accepted request triggers a refund. Serves US-P1-08.",
+        "tags": [
+          "requests"
+        ],
+        "x-story": [
+          "US-P1-08"
+        ],
+        "x-persona": [
+          "P1"
+        ],
+        "x-screens": [
+          "SCR-14"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "description": "The Request identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Client-chosen key that makes a retried request safe",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRequestDecisionRequest"
+              },
+              "example": {
+                "decision": "accepted",
+                "reason": "Damage confirmed by the photo."
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The resource was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Request"
+                },
+                "example": {
+                  "request_id": "00000064-1a2b-4c3d-8e4f-0123456789ab",
+                  "order_id": "0000000a-1a2b-4c3d-8e4f-0123456789ab",
+                  "kind": "return",
+                  "reason": "The mug arrived with a chipped handle.",
+                  "status": "pending",
+                  "decision_reason": null,
+                  "created_at": "2026-10-14T09:30:00Z",
+                  "decided_at": null
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "URL of the created resource",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "The request was already decided",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "The request was already decided",
+                  "status": 409
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/disputes": {
+      "get": {
+        "operationId": "listDisputes",
+        "summary": "List disputed orders for the operator",
+        "description": "List disputed orders for the operator. Serves US-P3-04.",
+        "tags": [
+          "disputes"
+        ],
+        "x-story": [
+          "US-P3-04"
+        ],
+        "x-persona": [
+          "P3"
+        ],
+        "x-screens": [
+          "SCR-19"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of items to return",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "description": "Cursor returned by the previous page",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Only disputes with this status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "open",
+                "refunded",
+                "rejected"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputeList"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "dispute_id": "0000006e-1a2b-4c3d-8e4f-0123456789ab",
+                      "order_id": "0000000a-1a2b-4c3d-8e4f-0123456789ab",
+                      "customer_id": "00000001-1a2b-4c3d-8e4f-0123456789ab",
+                      "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                      "status": "open",
+                      "history": [
+                        {
+                          "at": "2026-10-14T09:30:00Z",
+                          "event": "Customer says the item never arrived"
+                        }
+                      ],
+                      "refund_amount_minor": null,
+                      "decision_reason": null,
+                      "decided_at": null,
+                      "opened_at": "2026-10-14T09:30:00Z"
+                    }
+                  ],
+                  "next_page_token": "eyJvZmZzZXQiOjF9"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/disputes/{dispute_id}": {
+      "get": {
+        "operationId": "getDispute",
+        "summary": "Read one disputed order with its history",
+        "description": "Read one disputed order with its history. Serves US-P3-04.",
+        "tags": [
+          "disputes"
+        ],
+        "x-story": [
+          "US-P3-04"
+        ],
+        "x-persona": [
+          "P3"
+        ],
+        "x-screens": [
+          "SCR-19"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "dispute_id",
+            "in": "path",
+            "required": true,
+            "description": "The Dispute identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dispute"
+                },
+                "example": {
+                  "dispute_id": "0000006e-1a2b-4c3d-8e4f-0123456789ab",
+                  "order_id": "0000000a-1a2b-4c3d-8e4f-0123456789ab",
+                  "customer_id": "00000001-1a2b-4c3d-8e4f-0123456789ab",
+                  "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                  "status": "open",
+                  "history": [
+                    {
+                      "at": "2026-10-14T09:30:00Z",
+                      "event": "Customer says the item never arrived"
+                    }
+                  ],
+                  "refund_amount_minor": null,
+                  "decision_reason": null,
+                  "decided_at": null,
+                  "opened_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/disputes/{dispute_id}/decisions": {
+      "post": {
+        "operationId": "createDisputeDecision",
+        "summary": "Settle a dispute by refund or rejection with a reason of at least 10 characters",
+        "description": "Settle a dispute by refund or rejection with a reason of at least 10 characters. Serves US-P3-04. The reason must have at least 10 characters; the decision is written to the audit record kept for 12 months and is refused if the entry cannot be written.",
+        "tags": [
+          "disputes"
+        ],
+        "x-story": [
+          "US-P3-04"
+        ],
+        "x-persona": [
+          "P3"
+        ],
+        "x-screens": [
+          "SCR-19"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "dispute_id",
+            "in": "path",
+            "required": true,
+            "description": "The Dispute identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Client-chosen key that makes a retried request safe",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDisputeDecisionRequest"
+              },
+              "example": {
+                "decision": "refund",
+                "reason": "Tracking shows the parcel was lost in transit.",
+                "refund_amount_minor": 3600
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The resource was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dispute"
+                },
+                "example": {
+                  "dispute_id": "0000006e-1a2b-4c3d-8e4f-0123456789ab",
+                  "order_id": "0000000a-1a2b-4c3d-8e4f-0123456789ab",
+                  "customer_id": "00000001-1a2b-4c3d-8e4f-0123456789ab",
+                  "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                  "status": "open",
+                  "history": [
+                    {
+                      "at": "2026-10-14T09:30:00Z",
+                      "event": "Customer says the item never arrived"
+                    }
+                  ],
+                  "refund_amount_minor": null,
+                  "decision_reason": null,
+                  "decided_at": null,
+                  "opened_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "URL of the created resource",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "The dispute was already settled or the refund exceeds the amount paid",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "The dispute was already settled or the refund exceeds the amount paid",
+                  "status": 409
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "required": [
+          "title",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri",
+            "description": "A URI reference that identifies the problem type"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem type"
+          },
+          "status": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599,
+            "description": "The HTTP status code"
+          },
+          "detail": {
+            "type": "string",
+            "description": "An explanation specific to this occurrence"
+          },
+          "instance": {
+            "type": "string",
+            "description": "A URI reference that identifies this occurrence"
+          },
+          "errors": {
+            "type": "array",
+            "description": "Field-level problems, for example the missing fields of a listing",
+            "items": {
+              "type": "object",
+              "description": "A field problem",
+              "required": [
+                "field",
+                "message"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Name of the field"
+                },
+                "message": {
+                  "type": "string",
+                  "description": "What is wrong"
+                }
+              }
+            }
+          }
+        }
+      },
+      "CreateRequestRequest": {
+        "type": "object",
+        "description": "A customer's ask to cancel or return an order",
+        "required": [
+          "order_id",
+          "kind",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order concerned",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "cancellation or return",
+            "enum": [
+              "cancellation",
+              "return"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why the customer asks",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        }
+      },
+      "Request": {
+        "type": "object",
+        "description": "A cancellation or return request and the seller's answer",
+        "required": [
+          "request_id",
+          "order_id",
+          "kind",
+          "reason",
+          "status",
+          "created_at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "description": "Identifier",
+            "format": "uuid"
+          },
+          "order_id": {
+            "type": "string",
+            "description": "Order concerned",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "cancellation or return",
+            "enum": [
+              "cancellation",
+              "return"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "description": "Customer's reason"
+          },
+          "status": {
+            "type": "string",
+            "description": "pending until the seller answers",
+            "enum": [
+              "pending",
+              "accepted",
+              "declined"
+            ]
+          },
+          "decision_reason": {
+            "type": "string",
+            "description": "Seller's reason for the decision",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When it was submitted",
+            "format": "date-time"
+          },
+          "decided_at": {
+            "type": "string",
+            "description": "When the seller decided",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "RequestList": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Request"
+            }
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "Cursor for the next page; absent on the last page"
+          }
+        }
+      },
+      "CreateRequestDecisionRequest": {
+        "type": "object",
+        "description": "The seller's answer",
+        "required": [
+          "decision",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "type": "string",
+            "description": "An accepted request triggers a refund",
+            "enum": [
+              "accepted",
+              "declined"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "description": "Reason for the decision",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      },
+      "Dispute": {
+        "type": "object",
+        "description": "A disputed order and its history",
+        "required": [
+          "dispute_id",
+          "order_id",
+          "customer_id",
+          "seller_id",
+          "status",
+          "history",
+          "opened_at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "dispute_id": {
+            "type": "string",
+            "description": "Identifier",
+            "format": "uuid"
+          },
+          "order_id": {
+            "type": "string",
+            "description": "Order disputed",
+            "format": "uuid"
+          },
+          "customer_id": {
+            "type": "string",
+            "description": "Customer",
+            "format": "uuid"
+          },
+          "seller_id": {
+            "type": "string",
+            "description": "Seller",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "description": "open until the operator settles it",
+            "enum": [
+              "open",
+              "refunded",
+              "rejected"
+            ]
+          },
+          "history": {
+            "type": "array",
+            "description": "Events of the dispute, oldest first",
+            "items": {
+              "type": "object",
+              "description": "An event",
+              "required": [
+                "at",
+                "event"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "type": "string",
+                  "description": "When",
+                  "format": "date-time"
+                },
+                "event": {
+                  "type": "string",
+                  "description": "What happened"
+                }
+              }
+            }
+          },
+          "refund_amount_minor": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 1,
+            "description": "Amount refunded in minor units"
+          },
+          "decision_reason": {
+            "type": "string",
+            "description": "Operator's reason",
+            "nullable": true
+          },
+          "decided_at": {
+            "type": "string",
+            "description": "When the operator decided",
+            "format": "date-time",
+            "nullable": true
+          },
+          "opened_at": {
+            "type": "string",
+            "description": "When the dispute was opened",
+            "format": "date-time"
+          }
+        }
+      },
+      "DisputeList": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Dispute"
+            }
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "Cursor for the next page; absent on the last page"
+          }
+        }
+      },
+      "CreateDisputeDecisionRequest": {
+        "type": "object",
+        "description": "The operator's settlement",
+        "required": [
+          "decision",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "type": "string",
+            "description": "refund returns money to the customer; reject keeps the order as it is",
+            "enum": [
+              "refund",
+              "reject"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "description": "Reason for the decision, at least 10 characters, kept in the audit record for 12 months",
+            "minLength": 10,
+            "maxLength": 500
+          },
+          "refund_amount_minor": {
+            "type": "integer",
+            "description": "Amount to refund in minor units; required for a refund and never above the amount paid",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "The request is invalid",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The request is invalid",
+              "status": 400
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Authentication is missing or invalid",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Authentication is missing or invalid",
+              "status": 401
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "The resource does not exist",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The resource does not exist",
+              "status": 404
+            }
+          }
+        }
+      },
+      "TooManyRequests": {
+        "description": "Too many requests; retry after the time in Retry-After",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Too many requests; retry after the time in Retry-After",
+              "status": 429
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "The caller's role or ownership does not allow this operation",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The caller's role or ownership does not allow this operation",
+              "status": 403
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "The request conflicts with the current state of the resource",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The request conflicts with the current state of the resource",
+              "status": 409,
+              "detail": "The resource is not in a state that allows this request"
+            }
+          }
+        }
+      },
+      "ServiceUnavailable": {
+        "description": "A dependency is unavailable; retry later",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "A dependency is unavailable; retry later",
+              "status": 503
+            }
+          }
+        }
+      }
+    }
+  }
+}

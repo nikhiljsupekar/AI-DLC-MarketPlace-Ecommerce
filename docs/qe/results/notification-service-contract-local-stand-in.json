@@ -1,0 +1,95 @@
+{
+  "service": "notification-service",
+  "level": "contract",
+  "environment": "local-stand-in",
+  "command": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:49:22",
+  "finished": "2026-10-15T13:49:23",
+  "tool": "recording-proxy",
+  "passed": 6,
+  "failed": 0,
+  "skipped": 3,
+  "cases": [
+    {
+      "id": "TC-01-38",
+      "name": "TC-01-38 TC-03-131 Notification Service works with its real dependencies on dev: an event becomes a notification with a ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-131",
+      "name": "TC-01-38 TC-03-131 Notification Service works with its real dependencies on dev: an event becomes a notification with a ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-29",
+      "name": "TC-02-29 Notification Service handles listNotifications on dev for the operator",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-30",
+      "name": "TC-02-30 TC-04-48 Notification Service refuses listNotifications without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-48",
+      "name": "TC-02-30 TC-04-48 Notification Service refuses listNotifications without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-47",
+      "name": "TC-04-47 Notification Service handles listNotifications on dev for the seller",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-104",
+      "name": "TC-04-104 A notification record exists after the payment is confirmed",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-107",
+      "name": "TC-04-107 Shipping marks the order shipped and tells the customer",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-116",
+      "name": "TC-04-116 API Entry routes a call with a valid token to the owning service",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-117",
+      "name": "TC-04-117 API Entry refuses a call with an invalid or expired token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-155",
+      "name": "TC-04-155 Event Bus redelivers an event when a subscriber fails and a repeat changes nothing",
+      "status": "skipped"
+    }
+  ],
+  "target": "local stand-in",
+  "evidence": "real-run",
+  "exchanges": 17,
+  "operations": {
+    "listNotifications": {
+      "method": "GET",
+      "path": "/v1/notifications",
+      "exchanges": 14,
+      "statuses": [
+        200,
+        401,
+        403
+      ],
+      "violations": [],
+      "screens": []
+    }
+  },
+  "violations": [
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents"
+  ],
+  "fixtures": [
+    "qa/e2e/fixtures/recorded/listNotifications.json"
+  ]
+}

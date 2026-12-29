@@ -1,0 +1,51 @@
+{
+  "operationId": "getListing",
+  "method": "GET",
+  "path": "/v1/listings/d480cf2f-a60e-41a7-ac13-62ab23ea6d76",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57425",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "listing_id": "d480cf2f-a60e-41a7-ac13-62ab23ea6d76",
+      "seller_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+      "status": "published",
+      "version": 2,
+      "missing_fields": [],
+      "photos": [
+        {
+          "photo_id": "faa4daa2-a0ca-46ca-ae17-b067f0f38956",
+          "alt_text": "A synthetic lamp",
+          "content_type": "image/png",
+          "size_bytes": 1000,
+          "url": "https://images.example.test/listings/d480cf2f-a60e-41a7-ac13-62ab23ea6d76/faa4daa2-a0ca-46ca-ae17-b067f0f38956"
+        }
+      ],
+      "created_at": "2026-10-15T08:19:09.870Z",
+      "updated_at": "2026-10-15T08:19:09.917Z",
+      "title": "Synthetic lamp-mv99p6s9-n3lme8",
+      "description": "A synthetic listing for the integration tests",
+      "category_id": "ddfef13c-5eeb-40c3-a290-d04059a8b54d",
+      "price_minor": 2500,
+      "currency": "EUR",
+      "stock_quantity": 2
+    }
+  },
+  "recorded_from": "catalogue-service",
+  "environment": "local-stand-in"
+}

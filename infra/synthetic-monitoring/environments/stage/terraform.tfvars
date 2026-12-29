@@ -1,0 +1,15 @@
+region                      = "us-central1"
+environment                 = "stage"
+owner                       = "devops"
+name_prefix                 = "mkt"
+base_url                    = "https://stage.shop.example.invalid"
+console_url                 = "https://stage.console.example.invalid"
+api_base_url                = "https://stage.api.example.invalid"
+identity_base_url           = "https://identitytoolkit.googleapis.com"
+secret_id                   = "mkt-stage-synthetic-accounts"
+notification_endpoint       = "sre-alerts@example.invalid"
+schedule_minutes            = 15
+alarm_period_seconds        = 900
+alarm_evaluation_periods    = 2
+timeout_seconds             = 300
+availability_target_percent = 99.5

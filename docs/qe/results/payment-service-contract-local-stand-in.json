@@ -1,0 +1,118 @@
+{
+  "service": "payment-service",
+  "level": "contract",
+  "environment": "local-stand-in",
+  "command": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:49:28",
+  "finished": "2026-10-15T13:49:29",
+  "tool": "recording-proxy",
+  "passed": 8,
+  "failed": 0,
+  "skipped": 2,
+  "cases": [
+    {
+      "id": "TC-01-52",
+      "name": "TC-01-52 TC-04-184 Payment Service works with its real dependencies on dev: a payment starts on the hosted page and a si",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-184",
+      "name": "TC-01-52 TC-04-184 Payment Service works with its real dependencies on dev: a payment starts on the hosted page and a si",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-75",
+      "name": "TC-02-75 A failed refund keeps the decision and marks the refund pending repair",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-03-27",
+      "name": "TC-03-27 Payment Service handles getPayment on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-28",
+      "name": "TC-03-28 Payment Service refuses getPayment without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-29",
+      "name": "TC-03-29 Payment Service handles confirmPayment on dev: the signed notification is accepted once",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-84",
+      "name": "TC-03-84 A signed confirmation creates the order and turns reservations into sales",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-03-85",
+      "name": "TC-03-85 A confirmation with a wrong signature is rejected",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-86",
+      "name": "TC-03-86 A repeated confirmation records no second payment",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-89",
+      "name": "TC-03-89 No card data appears in requests, responses, stored records or logs",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-179",
+      "name": "TC-03-179 Payment Service: keeps card numbers out of its own storage by using the payment provider hosted entry",
+      "status": "passed"
+    }
+  ],
+  "target": "local stand-in",
+  "evidence": "real-run",
+  "exchanges": 26,
+  "operations": {
+    "getPayment": {
+      "method": "GET",
+      "path": "/v1/payments/{payment_id}",
+      "exchanges": 9,
+      "statuses": [
+        200,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-06"
+      ]
+    },
+    "confirmPayment": {
+      "method": "POST",
+      "path": "/v1/payments/confirmations",
+      "exchanges": 9,
+      "statuses": [
+        200,
+        401,
+        400
+      ],
+      "violations": [
+        "confirmPayment POST /v1/payments/confirmations -> 401: required header parameter 'X-Payment-Signature' is missing"
+      ],
+      "screens": []
+    }
+  },
+  "violations": [
+    "POST /internal/v1/payments -> 201: POST /internal/v1/payments matches no operation of the OpenAPI documents",
+    "POST /internal/v1/payments -> 201: POST /internal/v1/payments matches no operation of the OpenAPI documents",
+    "POST /internal/v1/payments -> 201: POST /internal/v1/payments matches no operation of the OpenAPI documents",
+    "POST /internal/v1/payments -> 201: POST /internal/v1/payments matches no operation of the OpenAPI documents",
+    "POST /internal/v1/payments -> 201: POST /internal/v1/payments matches no operation of the OpenAPI documents",
+    "confirmPayment POST /v1/payments/confirmations -> 401: required header parameter 'X-Payment-Signature' is missing",
+    "POST /internal/v1/payments -> 201: POST /internal/v1/payments matches no operation of the OpenAPI documents",
+    "POST /internal/v1/payments -> 201: POST /internal/v1/payments matches no operation of the OpenAPI documents",
+    "POST /internal/v1/payments -> 201: POST /internal/v1/payments matches no operation of the OpenAPI documents"
+  ],
+  "fixtures": [
+    "qa/e2e/fixtures/recorded/getPayment.json",
+    "qa/e2e/fixtures/recorded/confirmPayment.json"
+  ]
+}

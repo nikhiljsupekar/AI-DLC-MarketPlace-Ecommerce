@@ -1,0 +1,52 @@
+{
+  "service": "reputation-service",
+  "level": "integration",
+  "environment": "local-stand-in",
+  "command": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:41:58",
+  "finished": "2026-10-15T13:41:58",
+  "tool": "tap",
+  "passed": 6,
+  "failed": 0,
+  "skipped": 1,
+  "cases": [
+    {
+      "id": "TC-03-10",
+      "name": "TC-03-10 Reputation Service handles getReputation on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-36",
+      "name": "TC-03-36 Reputation Service handles createRating on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-37",
+      "name": "TC-03-37 Reputation Service refuses createRating without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-77",
+      "name": "TC-03-77 A seller with no ratings shows zero ratings",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-95",
+      "name": "TC-03-95 A second rating for the same order is refused",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-99",
+      "name": "TC-03-99 API Entry refuses a call with an invalid or expired token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-114",
+      "name": "TC-03-114 Event Bus redelivers an event when a subscriber fails and a repeat changes nothing",
+      "status": "skipped"
+    }
+  ],
+  "target": "http://localhost:8110",
+  "evidence": "real-run"
+}

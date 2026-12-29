@@ -1,0 +1,41 @@
+{
+  "operationId": "createListingPhoto",
+  "method": "POST",
+  "path": "/v1/listings/afe5ab1b-9c59-4516-9130-97107020ec3c/photos",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57425",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "idempotency-key": "key-mv99p6ol-howto8",
+      "content-type": "application/json",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate",
+      "content-length": "99"
+    },
+    "body": {
+      "file_name": "lamp.png",
+      "content_type": "image/png",
+      "size_bytes": 1000,
+      "alt_text": "A synthetic lamp"
+    }
+  },
+  "status": 201,
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "location": "/v1/listings/afe5ab1b-9c59-4516-9130-97107020ec3c/photos/dd6c30e3-e4fb-4da2-b356-3dcf04e2028a"
+    },
+    "body": {
+      "photo_id": "dd6c30e3-e4fb-4da2-b356-3dcf04e2028a",
+      "upload_url": "https://upload.example.test/listings/afe5ab1b-9c59-4516-9130-97107020ec3c/dd6c30e3-e4fb-4da2-b356-3dcf04e2028a",
+      "expires_at": "2026-10-15T08:21:09.748Z"
+    }
+  },
+  "recorded_from": "catalogue-service",
+  "environment": "local-stand-in"
+}

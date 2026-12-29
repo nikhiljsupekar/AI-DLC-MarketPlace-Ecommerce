@@ -1,0 +1,302 @@
+{
+  "service": "console-web",
+  "stage": "unit-test",
+  "environment": "local",
+  "command": "npm test && npx vitest run --coverage --coverage.include=\"src/**\" --coverage.reporter=lcov --coverage.reportsDirectory=coverage --coverage.thresholds.lines=100 --coverage.thresholds.branches=100",
+  "exit_code": 0,
+  "started": "2026-10-16T18:03:59",
+  "finished": "2026-10-16T18:04:09",
+  "passed": 83,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "id": "TC-01-14",
+      "name": "tests/unit/app.test.jsx > Console Web algorithm > TC-01-14 TC-02-100 TC-04-138 Console Web step 1: the role is read from",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-100",
+      "name": "tests/unit/app.test.jsx > Console Web algorithm > TC-01-14 TC-02-100 TC-04-138 Console Web step 1: the role is read from",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-138",
+      "name": "tests/unit/app.test.jsx > Console Web algorithm > TC-01-14 TC-02-100 TC-04-138 Console Web step 1: the role is read from",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-15",
+      "name": "tests/unit/app.test.jsx > Console Web algorithm > TC-01-15 TC-02-101 TC-04-139 Console Web step 2: the data of the scree",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-101",
+      "name": "tests/unit/app.test.jsx > Console Web algorithm > TC-01-15 TC-02-101 TC-04-139 Console Web step 2: the data of the scree",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-139",
+      "name": "tests/unit/app.test.jsx > Console Web algorithm > TC-01-15 TC-02-101 TC-04-139 Console Web step 2: the data of the scree",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-16",
+      "name": "tests/unit/app.test.jsx > Console Web algorithm > TC-01-16 TC-02-102 TC-04-140 Console Web step 3: lists are paginated t",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-102",
+      "name": "tests/unit/app.test.jsx > Console Web algorithm > TC-01-16 TC-02-102 TC-04-140 Console Web step 3: lists are paginated t",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-140",
+      "name": "tests/unit/app.test.jsx > Console Web algorithm > TC-01-16 TC-02-102 TC-04-140 Console Web step 3: lists are paginated t",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-164",
+      "name": "tests/unit/app.test.jsx > services and API client > TC-02-164 the console stylesheet uses the tokens of the design syste",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-17",
+      "name": "tests/unit/operator.test.jsx > Console Web operator actions > TC-01-17 TC-02-103 TC-04-141 Console Web step 4: for every",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-103",
+      "name": "tests/unit/operator.test.jsx > Console Web operator actions > TC-01-17 TC-02-103 TC-04-141 Console Web step 4: for every",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-141",
+      "name": "tests/unit/operator.test.jsx > Console Web operator actions > TC-01-17 TC-02-103 TC-04-141 Console Web step 4: for every",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-18",
+      "name": "tests/unit/operator.test.jsx > Console Web operator actions > TC-01-18 TC-02-104 TC-04-142 Console Web step 5: the actio",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-104",
+      "name": "tests/unit/operator.test.jsx > Console Web operator actions > TC-01-18 TC-02-104 TC-04-142 Console Web step 5: the actio",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-142",
+      "name": "tests/unit/operator.test.jsx > Console Web operator actions > TC-01-18 TC-02-104 TC-04-142 Console Web step 5: the actio",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-20",
+      "name": "tests/unit/operator.test.jsx > Console Web operator actions > TC-01-20 TC-02-106 TC-04-144 Console Web failure handling:",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-106",
+      "name": "tests/unit/operator.test.jsx > Console Web operator actions > TC-01-20 TC-02-106 TC-04-144 Console Web failure handling:",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-144",
+      "name": "tests/unit/operator.test.jsx > Console Web operator actions > TC-01-20 TC-02-106 TC-04-144 Console Web failure handling:",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-19",
+      "name": "tests/unit/seller.test.jsx > SCR-21 Add product photos > TC-01-19 TC-02-105 TC-04-143 Console Web step 6: after a photo ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-105",
+      "name": "tests/unit/seller.test.jsx > SCR-21 Add product photos > TC-01-19 TC-02-105 TC-04-143 Console Web step 6: after a photo ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-143",
+      "name": "tests/unit/seller.test.jsx > SCR-21 Add product photos > TC-01-19 TC-02-105 TC-04-143 Console Web step 6: after a photo ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-43",
+      "name": "tests/unit/states.test.jsx > TC-02-43 TC-04-59 Publish, unpublish, update price and stock (SCR-12): the empty state is s",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-59",
+      "name": "tests/unit/states.test.jsx > TC-02-43 TC-04-59 Publish, unpublish, update price and stock (SCR-12): the empty state is s",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-44",
+      "name": "tests/unit/states.test.jsx > TC-02-44 TC-04-60 Publish, unpublish, update price and stock (SCR-12): the error state is s",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-60",
+      "name": "tests/unit/states.test.jsx > TC-02-44 TC-04-60 Publish, unpublish, update price and stock (SCR-12): the error state is s",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-64",
+      "name": "tests/unit/states.test.jsx > TC-04-64 See new orders and mark shipped (SCR-13): the empty state is shown with a way forw",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-65",
+      "name": "tests/unit/states.test.jsx > TC-04-65 See new orders and mark shipped (SCR-13): the error state is shown with a retry an",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-67",
+      "name": "tests/unit/states.test.jsx > TC-04-67 Respond to a cancellation or return request (SCR-14): the empty state is shown wit",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-68",
+      "name": "tests/unit/states.test.jsx > TC-04-68 Respond to a cancellation or return request (SCR-14): the error state is shown wit",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-70",
+      "name": "tests/unit/states.test.jsx > TC-04-70 View payout statement (SCR-15): the empty state is shown with a way forward and no",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-71",
+      "name": "tests/unit/states.test.jsx > TC-04-71 View payout statement (SCR-15): the error state is shown with a retry and no inter",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-46",
+      "name": "tests/unit/states.test.jsx > TC-02-46 TC-04-73 Set categories and commission (SCR-16): the empty state is shown with a w",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-73",
+      "name": "tests/unit/states.test.jsx > TC-02-46 TC-04-73 Set categories and commission (SCR-16): the empty state is shown with a w",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-47",
+      "name": "tests/unit/states.test.jsx > TC-02-47 TC-04-74 Set categories and commission (SCR-16): the error state is shown with a r",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-74",
+      "name": "tests/unit/states.test.jsx > TC-02-47 TC-04-74 Set categories and commission (SCR-16): the error state is shown with a r",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-50",
+      "name": "tests/unit/states.test.jsx > TC-02-50 TC-04-76 Approve or reject a seller application (SCR-17): the empty state is shown",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-76",
+      "name": "tests/unit/states.test.jsx > TC-02-50 TC-04-76 Approve or reject a seller application (SCR-17): the empty state is shown",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-51",
+      "name": "tests/unit/states.test.jsx > TC-02-51 TC-04-77 Approve or reject a seller application (SCR-17): the error state is shown",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-77",
+      "name": "tests/unit/states.test.jsx > TC-02-51 TC-04-77 Approve or reject a seller application (SCR-17): the error state is shown",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-53",
+      "name": "tests/unit/states.test.jsx > TC-02-53 TC-04-79 Remove a rule-breaking listing (SCR-18): the empty state is shown with a ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-79",
+      "name": "tests/unit/states.test.jsx > TC-02-53 TC-04-79 Remove a rule-breaking listing (SCR-18): the empty state is shown with a ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-54",
+      "name": "tests/unit/states.test.jsx > TC-02-54 TC-04-80 Remove a rule-breaking listing (SCR-18): the error state is shown with a ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-80",
+      "name": "tests/unit/states.test.jsx > TC-02-54 TC-04-80 Remove a rule-breaking listing (SCR-18): the error state is shown with a ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-56",
+      "name": "tests/unit/states.test.jsx > TC-02-56 Settle a dispute (SCR-19): the empty state is shown with a way forward and no erro",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-57",
+      "name": "tests/unit/states.test.jsx > TC-02-57 Settle a dispute (SCR-19): the error state is shown with a retry and no internal d",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-59",
+      "name": "tests/unit/states.test.jsx > TC-02-59 View trade dashboard (SCR-20): the empty state is shown with a way forward and no ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-60",
+      "name": "tests/unit/states.test.jsx > TC-02-60 View trade dashboard (SCR-20): the error state is shown with a retry, the typed mo",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-62",
+      "name": "tests/unit/states.test.jsx > TC-02-62 TC-04-85 See fees before publishing (step 3 of 4) (SCR-22): the empty state is sho",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-85",
+      "name": "tests/unit/states.test.jsx > TC-02-62 TC-04-85 See fees before publishing (step 3 of 4) (SCR-22): the empty state is sho",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-63",
+      "name": "tests/unit/states.test.jsx > TC-02-63 TC-04-86 See fees before publishing (step 3 of 4) (SCR-22): the error state is sho",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-86",
+      "name": "tests/unit/states.test.jsx > TC-02-63 TC-04-86 See fees before publishing (step 3 of 4) (SCR-22): the error state is sho",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-82",
+      "name": "tests/unit/states.test.jsx > TC-04-82 Add product photos (step 2 of 4) (SCR-21): the error state is shown with a retry a",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-39",
+      "name": "tests/unit/states.test.jsx > TC-02-39 TC-04-53 Register as a seller (SCR-10): the error state is shown with a retry, the",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-53",
+      "name": "tests/unit/states.test.jsx > TC-02-39 TC-04-53 Register as a seller (SCR-10): the error state is shown with a retry, the",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-41",
+      "name": "tests/unit/states.test.jsx > TC-02-41 TC-04-55 Create a listing: details (step 1 of 4) (SCR-11): the error state is show",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-55",
+      "name": "tests/unit/states.test.jsx > TC-02-41 TC-04-55 Create a listing: details (step 1 of 4) (SCR-11): the error state is show",
+      "status": "passed"
+    }
+  ],
+  "target": "local",
+  "evidence": "real-run",
+  "output_tail": "st.jsx > shared components > COV-SUI-10 the reason dialog shows the refusal of an action # time=5.50ms\nok 81 - tests/unit/shared/ui.test.jsx > shared hooks > COV-SUI-11 useResource loads, reports an error and reloads, and ignores a slower earlier answer # time=6.39ms\nok 82 - tests/unit/shared/ui.test.jsx > shared hooks > COV-SUI-12 useAction reports busy, the result and the reason of a failure # time=1.82ms\nok 83 - tests/unit/shared/ui.test.jsx > shared hooks > COV-SUI-13 useHashPath follows the address fragment # time=80.47ms\n\n RUN  v5.0.4 C:/Users/nikhi/E-commerce/frontend/console-web\n      Coverage enabled with v8\n\n\n Test Files  6 passed (6)\n      Tests  83 passed (83)\n   Start at  18:04:06\n   Duration  3.64s (environment 52%, tests 33%, setup 11%, worker 2%, transform 1%, import 1%)\n\n\n"
+}

@@ -1,0 +1,54 @@
+{
+  "operationId": "createListing",
+  "method": "POST",
+  "path": "/v1/listings",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57425",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "idempotency-key": "key-mv99p6kn-ewly12",
+      "content-type": "application/json",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate",
+      "content-length": "130"
+    },
+    "body": {
+      "title": "Lamp t-mv99p6kn-9uif0h",
+      "description": "A synthetic lamp for the integration test",
+      "price_minor": 2500,
+      "stock_quantity": 3
+    }
+  },
+  "status": 201,
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "location": "/v1/listings/61174b6c-d0ee-4612-8293-0175e4441341"
+    },
+    "body": {
+      "listing_id": "61174b6c-d0ee-4612-8293-0175e4441341",
+      "seller_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+      "status": "draft",
+      "version": 1,
+      "missing_fields": [
+        "category_id",
+        "photos"
+      ],
+      "photos": [],
+      "created_at": "2026-10-15T08:19:09.580Z",
+      "updated_at": "2026-10-15T08:19:09.580Z",
+      "title": "Lamp t-mv99p6kn-9uif0h",
+      "description": "A synthetic lamp for the integration test",
+      "price_minor": 2500,
+      "currency": "EUR",
+      "stock_quantity": 3
+    }
+  },
+  "recorded_from": "catalogue-service",
+  "environment": "local-stand-in"
+}

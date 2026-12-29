@@ -1,0 +1,10 @@
+region             = "us-central1"
+environment        = "prod"
+owner              = "devops"
+min_instances      = 0
+max_instances      = 3
+concurrency        = 80
+memory_mb          = 256
+cache_ttl_seconds  = 3600
+log_retention_days = 30
+name_prefix        = "mkt"

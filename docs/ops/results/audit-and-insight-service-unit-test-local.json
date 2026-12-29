@@ -1,0 +1,92 @@
+{
+  "service": "audit-and-insight-service",
+  "stage": "unit-test",
+  "environment": "local",
+  "command": "node --test --test-reporter=tap \"tests/unit/**/*.test.mjs\" && node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-16T18:02:32",
+  "finished": "2026-10-16T18:02:32",
+  "passed": 26,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "id": "TC-01-08",
+      "name": "TC-01-08 TC-02-88 TC-04-125 Audit and Insight Service step 1: a decision event stores an audit entry with operator, subj",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-88",
+      "name": "TC-01-08 TC-02-88 TC-04-125 Audit and Insight Service step 1: a decision event stores an audit entry with operator, subj",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-125",
+      "name": "TC-01-08 TC-02-88 TC-04-125 Audit and Insight Service step 1: a decision event stores an audit entry with operator, subj",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-09",
+      "name": "TC-01-09 TC-02-89 TC-04-126 Audit and Insight Service step 2: an entry is never changed or deleted within 12 months and ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-89",
+      "name": "TC-01-09 TC-02-89 TC-04-126 Audit and Insight Service step 2: an entry is never changed or deleted within 12 months and ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-126",
+      "name": "TC-01-09 TC-02-89 TC-04-126 Audit and Insight Service step 2: an entry is never changed or deleted within 12 months and ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-10",
+      "name": "TC-01-10 TC-02-90 TC-04-127 Audit and Insight Service step 3: order, listing and case events update the counters per day",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-90",
+      "name": "TC-01-10 TC-02-90 TC-04-127 Audit and Insight Service step 3: order, listing and case events update the counters per day",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-127",
+      "name": "TC-01-10 TC-02-90 TC-04-127 Audit and Insight Service step 3: order, listing and case events update the counters per day",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-11",
+      "name": "TC-01-11 TC-02-91 TC-04-128 Audit and Insight Service step 4: a figures request adds the daily counters over the month a",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-91",
+      "name": "TC-01-11 TC-02-91 TC-04-128 Audit and Insight Service step 4: a figures request adds the daily counters over the month a",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-128",
+      "name": "TC-01-11 TC-02-91 TC-04-128 Audit and Insight Service step 4: a figures request adds the daily counters over the month a",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-12",
+      "name": "TC-01-12 TC-02-92 TC-04-129 Audit and Insight Service failure handling: when the entry store is unavailable the action i",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-92",
+      "name": "TC-01-12 TC-02-92 TC-04-129 Audit and Insight Service failure handling: when the entry store is unavailable the action i",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-129",
+      "name": "TC-01-12 TC-02-92 TC-04-129 Audit and Insight Service failure handling: when the entry store is unavailable the action i",
+      "status": "passed"
+    }
+  ],
+  "target": "local",
+  "evidence": "real-run",
+  "output_tail": "\n\u2139   firestore-store.mjs | 100.00 |   100.00 |  100.00 | \n\u2139   log.mjs             | 100.00 |   100.00 |  100.00 | \n\u2139   memory-store.mjs    | 100.00 |   100.00 |  100.00 | \n\u2139   outbox.mjs          | 100.00 |   100.00 |  100.00 | \n\u2139   page.mjs            | 100.00 |   100.00 |  100.00 | \n\u2139   runtime.mjs         | 100.00 |   100.00 |  100.00 | \n\u2139   util.mjs            | 100.00 |   100.00 |  100.00 | \n\u2139   validate.mjs        | 100.00 |   100.00 |  100.00 | \n\u2139  routes.mjs           | 100.00 |   100.00 |  100.00 | \n\u2139  service.mjs          | 100.00 |   100.00 |  100.00 | \n\u2139 ----------------------------------------------------------------------\n\u2139 all files             | 100.00 |   100.00 |   96.71 | \n\u2139 ----------------------------------------------------------------------\n\u2139 end of coverage report\n\n"
+}

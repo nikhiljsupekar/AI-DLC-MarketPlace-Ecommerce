@@ -1,0 +1,273 @@
+{
+  "service": "settlement-service",
+  "level": "coverage",
+  "environment": "local",
+  "command": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:50:47",
+  "finished": "2026-10-15T13:50:48",
+  "tool": "node:test",
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [],
+  "target": "local",
+  "evidence": "real-run",
+  "thresholds": {
+    "lines": 100,
+    "branches": 100
+  },
+  "totals": {
+    "lines": {
+      "covered": 899,
+      "total": 899,
+      "pct": 100.0
+    },
+    "branches": {
+      "covered": 439,
+      "total": 439,
+      "pct": 100.0
+    }
+  },
+  "files": [
+    {
+      "file": "src/handler.mjs",
+      "lines": [
+        21,
+        21
+      ],
+      "branches": [
+        4,
+        4
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/kernel/app.mjs",
+      "lines": [
+        119,
+        119
+      ],
+      "branches": [
+        67,
+        67
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/kernel/card.mjs",
+      "lines": [
+        45,
+        45
+      ],
+      "branches": [
+        18,
+        18
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/kernel/claims.mjs",
+      "lines": [
+        36,
+        36
+      ],
+      "branches": [
+        33,
+        33
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/kernel/client.mjs",
+      "lines": [
+        36,
+        36
+      ],
+      "branches": [
+        17,
+        17
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/kernel/errors.mjs",
+      "lines": [
+        26,
+        26
+      ],
+      "branches": [
+        9,
+        9
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/kernel/events.mjs",
+      "lines": [
+        38,
+        38
+      ],
+      "branches": [
+        8,
+        8
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/kernel/firestore-store.mjs",
+      "lines": [
+        59,
+        59
+      ],
+      "branches": [
+        35,
+        35
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/kernel/log.mjs",
+      "lines": [
+        15,
+        15
+      ],
+      "branches": [
+        8,
+        8
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/kernel/memory-store.mjs",
+      "lines": [
+        89,
+        89
+      ],
+      "branches": [
+        57,
+        57
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/kernel/outbox.mjs",
+      "lines": [
+        32,
+        32
+      ],
+      "branches": [
+        8,
+        8
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/kernel/page.mjs",
+      "lines": [
+        40,
+        40
+      ],
+      "branches": [
+        20,
+        20
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/kernel/runtime.mjs",
+      "lines": [
+        61,
+        61
+      ],
+      "branches": [
+        14,
+        14
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/kernel/util.mjs",
+      "lines": [
+        43,
+        43
+      ],
+      "branches": [
+        15,
+        15
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/kernel/validate.mjs",
+      "lines": [
+        57,
+        57
+      ],
+      "branches": [
+        83,
+        83
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/ports.mjs",
+      "lines": [
+        7,
+        7
+      ],
+      "branches": [
+        3,
+        3
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/routes.mjs",
+      "lines": [
+        68,
+        68
+      ],
+      "branches": [
+        10,
+        10
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/service.mjs",
+      "lines": [
+        107,
+        107
+      ],
+      "branches": [
+        30,
+        30
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    }
+  ],
+  "unloaded": [],
+  "exclusions": [],
+  "report_found": true,
+  "output_tail": "           | line % | branch % | funcs % | uncovered lines\n\u2139 ----------------------------------------------------------------------\n\u2139 src                   |        |          |         | \n\u2139  handler.mjs          | 100.00 |   100.00 |   33.33 | \n\u2139  kernel               |        |          |         | \n\u2139   app.mjs             | 100.00 |   100.00 |  100.00 | \n\u2139   card.mjs            | 100.00 |   100.00 |  100.00 | \n\u2139   claims.mjs          | 100.00 |   100.00 |  100.00 | \n\u2139   client.mjs          | 100.00 |   100.00 |  100.00 | \n\u2139   errors.mjs          | 100.00 |   100.00 |  100.00 | \n\u2139   events.mjs          | 100.00 |   100.00 |  100.00 | \n\u2139   firestore-store.mjs | 100.00 |   100.00 |  100.00 | \n\u2139   log.mjs             | 100.00 |   100.00 |  100.00 | \n\u2139   memory-store.mjs    | 100.00 |   100.00 |  100.00 | \n\u2139   outbox.mjs          | 100.00 |   100.00 |  100.00 | \n\u2139   page.mjs            | 100.00 |   100.00 |  100.00 | \n\u2139   runtime.mjs         | 100.00 |   100.00 |  100.00 | \n\u2139   util.mjs            | 100.00 |   100.00 |  100.00 | \n\u2139   validate.mjs        | 100.00 |   100.00 |  100.00 | \n\u2139  ports.mjs            | 100.00 |   100.00 |  100.00 | \n\u2139  routes.mjs           | 100.00 |   100.00 |  100.00 | \n\u2139  service.mjs          | 100.00 |   100.00 |  100.00 | \n\u2139 ----------------------------------------------------------------------\n\u2139 all files             | 100.00 |   100.00 |   97.40 | \n\u2139 ----------------------------------------------------------------------\n\u2139 end of coverage report\n",
+  "gate": true
+}

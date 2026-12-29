@@ -1,0 +1,38 @@
+{
+  "operationId": "updateStock",
+  "method": "PUT",
+  "path": "/v1/stocks/4de3df0d-9d69-48cb-9065-8376c763c6b8",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57158",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "content-type": "application/json",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate",
+      "content-length": "20"
+    },
+    "body": {
+      "stock_quantity": 7
+    }
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "listing_id": "4de3df0d-9d69-48cb-9065-8376c763c6b8",
+      "stock_quantity": 7,
+      "reserved_quantity": 0,
+      "available_quantity": 7,
+      "updated_at": "2026-10-15T08:19:21.403Z"
+    }
+  },
+  "recorded_from": "inventory-service",
+  "environment": "local-stand-in"
+}

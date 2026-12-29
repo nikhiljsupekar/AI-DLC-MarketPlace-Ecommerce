@@ -1,0 +1,74 @@
+{
+  "operationId": "listPayoutStatements",
+  "method": "GET",
+  "path": "/v1/payout-statements",
+  "query": "page_size=3",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57746",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "statement_id": "2026-10",
+          "seller_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+          "period_start": "2026-10-01",
+          "period_end": "2026-10-31",
+          "entries": [
+            {
+              "order_id": "69a85312-98e6-4e8a-a01a-be583c4525af",
+              "order_number": "ORD-05535503",
+              "order_value_minor": 10000,
+              "commission_minor": 1200,
+              "amount_due_minor": 8800,
+              "payout_date": "2026-10-29"
+            },
+            {
+              "order_id": "5a6c7750-15d2-41bc-bd5e-852edf55baaf",
+              "order_number": "ORD-56238298",
+              "order_value_minor": 20000,
+              "commission_minor": 2000,
+              "amount_due_minor": 18000,
+              "payout_date": "2026-10-29"
+            },
+            {
+              "order_id": "2a52d8af-ca24-4b24-82ee-a12bcf25b649",
+              "order_number": "ORD-85255689",
+              "order_value_minor": 20000,
+              "commission_minor": 3000,
+              "amount_due_minor": 17000,
+              "payout_date": "2026-10-29"
+            },
+            {
+              "order_id": "10ec309d-2366-410d-99c0-e8d82b783ce4",
+              "order_number": "ORD-27236709",
+              "order_value_minor": 3000,
+              "commission_minor": 300,
+              "amount_due_minor": 2700,
+              "payout_date": "2026-10-29"
+            }
+          ],
+          "total_due_minor": 46500,
+          "currency": "EUR",
+          "issued_at": "2026-11-01T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "recorded_from": "settlement-service",
+  "environment": "local-stand-in"
+}

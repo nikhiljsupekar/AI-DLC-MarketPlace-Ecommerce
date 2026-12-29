@@ -1,0 +1,263 @@
+{
+  "service": "e2e",
+  "level": "replay",
+  "environment": "local",
+  "command": "npx playwright test --project=replay",
+  "exit_code": 1,
+  "started": "2026-10-15T19:02:00",
+  "finished": "2026-10-15T19:02:32",
+  "tool": "playwright-json",
+  "passed": 48,
+  "failed": 1,
+  "skipped": 0,
+  "cases": [
+    {
+      "id": "RP-createSellerApplication-1",
+      "name": "RP-createSellerApplication-1 The registration form sends the application and shows it as pending with the expected time",
+      "status": "passed"
+    },
+    {
+      "id": "RP-getSellerApplication-1",
+      "name": "RP-getSellerApplication-1 The registration screen shows the status and the expected time of the recorded application",
+      "status": "passed"
+    },
+    {
+      "id": "RP-listListings-1",
+      "name": "RP-listListings-1 The listings screen shows the recorded draft with its status and the fields still missing",
+      "status": "passed"
+    },
+    {
+      "id": "RP-getStock-1",
+      "name": "RP-getStock-1 The listings screen shows the recorded stock, reserved and available units",
+      "status": "passed"
+    },
+    {
+      "id": "RP-updateStock-1",
+      "name": "RP-updateStock-1 The listings screen sends the new stock and reloads the list after the recorded answer",
+      "status": "passed"
+    },
+    {
+      "id": "RP-publishListing-1",
+      "name": "RP-publishListing-1 The listings screen publishes a complete draft with its version and reloads the list",
+      "status": "passed"
+    },
+    {
+      "id": "RP-unpublishListing-1",
+      "name": "RP-unpublishListing-1 The listings screen asks for confirmation and then unpublishes the listing",
+      "status": "passed"
+    },
+    {
+      "id": "RP-listSellerApplications-1",
+      "name": "RP-listSellerApplications-1 The applications screen lists the recorded applications with seller, contact and status",
+      "status": "passed"
+    },
+    {
+      "id": "RP-createSellerApplicationDecision-1",
+      "name": "RP-createSellerApplicationDecision-1 The applications screen needs a reason, sends the decision and shows who decided",
+      "status": "passed"
+    },
+    {
+      "id": "RP-createCategory-1",
+      "name": "RP-createCategory-1 The categories screen sends the new name and reloads the categories",
+      "status": "passed"
+    },
+    {
+      "id": "RP-listCommissions-1",
+      "name": "RP-listCommissions-1 The categories screen shows that no commission has been set for the recorded empty list",
+      "status": "passed"
+    },
+    {
+      "id": "RP-createCommission-1",
+      "name": "RP-createCommission-1 The categories screen needs a reason, sends the rate and confirms the change",
+      "status": "passed"
+    },
+    {
+      "id": "RP-createListingRemoval-1",
+      "name": "RP-createListingRemoval-1 The removal screen needs a reason, sends it and confirms the removal",
+      "status": "passed"
+    },
+    {
+      "id": "RP-listDisputes-1",
+      "name": "RP-listDisputes-1 The disputes screen lists the recorded open disputes by order",
+      "status": "passed"
+    },
+    {
+      "id": "RP-getDispute-1",
+      "name": "RP-getDispute-1 The disputes screen shows the recorded history of the order and the case before the decision",
+      "status": "passed"
+    },
+    {
+      "id": "RP-createDisputeDecision-1",
+      "name": "RP-createDisputeDecision-1 The disputes screen needs a reason, sends the refund decision and confirms it",
+      "status": "passed"
+    },
+    {
+      "id": "RP-getTradeFigures-1",
+      "name": "RP-getTradeFigures-1 The dashboard shows the empty state for the recorded month without trade",
+      "status": "passed"
+    },
+    {
+      "id": "RP-listSellerOrders-1",
+      "name": "RP-listSellerOrders-1 The orders screen lists the recorded orders with number and status",
+      "status": "passed"
+    },
+    {
+      "id": "RP-getSellerOrder-1",
+      "name": "RP-getSellerOrder-1 The orders screen opens the recorded order with its items and delivery address",
+      "status": "passed"
+    },
+    {
+      "id": "RP-createShipment-1",
+      "name": "RP-createShipment-1 The orders screen sends the carrier and tracking reference and reloads the list",
+      "status": "passed"
+    },
+    {
+      "id": "RP-createRequestDecision-1",
+      "name": "RP-createRequestDecision-1 The returns screen asks for a reason, sends the decision and reloads the list",
+      "status": "passed"
+    },
+    {
+      "id": "RP-listPayoutStatements-1",
+      "name": "RP-listPayoutStatements-1 The payouts screen lists the recorded statements with period and total due",
+      "status": "passed"
+    },
+    {
+      "id": "RP-getPayoutStatement-1",
+      "name": "RP-getPayoutStatement-1 The payouts screen shows each order, the commission taken, the amount due and the payout date",
+      "status": "passed"
+    },
+    {
+      "id": "RP-createListing-1",
+      "name": "RP-createListing-1 The details form saves the draft and moves on to the photos of the recorded listing",
+      "status": "passed"
+    },
+    {
+      "id": "RP-getListing-1",
+      "name": "RP-getListing-1 The photos screen shows the recorded listing with its title and photos",
+      "status": "passed"
+    },
+    {
+      "id": "RP-createListingPhoto-1",
+      "name": "RP-createListingPhoto-1 The photos screen asks for the upload link, sends the picture on it and reloads the listing",
+      "status": "passed"
+    },
+    {
+      "id": "RP-getFeePreview-1",
+      "name": "RP-getFeePreview-1 The fees screen shows the recorded price, commission and net amount",
+      "status": "passed"
+    },
+    {
+      "id": "RP-updateListing-1",
+      "name": "RP-updateListing-1 The fees screen sends the new price with the listing version and reloads the listing",
+      "status": "passed"
+    },
+    {
+      "id": "RP-listCategories-1",
+      "name": "RP-listCategories-1 The category screen shows the empty state for the recorded empty category list",
+      "status": "passed"
+    },
+    {
+      "id": "RP-listProducts-1",
+      "name": "RP-listProducts-1 The search screen lists the recorded product with its title, price and seller",
+      "status": "passed"
+    },
+    {
+      "id": "RP-getProduct-1",
+      "name": "RP-getProduct-1 The product page shows the recorded title, description, availability and seller",
+      "status": "passed"
+    },
+    {
+      "id": "RP-getReputation-1",
+      "name": "RP-getReputation-1 The product page shows the average rating and the count of the recorded reputation",
+      "status": "passed"
+    },
+    {
+      "id": "RP-createCart-1",
+      "name": "RP-createCart-1 The cart screen shows the empty state for the recorded new cart",
+      "status": "passed"
+    },
+    {
+      "id": "RP-getCart-1",
+      "name": "RP-getCart-1 The cart screen shows the recorded cart that is read after a change",
+      "status": "passed"
+    },
+    {
+      "id": "RP-createCartItem-1",
+      "name": "RP-createCartItem-1 The product page confirms that the recorded cart line was added",
+      "status": "passed"
+    },
+    {
+      "id": "RP-updateCartItem-1",
+      "name": "RP-updateCartItem-1 The cart screen shows the quantity and the total of the recorded updated cart",
+      "status": "passed"
+    },
+    {
+      "id": "RP-deleteCartItem-1",
+      "name": "RP-deleteCartItem-1 The cart screen removes the line after the recorded empty answer",
+      "status": "passed"
+    },
+    {
+      "id": "RP-createAccount-1",
+      "name": "RP-createAccount-1 The sign-in screen asks for the confirmation code after the recorded account was created",
+      "status": "passed"
+    },
+    {
+      "id": "RP-createAccount-2",
+      "name": "RP-createAccount-2 Switching to the registration form sends no registration",
+      "status": "failed"
+    },
+    {
+      "id": "RP-confirmEmailVerification-1",
+      "name": "RP-confirmEmailVerification-1 The sign-in screen signs the person in after the recorded confirmation",
+      "status": "passed"
+    },
+    {
+      "id": "RP-getAccount-1",
+      "name": "RP-getAccount-1 The sign-in screen lets the person in when the recorded account is verified and refuses it when it is not",
+      "status": "passed"
+    },
+    {
+      "id": "RP-createOrder-1",
+      "name": "RP-createOrder-1 The checkout screen sends the address and the total and goes to the recorded payment page",
+      "status": "passed"
+    },
+    {
+      "id": "RP-getPayment-1",
+      "name": "RP-getPayment-1 The return screen shows the waiting state for the recorded pending payment",
+      "status": "passed"
+    },
+    {
+      "id": "RP-listOrders-1",
+      "name": "RP-listOrders-1 The order list shows the recorded order with its number and status",
+      "status": "passed"
+    },
+    {
+      "id": "RP-getOrder-1",
+      "name": "RP-getOrder-1 The order page shows the recorded items, status and history",
+      "status": "passed"
+    },
+    {
+      "id": "RP-createRequest-1",
+      "name": "RP-createRequest-1 The return screen sends the reason and confirms that the request went to the seller",
+      "status": "passed"
+    },
+    {
+      "id": "RP-listRequests-1",
+      "name": "RP-listRequests-1 The return screen lists the recorded requests of the order with their status",
+      "status": "passed"
+    },
+    {
+      "id": "RP-getRequest-1",
+      "name": "RP-getRequest-1 The return screen shows the status of the request that the recorded read returns",
+      "status": "passed"
+    },
+    {
+      "id": "RP-createRating-1",
+      "name": "RP-createRating-1 The rating screen sends the score and confirms the recorded rating",
+      "status": "passed"
+    }
+  ],
+  "target": "http://127.0.0.1:18081",
+  "evidence": "real-run",
+  "output_tail": "ration form (with the name field) stays open until the person submits it').toBeVisible();\n         |                                                                                                                                                 ^\n      39 |   expect(api.count('createAccount'), 'the switch alone must not post a registration').toBe(0);\n      40 | });\n      41 |\n        at C:\\Users\\nikhi\\E-commerce\\qa\\e2e\\tests\\replay-storefront-checkout.spec.mjs:38:145\n\n    Error Context: test-results\\replay-storefront-checkout-2ff06--form-sends-no-registration-replay\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\replay-storefront-checkout-2ff06--form-sends-no-registration-replay\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\replay-storefront-checkout-2ff06--form-sends-no-registration-replay\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n  1 failed\n    [replay] \u203a tests\\replay-storefront-checkout.spec.mjs:34:1 \u203a RP-createAccount-2 Switching to the registration form sends no registration \n  48 passed (30.8s)\n\n"
+}

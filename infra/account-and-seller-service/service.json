@@ -1,0 +1,14 @@
+{
+  "name": "infra-account-and-seller-service",
+  "kind": "infrastructure",
+  "service": "account-and-seller-service",
+  "environments": [
+    "dev",
+    "test",
+    "perf",
+    "stage",
+    "prod"
+  ],
+  "cloud": "GCP",
+  "tool": "Terraform"
+}

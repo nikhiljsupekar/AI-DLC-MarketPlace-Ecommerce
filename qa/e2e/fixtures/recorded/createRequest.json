@@ -1,0 +1,43 @@
+{
+  "operationId": "createRequest",
+  "method": "POST",
+  "path": "/v1/requests",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:58872",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "idempotency-key": "key-mv99qrua-7okz0v",
+      "content-type": "application/json",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate",
+      "content-length": "100"
+    },
+    "body": {
+      "order_id": "58c143d5-c92b-40ae-8534-d04b7f76767c",
+      "kind": "return",
+      "reason": "The item does not fit"
+    }
+  },
+  "status": 201,
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "location": "/v1/requests/9c8b1459-22a9-4cc5-8f73-25ab97d00fcd"
+    },
+    "body": {
+      "request_id": "9c8b1459-22a9-4cc5-8f73-25ab97d00fcd",
+      "order_id": "58c143d5-c92b-40ae-8534-d04b7f76767c",
+      "kind": "return",
+      "reason": "The item does not fit",
+      "status": "pending",
+      "created_at": "2026-10-15T08:20:23.817Z"
+    }
+  },
+  "recorded_from": "returns-and-disputes-service",
+  "environment": "local-stand-in"
+}

@@ -1,0 +1,39 @@
+{
+  "operationId": "createCategory",
+  "method": "POST",
+  "path": "/v1/categories",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57425",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "idempotency-key": "key-mv99p6g2-s0icxp",
+      "content-type": "application/json",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate",
+      "content-length": "45"
+    },
+    "body": {
+      "name": "Synthetic category-mv99p6g2-lvf6cz"
+    }
+  },
+  "status": 201,
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "location": "/v1/categories/ddfef13c-5eeb-40c3-a290-d04059a8b54d"
+    },
+    "body": {
+      "category_id": "ddfef13c-5eeb-40c3-a290-d04059a8b54d",
+      "name": "Synthetic category-mv99p6g2-lvf6cz",
+      "display_order": 0,
+      "extra_fields": []
+    }
+  },
+  "recorded_from": "catalogue-service",
+  "environment": "local-stand-in"
+}

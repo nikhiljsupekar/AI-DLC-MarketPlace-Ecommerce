@@ -1,0 +1,277 @@
+# owner: DevOps
+name: account-and-seller-service
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/account-and-seller-service/**'
+      - 'infra/account-and-seller-service/**'
+      - '.github/workflows/account-and-seller-service.yml'
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  unit-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+        working-directory: backend/account-and-seller-service
+      - run: node --test --test-reporter=tap "tests/unit/**/*.test.mjs"
+        working-directory: backend/account-and-seller-service
+      - run: mkdir -p coverage
+        working-directory: backend/account-and-seller-service
+      - run: node --test --experimental-test-coverage --test-coverage-include="src/**" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info "tests/unit/**/*.test.mjs"
+        working-directory: backend/account-and-seller-service
+
+  build:
+    needs: unit-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+        working-directory: backend/account-and-seller-service
+      - run: npm run build --if-present
+        working-directory: backend/account-and-seller-service
+      - run: docker build -t account-and-seller-service:ci backend/account-and-seller-service
+
+  deploy-dev:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: dev
+    concurrency:
+      group: account-and-seller-service-dev
+      cancel-in-progress: false
+    env:
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+      TF_VAR_container_image: ${{ vars.GCP_ARTIFACT_REGISTRY }}/account-and-seller-service:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - run: gcloud auth configure-docker ${{ vars.GCP_REGION }}-docker.pkg.dev --quiet
+      - run: docker build -t ${{ vars.GCP_ARTIFACT_REGISTRY }}/account-and-seller-service:${{ github.sha }} backend/account-and-seller-service && docker push ${{ vars.GCP_ARTIFACT_REGISTRY }}/account-and-seller-service:${{ github.sha }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+        working-directory: infra/account-and-seller-service/environments/dev
+      - run: terraform validate
+        working-directory: infra/account-and-seller-service/environments/dev
+      - run: terraform plan -out=release.tfplan
+        working-directory: infra/account-and-seller-service/environments/dev
+      - run: terraform apply -auto-approve release.tfplan
+        working-directory: infra/account-and-seller-service/environments/dev
+
+  integration-dev:
+    needs: deploy-dev
+    runs-on: ubuntu-latest
+    environment: dev
+    env:
+      TARGET_ENV: dev
+      API_BASE_URL: ${{ vars.API_BASE_URL }}
+      TOKEN_OPERATOR: ${{ secrets.TOKEN_OPERATOR }}
+      TOKEN_SELLER_A: ${{ secrets.TOKEN_SELLER_A }}
+      TOKEN_SELLER_B: ${{ secrets.TOKEN_SELLER_B }}
+      TOKEN_CUSTOMER_A: ${{ secrets.TOKEN_CUSTOMER_A }}
+      TOKEN_CUSTOMER_B: ${{ secrets.TOKEN_CUSTOMER_B }}
+      TOKEN_AGENT: ${{ secrets.TOKEN_AGENT }}
+      TOKEN_EXPIRED: ${{ secrets.TOKEN_EXPIRED }}
+      PAYMENT_SIGNING_SECRET: ${{ secrets.PAYMENT_SIGNING_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+        working-directory: backend/account-and-seller-service
+      - run: node --test --test-reporter=tap "tests/integration/**/*.test.mjs"
+        working-directory: backend/account-and-seller-service
+
+  deploy-test:
+    needs: integration-dev
+    runs-on: ubuntu-latest
+    environment: test
+    concurrency:
+      group: account-and-seller-service-test
+      cancel-in-progress: false
+    env:
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+      TF_VAR_container_image: ${{ vars.GCP_ARTIFACT_REGISTRY }}/account-and-seller-service:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - run: gcloud auth configure-docker ${{ vars.GCP_REGION }}-docker.pkg.dev --quiet
+      - run: docker build -t ${{ vars.GCP_ARTIFACT_REGISTRY }}/account-and-seller-service:${{ github.sha }} backend/account-and-seller-service && docker push ${{ vars.GCP_ARTIFACT_REGISTRY }}/account-and-seller-service:${{ github.sha }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+        working-directory: infra/account-and-seller-service/environments/test
+      - run: terraform validate
+        working-directory: infra/account-and-seller-service/environments/test
+      - run: terraform plan -out=release.tfplan
+        working-directory: infra/account-and-seller-service/environments/test
+      - run: terraform apply -auto-approve release.tfplan
+        working-directory: infra/account-and-seller-service/environments/test
+
+  e2e-test:
+    needs: deploy-test
+    uses: ./.github/workflows/qa-e2e.yml
+    with:
+      target_env: test
+    secrets: inherit
+
+  deploy-perf:
+    needs: e2e-test
+    runs-on: ubuntu-latest
+    environment: perf
+    concurrency:
+      group: account-and-seller-service-perf
+      cancel-in-progress: false
+    env:
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+      TF_VAR_container_image: ${{ vars.GCP_ARTIFACT_REGISTRY }}/account-and-seller-service:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - run: gcloud auth configure-docker ${{ vars.GCP_REGION }}-docker.pkg.dev --quiet
+      - run: docker build -t ${{ vars.GCP_ARTIFACT_REGISTRY }}/account-and-seller-service:${{ github.sha }} backend/account-and-seller-service && docker push ${{ vars.GCP_ARTIFACT_REGISTRY }}/account-and-seller-service:${{ github.sha }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+        working-directory: infra/account-and-seller-service/environments/perf
+      - run: terraform validate
+        working-directory: infra/account-and-seller-service/environments/perf
+      - run: terraform plan -out=release.tfplan
+        working-directory: infra/account-and-seller-service/environments/perf
+      - run: terraform apply -auto-approve release.tfplan
+        working-directory: infra/account-and-seller-service/environments/perf
+
+  deploy-stage:
+    needs: deploy-perf
+    runs-on: ubuntu-latest
+    environment: stage
+    concurrency:
+      group: account-and-seller-service-stage
+      cancel-in-progress: false
+    env:
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+      TF_VAR_container_image: ${{ vars.GCP_ARTIFACT_REGISTRY }}/account-and-seller-service:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - run: gcloud auth configure-docker ${{ vars.GCP_REGION }}-docker.pkg.dev --quiet
+      - run: docker build -t ${{ vars.GCP_ARTIFACT_REGISTRY }}/account-and-seller-service:${{ github.sha }} backend/account-and-seller-service && docker push ${{ vars.GCP_ARTIFACT_REGISTRY }}/account-and-seller-service:${{ github.sha }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+        working-directory: infra/account-and-seller-service/environments/stage
+      - run: terraform validate
+        working-directory: infra/account-and-seller-service/environments/stage
+      - run: terraform plan -out=release.tfplan
+        working-directory: infra/account-and-seller-service/environments/stage
+      - run: terraform apply -auto-approve release.tfplan
+        working-directory: infra/account-and-seller-service/environments/stage
+
+  e2e-stage:
+    needs: deploy-stage
+    uses: ./.github/workflows/qa-e2e.yml
+    with:
+      target_env: stage
+    secrets: inherit
+
+  synthetic-stage:
+    needs: [deploy-stage, e2e-stage]
+    uses: ./.github/workflows/qa-synthetic.yml
+    with:
+      target_env: stage
+    secrets: inherit
+
+  deploy-prod:
+    needs: synthetic-stage
+    runs-on: ubuntu-latest
+    environment: prod
+    concurrency:
+      group: account-and-seller-service-prod
+      cancel-in-progress: false
+    env:
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+      TF_VAR_container_image: ${{ vars.GCP_ARTIFACT_REGISTRY }}/account-and-seller-service:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - run: gcloud auth configure-docker ${{ vars.GCP_REGION }}-docker.pkg.dev --quiet
+      - run: docker build -t ${{ vars.GCP_ARTIFACT_REGISTRY }}/account-and-seller-service:${{ github.sha }} backend/account-and-seller-service && docker push ${{ vars.GCP_ARTIFACT_REGISTRY }}/account-and-seller-service:${{ github.sha }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+        working-directory: infra/account-and-seller-service/environments/prod
+      - run: terraform validate
+        working-directory: infra/account-and-seller-service/environments/prod
+      - run: terraform plan -out=release.tfplan
+        working-directory: infra/account-and-seller-service/environments/prod
+      - run: terraform apply -auto-approve release.tfplan
+        working-directory: infra/account-and-seller-service/environments/prod
+
+  synthetic-prod:
+    needs: deploy-prod
+    uses: ./.github/workflows/qa-synthetic.yml
+    with:
+      target_env: prod
+    secrets: inherit
+
+  rollback-prod:
+    needs: [deploy-prod, synthetic-prod]
+    if: ${{ always() && needs.synthetic-prod.result == 'failure' }}
+    runs-on: ubuntu-latest
+    environment: prod
+    concurrency:
+      group: account-and-seller-service-prod
+      cancel-in-progress: false
+    env:
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+      TF_VAR_container_image: ${{ vars.GCP_ARTIFACT_REGISTRY }}/account-and-seller-service:${{ vars.LAST_GOOD_SHA }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ vars.LAST_GOOD_SHA }}
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+        working-directory: infra/account-and-seller-service/environments/prod
+      - run: terraform validate
+        working-directory: infra/account-and-seller-service/environments/prod
+      - run: terraform plan -out=release.tfplan
+        working-directory: infra/account-and-seller-service/environments/prod
+      - run: terraform apply -auto-approve release.tfplan
+        working-directory: infra/account-and-seller-service/environments/prod
+
+  record-good-prod:
+    needs: synthetic-prod
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: gh variable set LAST_GOOD_SHA --env prod --repo ${{ github.repository }} --body "${{ github.sha }}"
+        env:
+          GH_TOKEN: ${{ secrets.VARIABLES_TOKEN }}

@@ -1,0 +1,92 @@
+{
+  "service": "audit-and-insight-service",
+  "level": "unit",
+  "environment": "local",
+  "command": "node --test --test-reporter=tap \"tests/unit/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:41:18",
+  "finished": "2026-10-15T13:41:18",
+  "tool": "tap",
+  "passed": 26,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "id": "TC-01-08",
+      "name": "TC-01-08 TC-02-88 TC-04-125 Audit and Insight Service step 1: a decision event stores an audit entry with operator, subj",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-88",
+      "name": "TC-01-08 TC-02-88 TC-04-125 Audit and Insight Service step 1: a decision event stores an audit entry with operator, subj",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-125",
+      "name": "TC-01-08 TC-02-88 TC-04-125 Audit and Insight Service step 1: a decision event stores an audit entry with operator, subj",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-09",
+      "name": "TC-01-09 TC-02-89 TC-04-126 Audit and Insight Service step 2: an entry is never changed or deleted within 12 months and ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-89",
+      "name": "TC-01-09 TC-02-89 TC-04-126 Audit and Insight Service step 2: an entry is never changed or deleted within 12 months and ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-126",
+      "name": "TC-01-09 TC-02-89 TC-04-126 Audit and Insight Service step 2: an entry is never changed or deleted within 12 months and ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-10",
+      "name": "TC-01-10 TC-02-90 TC-04-127 Audit and Insight Service step 3: order, listing and case events update the counters per day",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-90",
+      "name": "TC-01-10 TC-02-90 TC-04-127 Audit and Insight Service step 3: order, listing and case events update the counters per day",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-127",
+      "name": "TC-01-10 TC-02-90 TC-04-127 Audit and Insight Service step 3: order, listing and case events update the counters per day",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-11",
+      "name": "TC-01-11 TC-02-91 TC-04-128 Audit and Insight Service step 4: a figures request adds the daily counters over the month a",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-91",
+      "name": "TC-01-11 TC-02-91 TC-04-128 Audit and Insight Service step 4: a figures request adds the daily counters over the month a",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-128",
+      "name": "TC-01-11 TC-02-91 TC-04-128 Audit and Insight Service step 4: a figures request adds the daily counters over the month a",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-12",
+      "name": "TC-01-12 TC-02-92 TC-04-129 Audit and Insight Service failure handling: when the entry store is unavailable the action i",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-92",
+      "name": "TC-01-12 TC-02-92 TC-04-129 Audit and Insight Service failure handling: when the entry store is unavailable the action i",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-129",
+      "name": "TC-01-12 TC-02-92 TC-04-129 Audit and Insight Service failure handling: when the entry store is unavailable the action i",
+      "status": "passed"
+    }
+  ],
+  "target": "local",
+  "evidence": "real-run"
+}

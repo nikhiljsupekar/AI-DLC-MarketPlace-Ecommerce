@@ -1,0 +1,21 @@
+{
+  "service": "ordering-service",
+  "stage": "build",
+  "environment": "local",
+  "command": "npm run build --if-present",
+  "exit_code": 0,
+  "started": "2026-10-16T18:02:39",
+  "finished": "2026-10-16T18:02:39",
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [],
+  "target": "local",
+  "evidence": "real-run",
+  "output_tail": "\n\nchecked the Dockerfile and digested the build context (22 files)",
+  "artifact": {
+    "path": "build context (Dockerfile, package files, src)",
+    "bytes": 174552,
+    "sha256": "bb12dcfb55f146f52d62072b80b0cd69fd86a77b361c0626ab849781a782c76f"
+  }
+}

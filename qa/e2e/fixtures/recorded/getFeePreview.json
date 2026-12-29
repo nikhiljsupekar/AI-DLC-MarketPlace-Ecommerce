@@ -1,0 +1,34 @@
+{
+  "operationId": "getFeePreview",
+  "method": "GET",
+  "path": "/v1/fee-previews/10000",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57746",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "price_minor": 10000,
+      "currency": "EUR",
+      "commission_rate_percent": 12,
+      "commission_minor": 1200,
+      "net_minor": 8800
+    }
+  },
+  "recorded_from": "settlement-service",
+  "environment": "local-stand-in"
+}

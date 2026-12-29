@@ -1,0 +1,14 @@
+region                      = "us-central1"
+environment                 = "test"
+owner                       = "developer"
+min_instances               = 0
+max_instances               = 2
+concurrency                 = 80
+timeout_seconds             = 30
+memory_mb                   = 256
+log_retention_days          = 14
+alarm_error_threshold       = 20
+tasks_dispatches_per_second = 1
+tasks_max_concurrent        = 1
+retry_window_minutes        = 5
+name_prefix                 = "mkt"

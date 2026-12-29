@@ -1,0 +1,108 @@
+{
+  "service": "synthetic",
+  "level": "probe",
+  "environment": "local-stand-in",
+  "command": "npx playwright test",
+  "exit_code": 1,
+  "started": "2026-10-15T19:15:29",
+  "finished": "2026-10-15T19:17:57",
+  "tool": "playwright-json",
+  "passed": 7,
+  "failed": 7,
+  "skipped": 0,
+  "cases": [
+    {
+      "id": "TC-01-67",
+      "name": "TC-01-67 Probe confirms the production console offers no case queue",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-69",
+      "name": "TC-01-69 TC-02-162 Console Web: keep the console available to the operator and the support agent",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-162",
+      "name": "TC-01-69 TC-02-162 Console Web: keep the console available to the operator and the support agent",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-203",
+      "name": "TC-04-203 Console Web: keep the console available to sellers",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-176",
+      "name": "TC-03-176 Storefront Web: be available for customers to browse and order",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-157",
+      "name": "TC-02-157 Probe reads the trade dashboard",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-158",
+      "name": "TC-02-158 Probe lists the audit record",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-169",
+      "name": "TC-03-169 Probe loads a category page",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-170",
+      "name": "TC-03-170 Probe times a keyword search",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-171",
+      "name": "TC-03-171 Probe opens a product page",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-198",
+      "name": "TC-04-198 Probe reads the seller listings",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-172",
+      "name": "TC-03-172 Probe places and cancels a synthetic order in staging",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-199",
+      "name": "TC-04-199 Probe publishes and unpublishes a synthetic listing in staging",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-189",
+      "name": "TC-03-189 Ordering Service: alert the on-call responder when order creation fails (continuous probe)",
+      "status": "failed"
+    },
+    {
+      "id": "TC-01-74",
+      "name": "TC-01-74 TC-02-170 TC-03-188 TC-04-211 Marketplace Store: the latest backup is within the recovery point (continuous probe)",
+      "status": "failed"
+    },
+    {
+      "id": "TC-02-170",
+      "name": "TC-01-74 TC-02-170 TC-03-188 TC-04-211 Marketplace Store: the latest backup is within the recovery point (continuous probe)",
+      "status": "failed"
+    },
+    {
+      "id": "TC-03-188",
+      "name": "TC-01-74 TC-02-170 TC-03-188 TC-04-211 Marketplace Store: the latest backup is within the recovery point (continuous probe)",
+      "status": "failed"
+    },
+    {
+      "id": "TC-04-211",
+      "name": "TC-01-74 TC-02-170 TC-03-188 TC-04-211 Marketplace Store: the latest backup is within the recovery point (continuous probe)",
+      "status": "failed"
+    }
+  ],
+  "target": "http://127.0.0.1:18081",
+  "evidence": "real-run",
+  "output_tail": "nst answer = await client.request({ url });\n        at probeBackupAge (C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes.mjs:112:97)\n        at C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\tests\\synthetic-stage.spec.mjs:26:9\n\n    Error Context: test-results\\synthetic-stage-TC-01-74-T-9a903-ery-point-continuous-probe-\\error-context.md\n\n  7 failed\n    tests\\synthetic-read.spec.mjs:30:1 \u203a TC-03-169 Probe loads a category page \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    tests\\synthetic-read.spec.mjs:34:1 \u203a TC-03-170 Probe times a keyword search \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    tests\\synthetic-read.spec.mjs:38:1 \u203a TC-03-171 Probe opens a product page \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    tests\\synthetic-stage.spec.mjs:9:1 \u203a TC-03-172 Probe places and cancels a synthetic order in staging \n    tests\\synthetic-stage.spec.mjs:14:1 \u203a TC-04-199 Probe publishes and unpublishes a synthetic listing in staging \n    tests\\synthetic-stage.spec.mjs:19:1 \u203a TC-03-189 Ordering Service: alert the on-call responder when order creation fails (continuous probe) \n    tests\\synthetic-stage.spec.mjs:24:1 \u203a TC-01-74 TC-02-170 TC-03-188 TC-04-211 Marketplace Store: the latest backup is within the recovery point (continuous probe) \n  7 passed (2.4m)\n\n"
+}

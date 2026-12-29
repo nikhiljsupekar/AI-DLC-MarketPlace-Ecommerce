@@ -1,0 +1,269 @@
+Work item ID,Work type,Summary,Parent,Description,Priority,Status,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Original estimate,Due date
+1,Epic,FR-1 FR-1 to FR-2 in requirements.md: Register as a seller,,Functional requirement FR-1 (Must). Developer status: Partially met. QA Engineer status: Not verified.,High,In Progress,ai-dlc,requirement,fr-1,,,,,,,,,,,,,,,,
+2,Story,US-P1-01 Register as a seller,1,"Persona P1, priority Must.
+Acceptance criteria:
+US-P1-01-AC1: Given I have no seller account When I submit my name, contact details, payout details and agree to the seller terms Then my application is recorded as pending and I am told how long approval takes
+Developer status: Partially met. QA Engineer status: Not verified.",High,In Progress,ai-dlc,story,us-p1-01,,,,,,,,,,,,,,,,
+3,Epic,FR-3 FR-3 to FR-4 in requirements.md: Create a product listing,,Functional requirement FR-3 (Must). Developer status: Partially met. QA Engineer status: Not verified.,High,In Progress,ai-dlc,requirement,fr-3,,,,,,,,,,,,,,,,
+4,Story,US-P1-02 Create a product listing,3,"Persona P1, priority Must.
+Acceptance criteria:
+US-P1-02-AC1: Given I am an approved seller When I fill the required listing fields and save Then the listing is stored as a draft and I see which fields are still missing before publication
+Developer status: Partially met. QA Engineer status: Not verified.",High,In Progress,ai-dlc,story,us-p1-02,,,,,,,,,,,,,,,,
+5,Epic,FR-5 FR-5 to FR-6 in requirements.md: Add product photos,,Functional requirement FR-5 (Must). Developer status: Partially met. QA Engineer status: Not verified.,High,In Progress,ai-dlc,requirement,fr-5,,,,,,,,,,,,,,,,
+6,Story,US-P1-03 Add product photos,5,"Persona P1, priority Must.
+Acceptance criteria:
+US-P1-03-AC1: Given I have a draft listing When I upload up to 8 images of an accepted type and size Then the images are attached and shown in the listing preview
+Developer status: Partially met. QA Engineer status: Not verified.",High,In Progress,ai-dlc,story,us-p1-03,,,,,,,,,,,,,,,,
+7,Epic,FR-7 FR-7 to FR-9 in requirements.md: Publish or unpublish a listing,,Functional requirement FR-7 (Must). Developer status: Partially met. QA Engineer status: Not verified.,High,In Progress,ai-dlc,requirement,fr-7,,,,,,,,,,,,,,,,
+8,Story,US-P1-04 Publish or unpublish a listing,7,"Persona P1, priority Must.
+Acceptance criteria:
+US-P1-04-AC1: Given I have a complete draft listing When I choose Publish Then the listing appears in browse and search, and when I choose Unpublish it no longer appears but its past orders remain
+Developer status: Partially met. QA Engineer status: Not verified.",High,In Progress,ai-dlc,story,us-p1-04,,,,,,,,,,,,,,,,
+9,Epic,FR-10 FR-10 to FR-11 in requirements.md: Update price and stock,,Functional requirement FR-10 (Must). Developer status: Partially met. QA Engineer status: Not verified.,High,In Progress,ai-dlc,requirement,fr-10,,,,,,,,,,,,,,,,
+10,Story,US-P1-05 Update price and stock,9,"Persona P1, priority Must.
+Acceptance criteria:
+US-P1-05-AC1: Given I have a published listing When I change the price or stock quantity and save Then customers see the new values immediately and a listing with zero stock cannot be ordered
+Developer status: Partially met. QA Engineer status: Not verified.",High,In Progress,ai-dlc,story,us-p1-05,,,,,,,,,,,,,,,,
+11,Epic,FR-12 FR-12 to FR-13 in requirements.md: See new orders,,Functional requirement FR-12 (Must). Developer status: Partially met. QA Engineer status: Not verified.,High,In Progress,ai-dlc,requirement,fr-12,,,,,,,,,,,,,,,,
+12,Story,US-P1-06 See new orders,11,"Persona P1, priority Must.
+Acceptance criteria:
+US-P1-06-AC1: Given a customer has paid for my product When the order is confirmed Then I receive a notification and the order appears in my order list with items, quantity, price and delivery address
+Developer status: Partially met. QA Engineer status: Not verified.",High,In Progress,ai-dlc,story,us-p1-06,,,,,,,,,,,,,,,,
+13,Epic,FR-14 FR-14 to FR-15 in requirements.md: Mark an order shipped,,Functional requirement FR-14 (Must). Developer status: Partially met. QA Engineer status: Not verified.,High,In Progress,ai-dlc,requirement,fr-14,,,,,,,,,,,,,,,,
+14,Story,US-P1-07 Mark an order shipped,13,"Persona P1, priority Must.
+Acceptance criteria:
+US-P1-07-AC1: Given I have a paid order When I mark it shipped and enter a carrier and tracking reference Then the order status becomes shipped and the customer is notified
+Developer status: Partially met. QA Engineer status: Not verified.",High,In Progress,ai-dlc,story,us-p1-07,,,,,,,,,,,,,,,,
+15,Epic,FR-16 FR-16 to FR-17 in requirements.md: Respond to a cancellation or return request,,Functional requirement FR-16 (Should). Developer status: Partially met. QA Engineer status: Not verified.,Medium,In Progress,ai-dlc,requirement,fr-16,,,,,,,,,,,,,,,,
+16,Story,US-P1-08 Respond to a cancellation or return request,15,"Persona P1, priority Should.
+Acceptance criteria:
+US-P1-08-AC1: Given a customer has raised a request on my order When I accept or decline with a reason Then the decision is recorded, the customer is notified and an accepted request triggers a refund
+Developer status: Partially met. QA Engineer status: Not verified.",Medium,In Progress,ai-dlc,story,us-p1-08,,,,,,,,,,,,,,,,
+17,Epic,FR-18 FR-18 in requirements.md: View payout statement,,Functional requirement FR-18 (Should). Developer status: Partially met. QA Engineer status: Not verified.,Medium,In Progress,ai-dlc,requirement,fr-18,,,,,,,,,,,,,,,,
+18,Story,US-P1-09 View payout statement,17,"Persona P1, priority Should.
+Acceptance criteria:
+US-P1-09-AC1: Given I have completed orders When I open the payout statement for a period Then I see each order, the commission taken, the amount due and the payout date
+Developer status: Partially met. QA Engineer status: Not verified.",Medium,In Progress,ai-dlc,story,us-p1-09,,,,,,,,,,,,,,,,
+19,Epic,FR-19 FR-19 in requirements.md: See fees before publishing,,Functional requirement FR-19 (Should). Developer status: Partially met. QA Engineer status: Partially verified.,Medium,In Progress,ai-dlc,requirement,fr-19,,,,,,,,,,,,,,,,
+20,Story,US-P1-11 See fees before publishing,19,"Persona P1, priority Should.
+Acceptance criteria:
+US-P1-11-AC1: Given I am editing a listing with a price When I view the price section Then I see the commission rate and the net amount I would receive per sale
+Developer status: Partially met. QA Engineer status: Partially verified.",Medium,In Progress,ai-dlc,story,us-p1-11,,,,,,,,,,,,,,,,
+21,Epic,FR-20 FR-20 in requirements.md: Browse by category,,Functional requirement FR-20 (Must). Developer status: Partially met. QA Engineer status: Not verified.,High,In Progress,ai-dlc,requirement,fr-20,,,,,,,,,,,,,,,,
+22,Story,US-P2-01 Browse by category,21,"Persona P2, priority Must.
+Acceptance criteria:
+US-P2-01-AC1: Given published products exist When I choose a category Then I see its products with image, title, price and seller name, in pages
+Developer status: Partially met. QA Engineer status: Not verified.",High,In Progress,ai-dlc,story,us-p2-01,,,,,,,,,,,,,,,,
+23,Epic,FR-21 FR-21 to FR-22 in requirements.md: Search by keyword,,Functional requirement FR-21 (Must). Developer status: Partially met. QA Engineer status: Not verified.,High,In Progress,ai-dlc,requirement,fr-21,,,,,,,,,,,,,,,,
+24,Story,US-P2-02 Search by keyword,23,"Persona P2, priority Must.
+Acceptance criteria:
+US-P2-02-AC1: Given published products exist When I enter a keyword and search Then I see products whose title or description match, or a message that nothing matched with suggestions to broaden the search
+Developer status: Partially met. QA Engineer status: Not verified.",High,In Progress,ai-dlc,story,us-p2-02,,,,,,,,,,,,,,,,
+25,Epic,FR-23 FR-23 to FR-24 in requirements.md: Filter and sort results,,Functional requirement FR-23 (Should). Developer status: Partially met. QA Engineer status: Not verified.,Medium,In Progress,ai-dlc,requirement,fr-23,,,,,,,,,,,,,,,,
+26,Story,US-P2-03 Filter and sort results,25,"Persona P2, priority Should.
+Acceptance criteria:
+US-P2-03-AC1: Given I have a list of results When I apply a price range and a sort order Then the list shows only matching products in the chosen order
+Developer status: Partially met. QA Engineer status: Not verified.",Medium,In Progress,ai-dlc,story,us-p2-03,,,,,,,,,,,,,,,,
+27,Epic,FR-25 FR-25 in requirements.md: View a product page,,Functional requirement FR-25 (Must). Developer status: Partially met. QA Engineer status: Not verified.,High,In Progress,ai-dlc,requirement,fr-25,,,,,,,,,,,,,,,,
+28,Story,US-P2-04 View a product page,27,"Persona P2, priority Must.
+Acceptance criteria:
+US-P2-04-AC1: Given a published product When I open its page Then I see all photos, description, price, availability and the seller's name
+Developer status: Partially met. QA Engineer status: Not verified.",High,In Progress,ai-dlc,story,us-p2-04,,,,,,,,,,,,,,,,
+29,Epic,FR-26 FR-26 in requirements.md: See seller reputation,,Functional requirement FR-26 (Should). Developer status: Partially met. QA Engineer status: Not verified.,Medium,In Progress,ai-dlc,requirement,fr-26,,,,,,,,,,,,,,,,
+30,Story,US-P2-05 See seller reputation,29,"Persona P2, priority Should.
+Acceptance criteria:
+US-P2-05-AC1: Given a seller has rated orders When I view their product or profile Then I see the average rating and count of ratings
+Developer status: Partially met. QA Engineer status: Not verified.",Medium,In Progress,ai-dlc,story,us-p2-05,,,,,,,,,,,,,,,,
+31,Epic,FR-27 FR-27 to FR-29 in requirements.md: Add to cart,,Functional requirement FR-27 (Must). Developer status: Partially met. QA Engineer status: Not verified.,High,In Progress,ai-dlc,requirement,fr-27,,,,,,,,,,,,,,,,
+32,Story,US-P2-06 Add to cart,31,"Persona P2, priority Must.
+Acceptance criteria:
+US-P2-06-AC1: Given a product is in stock When I add it to the cart Then the cart shows it grouped by seller with quantity, price and total, and when the requested quantity exceeds stock I am told the maximum available
+Developer status: Partially met. QA Engineer status: Not verified.",High,In Progress,ai-dlc,story,us-p2-06,,,,,,,,,,,,,,,,
+33,Epic,FR-30 FR-30 to FR-32 in requirements.md: Create an account and sign in,,Functional requirement FR-30 (Must). Developer status: Partially met. QA Engineer status: Not verified.,High,In Progress,ai-dlc,requirement,fr-30,,,,,,,,,,,,,,,,
+34,Story,US-P2-07 Create an account and sign in,33,"Persona P2, priority Must.
+Acceptance criteria:
+US-P2-07-AC1: Given I do not have an account When I register with an email and password and verify the email Then I can sign in and my cart is kept
+Developer status: Partially met. QA Engineer status: Not verified.",High,In Progress,ai-dlc,story,us-p2-07,,,,,,,,,,,,,,,,
+35,Epic,FR-33 FR-33 to FR-36 in requirements.md: Check out and pay,,Functional requirement FR-33 (Must). Developer status: Partially met. QA Engineer status: Not verified.,High,In Progress,ai-dlc,requirement,fr-33,,,,,,,,,,,,,,,,
+36,Story,US-P2-08 Check out and pay,35,"Persona P2, priority Must.
+Acceptance criteria:
+US-P2-08-AC1: Given I have items in my cart and am signed in When I confirm the address and pay Then the order is created, payment is taken once, stock is reduced and I see a confirmation with an order number
+Developer status: Partially met. QA Engineer status: Not verified.",High,In Progress,ai-dlc,story,us-p2-08,,,,,,,,,,,,,,,,
+37,Epic,FR-37 FR-37 to FR-38 in requirements.md: Track an order,,Functional requirement FR-37 (Must). Developer status: Partially met. QA Engineer status: Not verified.,High,In Progress,ai-dlc,requirement,fr-37,,,,,,,,,,,,,,,,
+38,Story,US-P2-09 Track an order,37,"Persona P2, priority Must.
+Acceptance criteria:
+US-P2-09-AC1: Given I have placed an order When I open my orders Then I see each order's status (paid, shipped, delivered, cancelled) and the tracking reference once shipped
+Developer status: Partially met. QA Engineer status: Not verified.",High,In Progress,ai-dlc,story,us-p2-09,,,,,,,,,,,,,,,,
+39,Epic,FR-39 FR-39 to FR-40 in requirements.md: Request a cancellation or return,,Functional requirement FR-39 (Should). Developer status: Partially met. QA Engineer status: Not verified.,Medium,In Progress,ai-dlc,requirement,fr-39,,,,,,,,,,,,,,,,
+40,Story,US-P2-10 Request a cancellation or return,39,"Persona P2, priority Should.
+Acceptance criteria:
+US-P2-10-AC1: Given I have an order that is not delivered or is within the return period When I submit a request with a reason Then it is sent to the seller and I see its status
+Developer status: Partially met. QA Engineer status: Not verified.",Medium,In Progress,ai-dlc,story,us-p2-10,,,,,,,,,,,,,,,,
+41,Epic,FR-41 FR-41 to FR-42 in requirements.md: Rate a purchase,,Functional requirement FR-41 (Should). Developer status: Partially met. QA Engineer status: Not verified.,Medium,In Progress,ai-dlc,requirement,fr-41,,,,,,,,,,,,,,,,
+42,Story,US-P2-11 Rate a purchase,41,"Persona P2, priority Should.
+Acceptance criteria:
+US-P2-11-AC1: Given my order is delivered When I submit a rating from 1 to 5 with an optional comment Then it is saved once per order and shown on the product and the seller
+Developer status: Partially met. QA Engineer status: Not verified.",Medium,In Progress,ai-dlc,story,us-p2-11,,,,,,,,,,,,,,,,
+43,Epic,FR-43 FR-43 to FR-45 in requirements.md: Set categories and commission,,Functional requirement FR-43 (Must). Developer status: Partially met. QA Engineer status: Not verified.,High,In Progress,ai-dlc,requirement,fr-43,,,,,,,,,,,,,,,,
+44,Story,US-P3-01 Set categories and commission,43,"Persona P3, priority Must.
+Acceptance criteria:
+US-P3-01-AC1: Given I am signed in as operator When I add a category or set a commission percentage Then new listings can use the category and new orders are charged the commission shown in the seller payout statement
+Developer status: Partially met. QA Engineer status: Not verified.",High,In Progress,ai-dlc,story,us-p3-01,,,,,,,,,,,,,,,,
+45,Epic,FR-46 FR-46 to FR-48 in requirements.md: Approve or reject a seller application,,Functional requirement FR-46 (Must). Developer status: Partially met. QA Engineer status: Not verified.,High,In Progress,ai-dlc,requirement,fr-46,,,,,,,,,,,,,,,,
+46,Story,US-P3-02 Approve or reject a seller application,45,"Persona P3, priority Must.
+Acceptance criteria:
+US-P3-02-AC1: Given a seller application is pending When I approve or reject it with a reason Then the seller is notified and only approved sellers can publish listings
+Developer status: Partially met. QA Engineer status: Not verified.",High,In Progress,ai-dlc,story,us-p3-02,,,,,,,,,,,,,,,,
+47,Epic,FR-49 FR-49 to FR-51 in requirements.md: Remove a rule-breaking listing,,Functional requirement FR-49 (Must). Developer status: Partially met. QA Engineer status: Not verified.,High,In Progress,ai-dlc,requirement,fr-49,,,,,,,,,,,,,,,,
+48,Story,US-P3-03 Remove a rule-breaking listing,47,"Persona P3, priority Must.
+Acceptance criteria:
+US-P3-03-AC1: Given a listing has been reported or found in review When I remove it with a reason Then it disappears from browse and search, the seller is told why, and the action is logged
+Developer status: Partially met. QA Engineer status: Not verified.",High,In Progress,ai-dlc,story,us-p3-03,,,,,,,,,,,,,,,,
+49,Epic,FR-52 FR-52 to FR-53 in requirements.md: Settle a dispute,,Functional requirement FR-52 (Should). Developer status: Partially met. QA Engineer status: Not verified.,Medium,In Progress,ai-dlc,requirement,fr-52,,,,,,,,,,,,,,,,
+50,Story,US-P3-04 Settle a dispute,49,"Persona P3, priority Should.
+Acceptance criteria:
+US-P3-04-AC1: Given a customer and a seller disagree on an order When I review the order history and decide to refund or reject Then both are notified and the refund is made if decided
+Developer status: Partially met. QA Engineer status: Not verified.",Medium,In Progress,ai-dlc,story,us-p3-04,,,,,,,,,,,,,,,,
+51,Epic,FR-54 FR-54 in requirements.md: View trade dashboard,,Functional requirement FR-54 (Should). Developer status: Partially met. QA Engineer status: Partially verified.,Medium,In Progress,ai-dlc,requirement,fr-54,,,,,,,,,,,,,,,,
+52,Story,US-P3-05 View trade dashboard,51,"Persona P3, priority Should.
+Acceptance criteria:
+US-P3-05-AC1: Given orders have been placed When I open the dashboard for a period Then I see counts of completed orders, active sellers, new listings, repeat customers and open disputes
+Developer status: Partially met. QA Engineer status: Partially verified.",Medium,In Progress,ai-dlc,story,us-p3-05,,,,,,,,,,,,,,,,
+53,Epic,"FR-55 Deferred, no requirement written in this release (MoSCoW Could): Upload listings in bulk",,Functional requirement FR-55 (Could). Developer status: Partially met. QA Engineer status: Partially verified.,Low,In Progress,ai-dlc,requirement,fr-55,,,,,,,,,,,,,,,,
+54,Story,US-P1-10 Upload listings in bulk,53,"Persona P1, priority Could.
+Acceptance criteria:
+US-P1-10-AC1: Given I have a file in the supplied template When I upload it Then valid rows become draft listings and invalid rows are reported with the row number and reason
+Developer status: Partially met. QA Engineer status: Partially verified.",Low,In Progress,ai-dlc,story,us-p1-10,,,,,,,,,,,,,,,,
+55,Epic,"FR-56 Deferred, no requirement written in this release (MoSCoW Could): See listing performance",,Functional requirement FR-56 (Could). Developer status: Partially met. QA Engineer status: Partially verified.,Low,In Progress,ai-dlc,requirement,fr-56,,,,,,,,,,,,,,,,
+56,Story,US-P1-12 See listing performance,55,"Persona P1, priority Could.
+Acceptance criteria:
+US-P1-12-AC1: Given I have published listings When I open my listing overview for a period Then I see views, orders and revenue per listing
+Developer status: Partially met. QA Engineer status: Partially verified.",Low,In Progress,ai-dlc,story,us-p1-12,,,,,,,,,,,,,,,,
+57,Epic,"FR-57 Deferred, no requirement written in this release (MoSCoW Could): Save products to a wishlist",,Functional requirement FR-57 (Could). Developer status: Partially met. QA Engineer status: Partially verified.,Low,In Progress,ai-dlc,requirement,fr-57,,,,,,,,,,,,,,,,
+58,Story,US-P2-12 Save products to a wishlist,57,"Persona P2, priority Could.
+Acceptance criteria:
+US-P2-12-AC1: Given I am signed in When I choose Save on a product Then it appears in my wishlist until I remove it
+Developer status: Partially met. QA Engineer status: Partially verified.",Low,In Progress,ai-dlc,story,us-p2-12,,,,,,,,,,,,,,,,
+59,Epic,"FR-58 Deferred, no requirement written in this release (MoSCoW Could): View the case queue",,Functional requirement FR-58 (Could). Developer status: Partially met. QA Engineer status: Partially verified.,Low,In Progress,ai-dlc,requirement,fr-58,,,,,,,,,,,,,,,,
+60,Story,US-P4-01 View the case queue,59,"Persona P4, priority Could.
+Acceptance criteria:
+US-P4-01-AC1: Given cases are open When I open the queue Then I see each case with age, type and parties, oldest first
+Developer status: Partially met. QA Engineer status: Partially verified.",Low,In Progress,ai-dlc,story,us-p4-01,,,,,,,,,,,,,,,,
+61,Epic,"FR-59 Deferred, no requirement written in this release (MoSCoW Could): Resolve or escalate a case",,Functional requirement FR-59 (Could). Developer status: Partially met. QA Engineer status: Partially verified.,Low,In Progress,ai-dlc,requirement,fr-59,,,,,,,,,,,,,,,,
+62,Story,US-P4-02 Resolve or escalate a case,61,"Persona P4, priority Could.
+Acceptance criteria:
+US-P4-02-AC1: Given I have opened a case When I reply, refund up to my limit or escalate Then the decision is recorded, both parties are notified and a refund above my limit is blocked
+Developer status: Partially met. QA Engineer status: Partially verified.",Low,In Progress,ai-dlc,story,us-p4-02,,,,,,,,,,,,,,,,
+63,Epic,Non-functional requirements,,Quality targets of the Product Manager and of the persona designs.,Medium,In Progress,ai-dlc,nfr,,,,,,,,,,,,,,,,,
+64,Task,NFR-1 Performance: within 2 seconds for 95% of requests at 500 concurrent users,63,Target: within 2 seconds for 95% of requests at 500 concurrent users. How it is verified: Load test in the stage environment. Developer status: Not met. QA Engineer status: Not verified.,Medium,To Do,ai-dlc,nfr,nfr-1,,,,,,,,,,,,,,,,
+65,Task,NFR-2 Performance: within 1 second for 95% of searches on a catalogue of 50000 listings,63,Target: within 1 second for 95% of searches on a catalogue of 50000 listings. How it is verified: Load test in the stage environment. Developer status: Not met. QA Engineer status: Not verified.,Medium,To Do,ai-dlc,nfr,nfr-2,,,,,,,,,,,,,,,,
+66,Task,NFR-3 Performance: within 5 seconds for 95% of orders,63,Target: within 5 seconds for 95% of orders. How it is verified: Load test in the stage environment. Developer status: Not met. QA Engineer status: Not verified.,Medium,To Do,ai-dlc,nfr,nfr-3,,,,,,,,,,,,,,,,
+67,Task,NFR-4 Availability: 99.5% per calendar month,63,Target: 99.5% per calendar month. How it is verified: Uptime monitoring over 30 days. Developer status: Partially met. QA Engineer status: Partially verified.,Medium,In Progress,ai-dlc,nfr,nfr-4,,,,,,,,,,,,,,,,
+68,Task,"NFR-5 Accessibility: 0 failures in contrast, keyboard and target-size checks",63,"Target: 0 failures in contrast, keyboard and target-size checks. How it is verified: Automated accessibility scan and design quality report. Developer status: Partially met. QA Engineer status: Not verified.",Medium,In Progress,ai-dlc,nfr,nfr-5,,,,,,,,,,,,,,,,
+69,Task,NFR-6 Security: TLS 1.2 or higher on 100% of connections,63,Target: TLS 1.2 or higher on 100% of connections. How it is verified: Security scan of the stage environment. Developer status: Partially met. QA Engineer status: Not verified.,Medium,In Progress,ai-dlc,nfr,nfr-6,,,,,,,,,,,,,,,,
+70,Task,NFR-7 Security: 0 passwords stored in readable form,63,Target: 0 passwords stored in readable form. How it is verified: Code review and data inspection. Developer status: Not met. QA Engineer status: Partially verified.,Medium,In Progress,ai-dlc,nfr,nfr-7,,,,,,,,,,,,,,,,
+71,Task,NFR-8 Security: 0 card numbers stored or logged,63,Target: 0 card numbers stored or logged. How it is verified: Data inspection and log scan. Developer status: Partially met. QA Engineer status: Partially verified.,Medium,In Progress,ai-dlc,nfr,nfr-8,,,,,,,,,,,,,,,,
+72,Task,NFR-9 Security: 0 successful access attempts in the authorisation test set of 30 cases,63,Target: 0 successful access attempts in the authorisation test set of 30 cases. How it is verified: Automated authorisation tests. Developer status: Not met. QA Engineer status: Partially verified.,Medium,In Progress,ai-dlc,nfr,nfr-9,,,,,,,,,,,,,,,,
+73,Task,NFR-10 Data integrity: 0 oversold orders in a test of 100 simultaneous orders for the last unit,63,Target: 0 oversold orders in a test of 100 simultaneous orders for the last unit. How it is verified: Concurrency test. Developer status: Partially met. QA Engineer status: Not verified.,Medium,In Progress,ai-dlc,nfr,nfr-10,,,,,,,,,,,,,,,,
+74,Task,NFR-11 Reliability: recovery point of 24 hours and recovery time of 4 hours,63,Target: recovery point of 24 hours and recovery time of 4 hours. How it is verified: Restore drill in the stage environment. Developer status: Partially met. QA Engineer status: Not verified.,Medium,In Progress,ai-dlc,nfr,nfr-11,,,,,,,,,,,,,,,,
+75,Task,NFR-12 Privacy: within 30 days of the request,63,Target: within 30 days of the request. How it is verified: Deletion test and audit record. Developer status: Partially met. QA Engineer status: Partially verified.,Medium,In Progress,ai-dlc,nfr,nfr-12,,,,,,,,,,,,,,,,
+76,Task,NFR-13 Portability: 8 browser versions with 0 blocking defects,63,Target: 8 browser versions with 0 blocking defects. How it is verified: Cross-browser end-to-end test run. Developer status: Partially met. QA Engineer status: Not verified.,Medium,In Progress,ai-dlc,nfr,nfr-13,,,,,,,,,,,,,,,,
+77,Task,NFR-14 Portability: widths from 360 px to 1920 px,63,Target: widths from 360 px to 1920 px. How it is verified: Responsive test at 3 widths. Developer status: Partially met. QA Engineer status: Not verified.,Medium,In Progress,ai-dlc,nfr,nfr-14,,,,,,,,,,,,,,,,
+78,Task,NFR-15 Operability: within 5 minutes when more than 2% of order attempts fail,63,Target: within 5 minutes when more than 2% of order attempts fail. How it is verified: Alarm drill in the stage environment. Developer status: Partially met. QA Engineer status: Not verified.,Medium,In Progress,ai-dlc,nfr,nfr-15,,,,,,,,,,,,,,,,
+79,Task,NFR-16 Auditability: 12 months,63,Target: 12 months. How it is verified: Retention configuration check. Developer status: Partially met. QA Engineer status: Partially verified.,Medium,In Progress,ai-dlc,nfr,nfr-16,,,,,,,,,,,,,,,,
+80,Task,NFR-17 Notification: within 5 minutes for 95% of notifications,63,Target: within 5 minutes for 95% of notifications. How it is verified: Test of 100 notifications in the stage environment. Developer status: Partially met. QA Engineer status: Not verified.,Medium,In Progress,ai-dlc,nfr,nfr-17,,,,,,,,,,,,,,,,
+81,Task,NFR-18 Capacity: up to 5 MB per image and 8 images per listing,63,Target: up to 5 MB per image and 8 images per listing. How it is verified: Upload test with boundary files. Developer status: Partially met. QA Engineer status: Partially verified.,Medium,In Progress,ai-dlc,nfr,nfr-18,,,,,,,,,,,,,,,,
+82,Epic,AI-DLC work by role: planned against completed,,"One task for each thing a role was to deliver, with what its evidence shows as completed.",Medium,In Progress,ai-dlc,roles,,,,,,,,,,,,,,,,,
+83,Task,Product Manager: User stories with acceptance criteria (31 of 31),82,"Planned 31, completed 31. Basis: stories that have at least one Given, When, Then criterion. Evidence: docs/product/journeys/.",Medium,Done,ai-dlc,role,product-manager,,,,,,,,,,,,,,,,
+84,Task,Product Manager: Functional requirements traced to stories (31 of 31),82,"Planned 31, completed 31. Basis: requirements whose stories all exist in the journeys. Evidence: docs/product/prd-*.md.",Medium,Done,ai-dlc,role,product-manager,,,,,,,,,,,,,,,,
+85,Task,UI/UX Designer: Screens with a mockup (79 of 79),82,"Planned 79, completed 79. Basis: screens of the inventory named in a mockup. Evidence: docs/design/screen-inventory.md, docs/design/mockups/.",Medium,Done,ai-dlc,role,ui-ux-designer,,,,,,,,,,,,,,,,
+86,Task,System Architect: Acceptance criteria traced to the design (28 of 31),82,"Planned 31, completed 28. Basis: criteria Covered or Fixed in the acceptance traceability, which must also re-check clean. Evidence: docs/architecture/acceptance-traceability.md.",Medium,In Progress,ai-dlc,role,system-architect,,,,,,,,,,,,,,,,
+87,Task,System Architect: Persona designs (4 of 4),82,"Planned 4, completed 4. Basis: personas with a design document. Evidence: docs/architecture/personas/.",Medium,Done,ai-dlc,role,system-architect,,,,,,,,,,,,,,,,
+88,Task,API Architect: API operations specified in OpenAPI (52 of 52),82,"Planned 52, completed 52. Basis: operations of the services' plan that have an operationId in an OpenAPI document. Evidence: docs/api/openapi/.",Medium,Done,ai-dlc,role,api-architect,,,,,,,,,,,,,,,,
+89,Task,"QA Architect: Requirements, stories and design NFRs with test cases (123 of 123)",82,"Planned 123, completed 123. Basis: items that at least one QA case covers. Evidence: docs/qa/scenarios/, docs/qa/test-case-index.md.",Medium,Done,ai-dlc,role,qa-architect,,,,,,,,,,,,,,,,
+90,Task,Developer: Services implemented with passing unit tests and the coverage gate (13 of 13),82,"Planned 13, completed 13. Basis: code services with a passing local unit run and a passing 100% coverage run. Evidence: docs/dev/test-results/*-unit-local.json, *-coverage-local.json.",Medium,Done,ai-dlc,role,developer,,,,,,,,,,,,,,,,
+91,Task,Developer: Unit cases passed in a local run (294 of 294),82,"Planned 294, completed 294. Basis: unit QA cases with status passed in a valid local run. Evidence: docs/dev/test-results/*-unit-local.json.",Medium,Done,ai-dlc,role,developer,,,,,,,,,,,,,,,,
+92,Task,Developer: Integration cases passed on Test (0 of 244),82,"Planned 244, completed 0. Basis: integration QA cases passed in a valid run on the Test environment (a stand-in run does not count). Evidence: docs/dev/test-results/*-integration-test.json.",Medium,To Do,ai-dlc,role,developer,,,,,,,,,,,,,,,,
+93,Task,Developer: Performance targets met on Perf (0 of 11),82,"Planned 11, completed 0. Basis: performance targets met in a valid run on the Perf environment. Evidence: docs/dev/test-results/*-perf-perf.json.",Medium,To Do,ai-dlc,role,developer,,,,,,,,,,,,,,,,
+94,Task,"Developer: Environments deployed (dev, test, perf) (0 of 3)",82,"Planned 3, completed 0. Basis: environments that the deployment record shows as Deployed. Evidence: docs/dev/deployment-record.md.",Medium,To Do,ai-dlc,role,developer,,,,,,,,,,,,,,,,
+95,Task,Developer: Requirements Met (0 of 123),82,"Planned 123, completed 0. Basis: requirements whose status computed from the evidence is Met. Evidence: docs/dev/requirements-verification.md.",Medium,To Do,ai-dlc,role,developer,,,,,,,,,,,,,,,,
+96,Task,Developer: Stories whose acceptance criteria are asserted by tests (31 of 31),82,"Planned 31, completed 31. Basis: stories whose criteria are Asserted or Fixed in the assertion traceability. Evidence: docs/dev/assertion-traceability.md.",Medium,Done,ai-dlc,role,developer,,,,,,,,,,,,,,,,
+97,Task,QA Engineer: End-to-end cases passed on their environment (0 of 88),82,"Planned 88, completed 0. Basis: end-to-end cases passed in a valid run on the environment named by the case (a stand-in run does not count). Evidence: docs/qe/results/e2e-journey-*.json.",Medium,To Do,ai-dlc,role,qa-engineer,,,,,,,,,,,,,,,,
+98,Task,QA Engineer: Synthetic cases passed on their environment (0 of 18),82,"Planned 18, completed 0. Basis: synthetic cases passed by a probe on the environment named by the case (a stand-in run does not count). Evidence: docs/qe/results/synthetic-probe-*.json.",Medium,To Do,ai-dlc,role,qa-engineer,,,,,,,,,,,,,,,,
+99,Task,QA Engineer: API operations certified against OpenAPI and the UI (0 of 52),82,"Planned 52, completed 0. Basis: operations whose exchanges conform and whose screens replay, on Test. Evidence: docs/qe/contract-certification.md.",Medium,To Do,ai-dlc,role,qa-engineer,,,,,,,,,,,,,,,,
+100,Task,"QA Engineer: Environments run (test, stage, prod) (0 of 3)",82,"Planned 3, completed 0. Basis: environments that the environment record shows as Run with real evidence. Evidence: docs/qe/environment-record.md.",Medium,To Do,ai-dlc,role,qa-engineer,,,,,,,,,,,,,,,,
+101,Task,"QA Engineer: Requirements, criteria and stories Verified (0 of 154)",82,"Planned 154, completed 0. Basis: rows whose status computed from the evidence is Verified. Evidence: docs/qe/requirements-validation.md.",Medium,To Do,ai-dlc,role,qa-engineer,,,,,,,,,,,,,,,,
+102,Epic,Quality and release readiness: gaps and fixes,,"Every open gap, defect, question and failed quality check of every role, consolidated in the gap and fix plan.",High,To Do,ai-dlc,fixes,,,,,,,,,,,,,,,,,
+103,Bug,"GP-1 Deploy dev, test and perf into the one GCP project so integration, contract and performance evidence exists on real environments",102,"Fix plan: After the user signs in to gcloud and Terraform and approves the plan, apply the dev environment first into the single project aidlc-marketplace, then run the integration tests and record evidence; test and perf need their own projects or an agreed prefix (user decision)
+Sources: G-01, G-02, G-03, D-03, AT-TE5. Severity High. Blocks test. Owner Developer. Estimate 8 days. Depends on GP-6, GP-12.",High,To Do,ai-dlc,fix,owner-developer,severity-high,blocks-test,source-g-01,source-g-02,source-g-03,source-d-03,source-at-te5,,,,,,,,230400,
+104,Task,"GP-2 Confirm or change the open decisions: Firestore OD-1, PM decisions D1 to D13, API conventions AD-1 to AD-3 and the business defaults",102,"Fix plan: The user reviews each Proposed decision and default in the decision log, accepts or changes it and the owners record the answer so the build stops resting on assumptions
+Sources: G-22, G-23, G-25, G-27. Severity Medium. Blocks stage. Owner User. Estimate 3 days. Depends on none.",Medium,To Do,ai-dlc,fix,owner-user,severity-medium,blocks-stage,source-g-22,source-g-23,source-g-25,source-g-27,,,,,,,,,86400,
+105,Task,GP-3 Choose the payment provider and embed or redirect (D5) so the Payment Service can be wired to a real provider,102,"Fix plan: The user chooses the provider after the legal review (D6); the Developer then adds the provider adapter behind the Payment Service and the QA Engineer reruns the payment cases
+Sources: G-24. Severity Medium. Blocks production. Owner User. Estimate 3 days. Depends on none.",Medium,To Do,ai-dlc,fix,owner-user,severity-medium,blocks-production,source-g-24,,,,,,,,,,,,86400,
+106,Task,GP-4 Choose an email service so confirmation codes and notifications are delivered,102,"Fix plan: The user chooses an email channel and sender domain (nikhilsupekar-ai.com is available); the Developer sets EMAIL_GATEWAY_URL and secrets through the secret store
+Sources: G-19. Severity Medium. Blocks stage. Owner User. Estimate 2 days. Depends on none.",Medium,To Do,ai-dlc,fix,owner-user,severity-medium,blocks-stage,source-g-19,,,,,,,,,,,,57600,
+107,Task,"GP-5 Answer the product questions: scope of bulk upload, listing performance and wishlist, approval time, immediately, payout date, return eligibility and agent refund limit",102,"Fix plan: The user answers the eight questions of the acceptance traceability and the three deferred-scope questions; the Product Manager updates the requirements and the architect closes the questions
+Sources: G-11, Q-1, Q-2, Q-3, Q-4, Q-5, Q-6, Q-7, Q-8, RF-13, RF-14, RF-15. Severity Medium. Blocks production. Owner User. Estimate 4 days. Depends on none.",Medium,To Do,ai-dlc,fix,owner-user,severity-medium,blocks-production,source-g-11,source-q-1,source-q-2,source-q-3,source-q-4,source-q-5,source-q-6,source-q-7,source-q-8,source-rf-13,source-rf-14,source-rf-15,115200,
+108,Bug,GP-6 Allow the browser origins of the two frontends to call the API (CORS) in the API infrastructure and the handlers,102,"Fix plan: Add cors_configuration to the API infrastructure and Access-Control-Allow-Origin handling to the handlers with unit tests at 100 percent coverage, then rerun the replay and journeys
+Sources: G-28, D-01. Severity High. Blocks test. Owner Developer. Estimate 3 days. Depends on none.",High,To Do,ai-dlc,fix,owner-developer,severity-high,blocks-test,source-g-28,source-d-01,,,,,,,,,,,86400,
+109,Bug,"GP-7 Fix the three UI defects: registration toggle submits an empty form, reason dialogs take no focus, console tables overflow at 360 and 768 px",102,"Fix plan: Change the toggle to a button of type button, move focus into dialogs and close on Escape, wrap console tables in scroll containers, with tests carrying the case ids
+Sources: D-08, D-09, D-10. Severity Medium. Blocks test. Owner Developer. Estimate 5 days. Depends on none.",Medium,To Do,ai-dlc,fix,owner-developer,severity-medium,blocks-test,source-d-08,source-d-09,source-d-10,,,,,,,,,,144000,
+110,Bug,GP-8 Fix the journeys that fail against the local stand-ins (75 failed cases) so no recorded run has a failed case,102,"Fix plan: Share the event bus and data between the stand-ins, fix the failing set-up steps and the cases listed in the quality report, then rerun the journeys and probes and record new evidence
+Sources: D-16, AT-ST3. Severity High. Blocks test. Owner Developer. Estimate 6 days. Depends on GP-7.",High,To Do,ai-dlc,fix,owner-developer,severity-high,blocks-test,source-d-16,source-at-st3,,,,,,,,,,,172800,
+111,Task,"GP-9 Install JMeter and run the 11 performance plans, locally as a dry run first and then on perf, until every target is met",102,"Fix plan: Install JMeter on the build machine, run each plan against a local stand-in, then run against perf once deployed and record evidence files against the targets
+Sources: G-05, AT-ST1, AT-ST2. Severity High. Blocks stage. Owner Developer. Estimate 5 days. Depends on GP-1.",High,To Do,ai-dlc,fix,owner-developer,severity-high,blocks-stage,source-g-05,source-at-st1,source-at-st2,,,,,,,,,,144000,
+112,Task,GP-10 Prove or reject NFR-2 search under 1 second on 50000 listings with the staged load test run 3 times,102,"Fix plan: Seed 50000 listings on test or perf, run the staged search load test three times and apply the decision rule that reopens ADR-0005 and OD-1 if the 95th percentile exceeds 1 second in 2 of 3 runs
+Sources: G-26. Severity Medium. Blocks stage. Owner System Architect. Estimate 5 days. Depends on GP-1.",Medium,To Do,ai-dlc,fix,owner-system-architect,severity-medium,blocks-stage,source-g-26,,,,,,,,,,,,144000,
+113,Task,GP-11 Run the integration tests of both frontends that were written but never run,102,"Fix plan: Run the storefront and console integration tests against test once deployed and record the result files with the QA case ids
+Sources: G-06. Severity Medium. Blocks test. Owner Developer. Estimate 4 days. Depends on GP-1.",Medium,To Do,ai-dlc,fix,owner-developer,severity-medium,blocks-test,source-g-06,,,,,,,,,,,,115200,
+114,Bug,GP-12 Validate the Terraform with a plan and run the 18 pipelines once with their variables and short-lived credentials configured,102,"Fix plan: Install Terraform, run fmt, validate and plan for every module and environment, configure the pipeline variables and workload identity, then run each pipeline once and record the result
+Sources: G-07, G-08, D-14. Severity Medium. Blocks test. Owner DevOps. Estimate 5 days. Depends on none.",Medium,To Do,ai-dlc,fix,owner-devops,severity-medium,blocks-test,source-g-07,source-g-08,source-d-14,,,,,,,,,,144000,
+115,Bug,"GP-13 Deploy stage and prod by DevOps, call the QA workflows after each deployment and run the alarm drill so the alarm fires",102,"Fix plan: After the user approves, apply stage, call qa-e2e and qa-synthetic, run the alarm drill that makes a probe fail and confirm the notification arrives, then ask the user before the first production run
+Sources: D-11, D-12, D-13, D-15, AT-RE6. Severity High. Blocks stage. Owner DevOps. Estimate 8 days. Depends on GP-1.",High,To Do,ai-dlc,fix,owner-devops,severity-high,blocks-stage,source-d-11,source-d-12,source-d-13,source-d-15,source-at-re6,,,,,,,,230400,
+116,Bug,GP-14 Add the internal service-to-service routes to the OpenAPI documents or document them as a separate internal contract,102,"Fix plan: Decide whether to publish the /internal/v1 routes in a separate internal OpenAPI document, write it, and let the QA Engineer certify those exchanges
+Sources: G-14, D-06. Severity Medium. Blocks test. Owner API Architect. Estimate 3 days. Depends on none.",Medium,To Do,ai-dlc,fix,owner-api-architect,severity-medium,blocks-test,source-g-14,source-d-06,,,,,,,,,,,86400,
+117,Task,GP-15 Add the category extra fields to the OpenAPI listing schema and store them in the Catalogue Service,102,"Fix plan: Add the extra-field property to the listing schema, update the Catalogue Service to store it and rerun the contract certification for the listing operations
+Sources: G-15. Severity Medium. Blocks stage. Owner API Architect. Estimate 2 days. Depends on none.",Medium,To Do,ai-dlc,fix,owner-api-architect,severity-medium,blocks-stage,source-g-15,,,,,,,,,,,,57600,
+118,Task,GP-16 Wire the Identity Platform blocking function that adds role claims and blocks sign-in before email verification,102,"Fix plan: Implement and deploy the blocking function with Terraform, read the roles from the account service and add tests, replacing the local stand-in behaviour
+Sources: G-16. Severity Medium. Blocks stage. Owner Developer. Estimate 4 days. Depends on GP-1.",Medium,To Do,ai-dlc,fix,owner-developer,severity-medium,blocks-stage,source-g-16,,,,,,,,,,,,115200,
+119,Task,GP-17 Add a producer of the order-delivered event so an order can become delivered and ratings and returns can start,102,"Fix plan: Decide who emits the event (seller confirmation or carrier) in the design, update the sequence and operations, and have the Developer implement it with tests
+Sources: G-17. Severity Medium. Blocks stage. Owner System Architect. Estimate 4 days. Depends on none.",Medium,To Do,ai-dlc,fix,owner-system-architect,severity-medium,blocks-stage,source-g-17,,,,,,,,,,,,115200,
+120,Task,GP-18 Replace the public-read photo bucket with signed or proxied access to satisfy security control SC-9,102,"Fix plan: Choose signed URLs or a CDN with restricted origin access, update the security baseline and infrastructure, and have the Developer implement and test it
+Sources: G-18. Severity Medium. Blocks production. Owner System Architect. Estimate 3 days. Depends on none.",Medium,To Do,ai-dlc,fix,owner-system-architect,severity-medium,blocks-production,source-g-18,,,,,,,,,,,,86400,
+121,Task,GP-19 Add a console sign-in screen and a second-factor screen for operators to the screen inventory and mockups,102,"Fix plan: Design the two screens with tokens and components, add them to the screen inventory and mockups, then the Developer implements them with data-screen markers
+Sources: G-20. Severity Medium. Blocks stage. Owner UI/UX Designer. Estimate 4 days. Depends on none.",Medium,To Do,ai-dlc,fix,owner-ui-ux-designer,severity-medium,blocks-stage,source-g-20,,,,,,,,,,,,115200,
+122,Task,GP-20 Provide the dark theme in the built frontends if the product owner decides it is in release 1,102,"Fix plan: After the product owner decides on the dark theme, add the mockups and the Developer applies the dark tokens to both frontends with contrast checks
+Sources: G-21. Severity Medium. Blocks none. Owner UI/UX Designer. Estimate 5 days. Depends on GP-2.",Medium,To Do,ai-dlc,fix,owner-ui-ux-designer,severity-medium,source-g-21,,,,,,,,,,,,,144000,
+123,Bug,GP-21 Close the test design questions and the four acceptance criteria that have no QA case,102,"Fix plan: Add the missing cases for the four criteria, decide on the search suggestions field, map the cart grouping and the rating-once rule to the right unit cases and regenerate the index
+Sources: G-09, G-10, G-12, G-13, D-17. Severity Medium. Blocks none. Owner QA Architect. Estimate 4 days. Depends on none.",Medium,To Do,ai-dlc,fix,owner-qa-architect,severity-medium,source-g-09,source-g-10,source-g-12,source-g-13,source-d-17,,,,,,,,,115200,
+124,Bug,GP-22 Resolve the roll-up of requirements that stay Partially met or Not met until real environment evidence exists,102,"Fix plan: After deployment and the test runs, rerun the requirements verification so the Developer statuses can be Met and the QA Engineer can then compute Verified; track the counts against the baseline of 0 Met and 0 Verified
+Sources: G-04, D-18. Severity High. Blocks stage. Owner Developer. Estimate 5 days. Depends on GP-1, GP-13.",High,To Do,ai-dlc,fix,owner-developer,severity-high,blocks-stage,source-g-04,source-d-18,,,,,,,,,,,144000,
+125,Bug,GP-23 Label the negative integration cases that deliberately violate the request schema so the contract check treats them as expected,102,"Fix plan: Mark the negative integration cases in the evidence files and teach the contract certification to exclude them from the violations count
+Sources: D-07. Severity Low. Blocks none. Owner QA Engineer. Estimate 1 days. Depends on none.",Low,To Do,ai-dlc,fix,owner-qa-engineer,severity-low,source-d-07,,,,,,,,,,,,,28800,
+126,Task,GP-24 Write structured JSON log lines and enable distributed tracing in every backend service,102,"Fix plan: Add a JSON logger and trace context propagation to the 11 services with Cloud Trace on Cloud Run, covered by tests, and rerun the quality attribute checks
+Sources: AT-OB3, AT-OB6. Severity Medium. Blocks stage. Owner Developer. Estimate 4 days. Depends on none.",Medium,To Do,ai-dlc,fix,owner-developer,severity-medium,blocks-stage,source-at-ob3,source-at-ob6,,,,,,,,,,,115200,
+127,Task,GP-25 Make confirmPayment accept an Idempotency-Key or document its idempotency rule in the OpenAPI document,102,"Fix plan: Decide whether confirmPayment uses an Idempotency-Key or a provider event id for idempotency, update the OpenAPI document, and have the Developer implement and test it
+Sources: AT-RE1. Severity High. Blocks stage. Owner API Architect. Estimate 2 days. Depends on none.",High,To Do,ai-dlc,fix,owner-api-architect,severity-high,blocks-stage,source-at-re1,,,,,,,,,,,,57600,
+128,Task,GP-26 State scaling limits as numbers per environment and align the environment names of the design with the five built,102,"Fix plan: Add concurrency, instance and capacity numbers per service and environment to the solution architecture and list dev, test, perf, stage and prod in the design
+Sources: RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-07, RF-08, RF-09, RF-10, RF-11, RF-12, RF-16. Severity Low. Blocks none. Owner System Architect. Estimate 2 days. Depends on none.",Low,To Do,ai-dlc,fix,owner-system-architect,severity-low,source-rf-01,source-rf-02,source-rf-03,source-rf-04,source-rf-05,source-rf-06,source-rf-07,source-rf-08,source-rf-09,source-rf-10,source-rf-11,source-rf-12,source-rf-16,57600,
+129,Epic,Path to stage and production,,The milestones of the roadmap with owners and computed dates.,Medium,To Do,ai-dlc,release,,,,,,,,,,,,,,,,,
+130,Task,"M20 User prerequisites: sign in to gcloud, confirm Terraform works, decide the project layout for dev, test and perf (one project today), approve the plan",129,Owner User. Depends on none. Covers none. Gates none. Planned 2026-11-16 to 2026-11-16.,Medium,To Do,ai-dlc,milestone,owner-user,,,,,,,,,,,,,,,28800,2026-11-16
+131,Task,M2 Close the fixes owned by DevOps that block test,129,Owner DevOps. Depends on none. Covers GP-12. Gates none. Planned 2026-11-16 to 2026-11-20.,Medium,To Do,ai-dlc,milestone,owner-devops,,,,,,,,,,,,,,,144000,2026-11-20
+132,Task,M3 Close the fixes owned by API Architect that block test,129,Owner API Architect. Depends on none. Covers GP-14. Gates none. Planned 2026-11-16 to 2026-11-18.,Medium,To Do,ai-dlc,milestone,owner-api-architect,,,,,,,,,,,,,,,86400,2026-11-18
+133,Task,M4 Close the fixes owned by User that block stage,129,"Owner User. Depends on none. Covers GP-2, GP-4. Gates none. Planned 2026-11-17 to 2026-11-23.",Medium,To Do,ai-dlc,milestone,owner-user,,,,,,,,,,,,,,,144000,2026-11-23
+134,Task,M1 Close the fixes owned by Developer that block test,129,"Owner Developer. Depends on M2, M20. Covers GP-1, GP-6, GP-7, GP-8, GP-11. Gates none. Planned 2026-11-23 to 2026-12-28.",Medium,To Do,ai-dlc,milestone,owner-developer,,,,,,,,,,,,,,,748800,2026-12-28
+135,Task,M8 Close the fixes owned by API Architect that block stage,129,"Owner API Architect. Depends on none. Covers GP-15, GP-25. Gates none. Planned 2026-11-19 to 2026-11-24.",Medium,To Do,ai-dlc,milestone,owner-api-architect,,,,,,,,,,,,,,,115200,2026-11-24
+136,Task,M9 Close the fixes owned by UI/UX Designer that block stage,129,Owner UI/UX Designer. Depends on none. Covers GP-19. Gates none. Planned 2026-11-16 to 2026-11-19.,Medium,To Do,ai-dlc,milestone,owner-ui-ux-designer,,,,,,,,,,,,,,,115200,2026-11-19
+137,Task,M10 Close the fixes owned by User that block production,129,"Owner User. Depends on none. Covers GP-3, GP-5. Gates none. Planned 2026-11-24 to 2026-12-02.",Medium,To Do,ai-dlc,milestone,owner-user,,,,,,,,,,,,,,,201600,2026-12-02
+138,Task,M6 Close the fixes owned by System Architect that block stage,129,"Owner System Architect. Depends on M1. Covers GP-10, GP-17. Gates none. Planned 2026-12-29 to 2027-01-08.",Medium,To Do,ai-dlc,milestone,owner-system-architect,,,,,,,,,,,,,,,259200,2027-01-08
+139,Task,M11 Close the fixes owned by System Architect that block production,129,Owner System Architect. Depends on none. Covers GP-18. Gates none. Planned 2027-01-11 to 2027-01-13.,Medium,To Do,ai-dlc,milestone,owner-system-architect,,,,,,,,,,,,,,,86400,2027-01-13
+140,Task,M7 Close the fixes owned by DevOps that block stage,129,Owner DevOps. Depends on M1. Covers GP-13. Gates none. Planned 2026-12-29 to 2027-01-07.,Medium,To Do,ai-dlc,milestone,owner-devops,,,,,,,,,,,,,,,230400,2027-01-07
+141,Task,M5 Close the fixes owned by Developer that block stage,129,"Owner Developer. Depends on M1, M7. Covers GP-9, GP-16, GP-22, GP-24. Gates none. Planned 2027-01-08 to 2027-02-02.",Medium,To Do,ai-dlc,milestone,owner-developer,,,,,,,,,,,,,,,518400,2027-02-02
+142,Task,"M12 Deploy dev, test and perf and run the Developer's integration and performance tests",129,"Owner Developer. Depends on M1, M2, M3. Covers none. Gates S3, S6. Planned 2027-02-03 to 2027-02-05.",Medium,To Do,ai-dlc,milestone,owner-developer,marks-test,,,,,,,,,,,,,,86400,2027-02-05
+143,Task,M13 Run the QA Engineer's contract certification and journeys on Test,129,"Owner QA Engineer. Depends on M12. Covers none. Gates S4, S5. Planned 2027-02-08 to 2027-02-10.",Medium,To Do,ai-dlc,milestone,owner-qa-engineer,,,,,,,,,,,,,,,86400,2027-02-10
+144,Task,M14 Review the gates and decide go or no-go for stage,129,"Owner Technical Manager. Depends on M13, M4, M5, M6, M7, M8, M9. Covers none. Gates S1, S2, S7, S8, S9. Planned 2027-02-11 to 2027-02-11.",Medium,To Do,ai-dlc,milestone,owner-technical-manager,,,,,,,,,,,,,,,28800,2027-02-11
+145,Task,M15 Deploy stage with the stage pipeline,129,Owner DevOps. Depends on M14. Covers none. Gates P1. Planned 2027-02-12 to 2027-02-15.,High,To Do,ai-dlc,milestone,owner-devops,marks-stage,,,,,,,,,,,,,,57600,2027-02-15
+146,Task,M16 Run the staging journeys and probes and the alarm drill,129,"Owner QA Engineer. Depends on M15. Covers none. Gates P2, P3, P4. Planned 2027-02-16 to 2027-02-18.",Medium,To Do,ai-dlc,milestone,owner-qa-engineer,,,,,,,,,,,,,,,86400,2027-02-18
+147,Task,M17 Approve the production release,129,"Owner User. Depends on M16, M10, M11. Covers none. Gates P1, P2, P3, P4. Planned 2027-02-19 to 2027-02-19.",High,To Do,ai-dlc,milestone,owner-user,marks-approval,,,,,,,,,,,,,,28800,2027-02-19
+148,Task,M18 Deploy production with the production pipeline,129,Owner DevOps. Depends on M17. Covers none. Gates none. Planned 2027-02-22 to 2027-02-23.,High,To Do,ai-dlc,milestone,owner-devops,marks-production,,,,,,,,,,,,,,57600,2027-02-23
+149,Task,M19 Run the production probes and watch the alarm,129,Owner QA Engineer. Depends on M18. Covers none. Gates none. Planned 2027-02-24 to 2027-02-24.,Medium,To Do,ai-dlc,milestone,owner-qa-engineer,,,,,,,,,,,,,,,28800,2027-02-24

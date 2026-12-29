@@ -1,0 +1,58 @@
+{
+  "operationId": "createCartItem",
+  "method": "POST",
+  "path": "/v1/carts/a2efdd2c-3bf7-4be5-b38e-298465cf2448/items",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57201",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "idempotency-key": "key-mv99pi0x-zb7q0v",
+      "content-type": "application/json",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate",
+      "content-length": "66"
+    },
+    "body": {
+      "listing_id": "9e4340d6-f8ae-406c-a1a2-ed6a0762cebe",
+      "quantity": 2
+    }
+  },
+  "status": 201,
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "location": "/v1/carts/a2efdd2c-3bf7-4be5-b38e-298465cf2448"
+    },
+    "body": {
+      "cart_id": "a2efdd2c-3bf7-4be5-b38e-298465cf2448",
+      "customer_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+      "groups": [
+        {
+          "seller_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+          "seller_name": "Seller bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+          "lines": [
+            {
+              "item_id": "d87e5a6f-dce0-4cb2-b753-9bb804f7439b",
+              "listing_id": "9e4340d6-f8ae-406c-a1a2-ed6a0762cebe",
+              "title": "Lamp 9e4340d6-f8ae-406c-a1a2-ed6a0762cebe",
+              "quantity": 2,
+              "unit_price_minor": 2500,
+              "line_total_minor": 5000
+            }
+          ],
+          "subtotal_minor": 5000
+        }
+      ],
+      "total_minor": 5000,
+      "currency": "EUR",
+      "updated_at": "2026-10-15T08:19:24.443Z"
+    }
+  },
+  "recorded_from": "ordering-service",
+  "environment": "local-stand-in"
+}

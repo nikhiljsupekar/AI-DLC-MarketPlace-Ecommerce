@@ -1,0 +1,14 @@
+{
+  "name": "infra-storefront-web",
+  "kind": "infrastructure",
+  "service": "storefront-web",
+  "environments": [
+    "dev",
+    "test",
+    "perf",
+    "stage",
+    "prod"
+  ],
+  "cloud": "GCP",
+  "tool": "Terraform"
+}

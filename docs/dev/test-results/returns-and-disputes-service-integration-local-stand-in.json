@@ -1,0 +1,152 @@
+{
+  "service": "returns-and-disputes-service",
+  "level": "integration",
+  "environment": "local-stand-in",
+  "command": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:42:00",
+  "finished": "2026-10-15T13:42:01",
+  "tool": "tap",
+  "passed": 24,
+  "failed": 0,
+  "skipped": 1,
+  "cases": [
+    {
+      "id": "TC-01-01",
+      "name": "TC-01-01 Scope guard: the case queue is not offered in release 1",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-03",
+      "name": "TC-01-03 Scope guard: resolving or escalating a case is not offered in release 1",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-22",
+      "name": "TC-02-22 Returns and Disputes Service handles listDisputes on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-23",
+      "name": "TC-02-23 Returns and Disputes Service refuses listDisputes without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-24",
+      "name": "TC-02-24 Returns and Disputes Service handles getDispute on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-25",
+      "name": "TC-02-25 Returns and Disputes Service refuses getDispute without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-26",
+      "name": "TC-02-26 Returns and Disputes Service handles createDisputeDecision on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-27",
+      "name": "TC-02-27 Returns and Disputes Service refuses createDisputeDecision without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-28",
+      "name": "TC-02-28 createDisputeDecision refuses a reason of 9 characters and accepts 10; the accepted action writes one audit ent",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-76",
+      "name": "TC-02-76 Dispute review shows the order history before the decision",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-30",
+      "name": "TC-03-30 Returns and Disputes Service handles createRequest on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-31",
+      "name": "TC-03-31 Returns and Disputes Service refuses createRequest without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-32",
+      "name": "TC-03-32 Returns and Disputes Service handles listRequests on dev for the customer",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-33",
+      "name": "TC-03-33 TC-04-42 Returns and Disputes Service refuses listRequests without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-42",
+      "name": "TC-03-33 TC-04-42 Returns and Disputes Service refuses listRequests without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-34",
+      "name": "TC-03-34 Returns and Disputes Service handles getRequest on dev for the customer",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-35",
+      "name": "TC-03-35 TC-04-44 Returns and Disputes Service refuses getRequest without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-44",
+      "name": "TC-03-35 TC-04-44 Returns and Disputes Service refuses getRequest without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-93",
+      "name": "TC-03-93 A request for an order outside the return period is refused",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-94",
+      "name": "TC-03-94 A request within the period reaches the seller and shows its status",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-98",
+      "name": "TC-03-98 API Entry routes a call with a valid token to the owning service",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-41",
+      "name": "TC-04-41 Returns and Disputes Service handles listRequests on dev for the seller",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-43",
+      "name": "TC-04-43 Returns and Disputes Service handles getRequest on dev for the seller",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-45",
+      "name": "TC-04-45 Returns and Disputes Service handles createRequestDecision on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-46",
+      "name": "TC-04-46 Returns and Disputes Service refuses createRequestDecision without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-109",
+      "name": "TC-04-109 Accepting a request asks the Payment Service for the refund",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-118",
+      "name": "TC-04-118 API Entry refuses a call when the role does not fit the route",
+      "status": "passed"
+    }
+  ],
+  "target": "http://localhost:8110",
+  "evidence": "real-run"
+}

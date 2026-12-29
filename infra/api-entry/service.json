@@ -1,0 +1,14 @@
+{
+  "name": "infra-api-entry",
+  "kind": "infrastructure",
+  "service": "api-entry",
+  "environments": [
+    "dev",
+    "test",
+    "perf",
+    "stage",
+    "prod"
+  ],
+  "cloud": "GCP",
+  "tool": "Terraform"
+}

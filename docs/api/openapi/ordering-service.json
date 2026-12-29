@@ -1,0 +1,2106 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Ordering Service",
+    "version": "1.0.0",
+    "description": "Holds the cart, starts checkout, shows orders and seller orders and records shipments. No operation accepts or returns card data."
+  },
+  "servers": [
+    {
+      "url": "https://api.example.com",
+      "description": "Placeholder; replace with the deployed base URL"
+    }
+  ],
+  "x-hosted-by": {
+    "container": "Ordering Service",
+    "cloudService": "Cloud Run"
+  },
+  "tags": [
+    {
+      "name": "carts"
+    },
+    {
+      "name": "orders"
+    },
+    {
+      "name": "seller-orders"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/carts": {
+      "post": {
+        "operationId": "createCart",
+        "summary": "Open the signed-in customer's cart, or return the one that already exists",
+        "description": "Open the signed-in customer's cart, or return the one that already exists. Serves US-P2-06, US-P2-07.",
+        "tags": [
+          "carts"
+        ],
+        "x-story": [
+          "US-P2-06",
+          "US-P2-07"
+        ],
+        "x-persona": [
+          "P2"
+        ],
+        "x-screens": [
+          "SCR-04"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Client-chosen key that makes a retried request safe",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCartRequest"
+              },
+              "example": {
+                "currency": "USD"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The resource was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cart"
+                },
+                "example": {
+                  "cart_id": "00000014-1a2b-4c3d-8e4f-0123456789ab",
+                  "customer_id": "00000001-1a2b-4c3d-8e4f-0123456789ab",
+                  "groups": [
+                    {
+                      "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                      "seller_name": "Test Pottery Studio",
+                      "lines": [
+                        {
+                          "item_id": "00000015-1a2b-4c3d-8e4f-0123456789ab",
+                          "listing_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                          "title": "Blue ceramic mug",
+                          "quantity": 2,
+                          "unit_price_minor": 1800,
+                          "line_total_minor": 3600
+                        }
+                      ],
+                      "subtotal_minor": 3600
+                    }
+                  ],
+                  "total_minor": 3600,
+                  "currency": "USD",
+                  "updated_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "URL of the created resource",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/carts/{cart_id}": {
+      "get": {
+        "operationId": "getCart",
+        "summary": "Read the cart grouped by seller with quantities, prices and total",
+        "description": "Read the cart grouped by seller with quantities, prices and total. Serves US-P2-06, US-P2-07, US-P2-08.",
+        "tags": [
+          "carts"
+        ],
+        "x-story": [
+          "US-P2-06",
+          "US-P2-07",
+          "US-P2-08"
+        ],
+        "x-persona": [
+          "P2"
+        ],
+        "x-screens": [
+          "SCR-04",
+          "SCR-06"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "cart_id",
+            "in": "path",
+            "required": true,
+            "description": "The Cart identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cart"
+                },
+                "example": {
+                  "cart_id": "00000014-1a2b-4c3d-8e4f-0123456789ab",
+                  "customer_id": "00000001-1a2b-4c3d-8e4f-0123456789ab",
+                  "groups": [
+                    {
+                      "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                      "seller_name": "Test Pottery Studio",
+                      "lines": [
+                        {
+                          "item_id": "00000015-1a2b-4c3d-8e4f-0123456789ab",
+                          "listing_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                          "title": "Blue ceramic mug",
+                          "quantity": 2,
+                          "unit_price_minor": 1800,
+                          "line_total_minor": 3600
+                        }
+                      ],
+                      "subtotal_minor": 3600
+                    }
+                  ],
+                  "total_minor": 3600,
+                  "currency": "USD",
+                  "updated_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/carts/{cart_id}/items": {
+      "post": {
+        "operationId": "createCartItem",
+        "summary": "Add a product to the cart; refused with the maximum available when the quantity exceeds stock",
+        "description": "Add a product to the cart; refused with the maximum available when the quantity exceeds stock. Serves US-P2-06.",
+        "tags": [
+          "carts"
+        ],
+        "x-story": [
+          "US-P2-06"
+        ],
+        "x-persona": [
+          "P2"
+        ],
+        "x-screens": [
+          "SCR-03",
+          "SCR-04"
+        ],
+        "x-sequences": [
+          "seq-01-customer-browse-and-pay.md"
+        ],
+        "parameters": [
+          {
+            "name": "cart_id",
+            "in": "path",
+            "required": true,
+            "description": "The Cart identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Client-chosen key that makes a retried request safe",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCartItemRequest"
+              },
+              "example": {
+                "listing_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                "quantity": 2
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The resource was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cart"
+                },
+                "example": {
+                  "cart_id": "00000014-1a2b-4c3d-8e4f-0123456789ab",
+                  "customer_id": "00000001-1a2b-4c3d-8e4f-0123456789ab",
+                  "groups": [
+                    {
+                      "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                      "seller_name": "Test Pottery Studio",
+                      "lines": [
+                        {
+                          "item_id": "00000015-1a2b-4c3d-8e4f-0123456789ab",
+                          "listing_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                          "title": "Blue ceramic mug",
+                          "quantity": 2,
+                          "unit_price_minor": 1800,
+                          "line_total_minor": 3600
+                        }
+                      ],
+                      "subtotal_minor": 3600
+                    }
+                  ],
+                  "total_minor": 3600,
+                  "currency": "USD",
+                  "updated_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "URL of the created resource",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "The quantity exceeds the stock available; max_available_quantity gives the maximum",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "The quantity exceeds the stock available; max_available_quantity gives the maximum",
+                  "status": 409,
+                  "max_available_quantity": 5
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/carts/{cart_id}/items/{item_id}": {
+      "patch": {
+        "operationId": "updateCartItem",
+        "summary": "Change the quantity of a cart line within availability",
+        "description": "Change the quantity of a cart line within availability. Serves US-P2-06.",
+        "tags": [
+          "carts"
+        ],
+        "x-story": [
+          "US-P2-06"
+        ],
+        "x-persona": [
+          "P2"
+        ],
+        "x-screens": [
+          "SCR-04"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "cart_id",
+            "in": "path",
+            "required": true,
+            "description": "The Cart identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "description": "The Cart identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCartItemRequest"
+              },
+              "example": {
+                "quantity": 3
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cart"
+                },
+                "example": {
+                  "cart_id": "00000014-1a2b-4c3d-8e4f-0123456789ab",
+                  "customer_id": "00000001-1a2b-4c3d-8e4f-0123456789ab",
+                  "groups": [
+                    {
+                      "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                      "seller_name": "Test Pottery Studio",
+                      "lines": [
+                        {
+                          "item_id": "00000015-1a2b-4c3d-8e4f-0123456789ab",
+                          "listing_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                          "title": "Blue ceramic mug",
+                          "quantity": 2,
+                          "unit_price_minor": 1800,
+                          "line_total_minor": 3600
+                        }
+                      ],
+                      "subtotal_minor": 3600
+                    }
+                  ],
+                  "total_minor": 3600,
+                  "currency": "USD",
+                  "updated_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "The quantity exceeds the stock available; max_available_quantity gives the maximum",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "The quantity exceeds the stock available; max_available_quantity gives the maximum",
+                  "status": 409
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteCartItem",
+        "summary": "Remove a line from the cart",
+        "description": "Remove a line from the cart. Serves US-P2-06.",
+        "tags": [
+          "carts"
+        ],
+        "x-story": [
+          "US-P2-06"
+        ],
+        "x-persona": [
+          "P2"
+        ],
+        "x-screens": [
+          "SCR-04"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "cart_id",
+            "in": "path",
+            "required": true,
+            "description": "The Cart identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "description": "The Cart identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The request succeeded"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/orders": {
+      "post": {
+        "operationId": "createOrder",
+        "summary": "Check out a cart: reserve stock, start the hosted payment and return its payment id and address; the order exists once payment is confirmed",
+        "description": "Check out a cart: reserve stock, start the hosted payment and return its payment id and address; the order exists once payment is confirmed. Serves US-P2-08.",
+        "tags": [
+          "orders"
+        ],
+        "x-story": [
+          "US-P2-08"
+        ],
+        "x-persona": [
+          "P2"
+        ],
+        "x-screens": [
+          "SCR-06"
+        ],
+        "x-sequences": [
+          "seq-01-customer-browse-and-pay.md"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Client-chosen key that makes a retried request safe",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderRequest"
+              },
+              "example": {
+                "cart_id": "00000014-1a2b-4c3d-8e4f-0123456789ab",
+                "delivery_address": {
+                  "recipient_name": "Test Buyer",
+                  "line1": "1 Example Street",
+                  "city": "Exampletown",
+                  "postal_code": "10001",
+                  "country": "US"
+                },
+                "expected_total_minor": 3600,
+                "return_url": "https://shop.example.com/checkout/return"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Checkout accepted: stock reserved and the hosted payment started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckoutStarted"
+                },
+                "example": {
+                  "payment_id": "0000003c-1a2b-4c3d-8e4f-0123456789ab",
+                  "payment_status": "pending",
+                  "hosted_payment_url": "https://pay.example.com/hosted/abc123",
+                  "expires_at": "2026-10-14T09:45:00Z",
+                  "total_minor": 3600,
+                  "currency": "USD"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "URL of the created resource",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "description": "Stock could not be reserved for every line or the cart total changed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Stock could not be reserved for every line or the cart total changed",
+                  "status": 409
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listOrders",
+        "summary": "List the customer's orders with status and tracking reference, in pages",
+        "description": "List the customer's orders with status and tracking reference, in pages. Serves US-P2-09.",
+        "tags": [
+          "orders"
+        ],
+        "x-story": [
+          "US-P2-09"
+        ],
+        "x-persona": [
+          "P2"
+        ],
+        "x-screens": [
+          "SCR-07"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of items to return",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "description": "Cursor returned by the previous page",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Only orders with this status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "paid",
+                "shipped",
+                "delivered",
+                "cancelled"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderList"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "order_id": "0000000a-1a2b-4c3d-8e4f-0123456789ab",
+                      "order_number": "ORD-00000042",
+                      "customer_id": "00000001-1a2b-4c3d-8e4f-0123456789ab",
+                      "status": "paid",
+                      "lines": [
+                        {
+                          "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                          "listing_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                          "title": "Blue ceramic mug",
+                          "quantity": 2,
+                          "unit_price_minor": 1800,
+                          "line_total_minor": 3600
+                        }
+                      ],
+                      "delivery_address": {
+                        "recipient_name": "Test Buyer",
+                        "line1": "1 Example Street",
+                        "city": "Exampletown",
+                        "postal_code": "10001",
+                        "country": "US"
+                      },
+                      "shipments": [],
+                      "history": [
+                        {
+                          "status": "paid",
+                          "at": "2026-10-14T09:30:00Z"
+                        }
+                      ],
+                      "total_minor": 3600,
+                      "currency": "USD",
+                      "placed_at": "2026-10-14T09:30:00Z"
+                    }
+                  ],
+                  "next_page_token": "eyJvZmZzZXQiOjF9"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/orders/{order_id}": {
+      "get": {
+        "operationId": "getOrder",
+        "summary": "Read one order with its status, lines, tracking reference and order history",
+        "description": "Read one order with its status, lines, tracking reference and order history. Serves US-P2-08, US-P2-09, US-P3-04.",
+        "tags": [
+          "orders"
+        ],
+        "x-story": [
+          "US-P2-08",
+          "US-P2-09",
+          "US-P3-04"
+        ],
+        "x-persona": [
+          "P2",
+          "P3"
+        ],
+        "x-screens": [
+          "SCR-06",
+          "SCR-07",
+          "SCR-19"
+        ],
+        "x-sequences": [
+          "seq-01-customer-browse-and-pay.md"
+        ],
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "required": true,
+            "description": "The Order identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                },
+                "example": {
+                  "order_id": "0000000a-1a2b-4c3d-8e4f-0123456789ab",
+                  "order_number": "ORD-00000042",
+                  "customer_id": "00000001-1a2b-4c3d-8e4f-0123456789ab",
+                  "status": "paid",
+                  "lines": [
+                    {
+                      "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                      "listing_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                      "title": "Blue ceramic mug",
+                      "quantity": 2,
+                      "unit_price_minor": 1800,
+                      "line_total_minor": 3600
+                    }
+                  ],
+                  "delivery_address": {
+                    "recipient_name": "Test Buyer",
+                    "line1": "1 Example Street",
+                    "city": "Exampletown",
+                    "postal_code": "10001",
+                    "country": "US"
+                  },
+                  "shipments": [],
+                  "history": [
+                    {
+                      "status": "paid",
+                      "at": "2026-10-14T09:30:00Z"
+                    }
+                  ],
+                  "total_minor": 3600,
+                  "currency": "USD",
+                  "placed_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/seller-orders": {
+      "get": {
+        "operationId": "listSellerOrders",
+        "summary": "List the seller's new orders with items, quantity, price and delivery address",
+        "description": "List the seller's new orders with items, quantity, price and delivery address. Serves US-P1-06.",
+        "tags": [
+          "seller-orders"
+        ],
+        "x-story": [
+          "US-P1-06"
+        ],
+        "x-persona": [
+          "P1"
+        ],
+        "x-screens": [
+          "SCR-13"
+        ],
+        "x-sequences": [
+          "seq-02-seller-publish-and-ship.md"
+        ],
+        "parameters": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of items to return",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "description": "Cursor returned by the previous page",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Only seller orders with this status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "paid",
+                "shipped",
+                "delivered",
+                "cancelled"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SellerOrderList"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "seller_order_id": "0000000b-1a2b-4c3d-8e4f-0123456789ab",
+                      "order_id": "0000000a-1a2b-4c3d-8e4f-0123456789ab",
+                      "order_number": "ORD-00000042",
+                      "status": "paid",
+                      "lines": [
+                        {
+                          "listing_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                          "title": "Blue ceramic mug",
+                          "quantity": 2,
+                          "unit_price_minor": 1800,
+                          "line_total_minor": 3600
+                        }
+                      ],
+                      "delivery_address": {
+                        "recipient_name": "Test Buyer",
+                        "line1": "1 Example Street",
+                        "city": "Exampletown",
+                        "postal_code": "10001",
+                        "country": "US"
+                      },
+                      "shipment": null,
+                      "total_minor": 3600,
+                      "currency": "USD",
+                      "placed_at": "2026-10-14T09:30:00Z"
+                    }
+                  ],
+                  "next_page_token": "eyJvZmZzZXQiOjF9"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/seller-orders/{seller_order_id}": {
+      "get": {
+        "operationId": "getSellerOrder",
+        "summary": "Read one seller order",
+        "description": "Read one seller order. Serves US-P1-06, US-P1-07.",
+        "tags": [
+          "seller-orders"
+        ],
+        "x-story": [
+          "US-P1-06",
+          "US-P1-07"
+        ],
+        "x-persona": [
+          "P1"
+        ],
+        "x-screens": [
+          "SCR-13"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "seller_order_id",
+            "in": "path",
+            "required": true,
+            "description": "The SellerOrder identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SellerOrder"
+                },
+                "example": {
+                  "seller_order_id": "0000000b-1a2b-4c3d-8e4f-0123456789ab",
+                  "order_id": "0000000a-1a2b-4c3d-8e4f-0123456789ab",
+                  "order_number": "ORD-00000042",
+                  "status": "paid",
+                  "lines": [
+                    {
+                      "listing_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                      "title": "Blue ceramic mug",
+                      "quantity": 2,
+                      "unit_price_minor": 1800,
+                      "line_total_minor": 3600
+                    }
+                  ],
+                  "delivery_address": {
+                    "recipient_name": "Test Buyer",
+                    "line1": "1 Example Street",
+                    "city": "Exampletown",
+                    "postal_code": "10001",
+                    "country": "US"
+                  },
+                  "shipment": null,
+                  "total_minor": 3600,
+                  "currency": "USD",
+                  "placed_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/seller-orders/{seller_order_id}/shipments": {
+      "post": {
+        "operationId": "createShipment",
+        "summary": "Mark a paid seller order shipped with a carrier and a tracking reference",
+        "description": "Mark a paid seller order shipped with a carrier and a tracking reference. Serves US-P1-07.",
+        "tags": [
+          "seller-orders"
+        ],
+        "x-story": [
+          "US-P1-07"
+        ],
+        "x-persona": [
+          "P1"
+        ],
+        "x-screens": [
+          "SCR-13"
+        ],
+        "x-sequences": [
+          "seq-02-seller-publish-and-ship.md"
+        ],
+        "parameters": [
+          {
+            "name": "seller_order_id",
+            "in": "path",
+            "required": true,
+            "description": "The SellerOrder identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Client-chosen key that makes a retried request safe",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateShipmentRequest"
+              },
+              "example": {
+                "carrier": "Example Post",
+                "tracking_reference": "TRK0000042"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The resource was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SellerOrder"
+                },
+                "example": {
+                  "seller_order_id": "0000000b-1a2b-4c3d-8e4f-0123456789ab",
+                  "order_id": "0000000a-1a2b-4c3d-8e4f-0123456789ab",
+                  "order_number": "ORD-00000042",
+                  "status": "paid",
+                  "lines": [
+                    {
+                      "listing_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                      "title": "Blue ceramic mug",
+                      "quantity": 2,
+                      "unit_price_minor": 1800,
+                      "line_total_minor": 3600
+                    }
+                  ],
+                  "delivery_address": {
+                    "recipient_name": "Test Buyer",
+                    "line1": "1 Example Street",
+                    "city": "Exampletown",
+                    "postal_code": "10001",
+                    "country": "US"
+                  },
+                  "shipment": null,
+                  "total_minor": 3600,
+                  "currency": "USD",
+                  "placed_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "URL of the created resource",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "The seller order is not paid or is already shipped",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "The seller order is not paid or is already shipped",
+                  "status": 409
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "required": [
+          "title",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri",
+            "description": "A URI reference that identifies the problem type"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem type"
+          },
+          "status": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599,
+            "description": "The HTTP status code"
+          },
+          "detail": {
+            "type": "string",
+            "description": "An explanation specific to this occurrence"
+          },
+          "instance": {
+            "type": "string",
+            "description": "A URI reference that identifies this occurrence"
+          },
+          "errors": {
+            "type": "array",
+            "description": "Field-level problems, for example the missing fields of a listing",
+            "items": {
+              "type": "object",
+              "description": "A field problem",
+              "required": [
+                "field",
+                "message"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Name of the field"
+                },
+                "message": {
+                  "type": "string",
+                  "description": "What is wrong"
+                }
+              }
+            }
+          },
+          "max_available_quantity": {
+            "type": "integer",
+            "description": "Maximum quantity that can be ordered now",
+            "minimum": 0
+          }
+        }
+      },
+      "CreateCartRequest": {
+        "type": "object",
+        "description": "Open the cart of the signed-in customer",
+        "required": [],
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "Currency code of the amounts (one currency in the pilot, decision D4 Proposed)",
+            "pattern": "^[A-Z]{3}$"
+          }
+        }
+      },
+      "Cart": {
+        "type": "object",
+        "description": "A customer's cart grouped by seller",
+        "required": [
+          "cart_id",
+          "customer_id",
+          "groups",
+          "total_minor",
+          "currency",
+          "updated_at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "cart_id": {
+            "type": "string",
+            "description": "Identifier of the cart",
+            "format": "uuid"
+          },
+          "customer_id": {
+            "type": "string",
+            "description": "Customer who owns the cart",
+            "format": "uuid"
+          },
+          "groups": {
+            "type": "array",
+            "description": "Lines grouped by seller",
+            "items": {
+              "type": "object",
+              "description": "The lines of one seller",
+              "required": [
+                "seller_id",
+                "seller_name",
+                "lines",
+                "subtotal_minor"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "seller_id": {
+                  "type": "string",
+                  "description": "Seller",
+                  "format": "uuid"
+                },
+                "seller_name": {
+                  "type": "string",
+                  "description": "Seller name"
+                },
+                "lines": {
+                  "type": "array",
+                  "description": "Cart lines",
+                  "items": {
+                    "type": "object",
+                    "description": "A cart line",
+                    "required": [
+                      "item_id",
+                      "listing_id",
+                      "title",
+                      "quantity",
+                      "unit_price_minor",
+                      "line_total_minor"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "item_id": {
+                        "type": "string",
+                        "description": "Identifier of the line",
+                        "format": "uuid"
+                      },
+                      "listing_id": {
+                        "type": "string",
+                        "description": "Listing ordered",
+                        "format": "uuid"
+                      },
+                      "title": {
+                        "type": "string",
+                        "description": "Title at the time of ordering"
+                      },
+                      "quantity": {
+                        "type": "integer",
+                        "description": "Units",
+                        "minimum": 1,
+                        "maximum": 99
+                      },
+                      "unit_price_minor": {
+                        "type": "integer",
+                        "description": "Price per unit in minor units",
+                        "minimum": 0
+                      },
+                      "line_total_minor": {
+                        "type": "integer",
+                        "description": "Quantity times unit price",
+                        "minimum": 0
+                      },
+                      "available": {
+                        "type": "boolean",
+                        "description": "False when the listing can no longer be bought (it was removed or unpublished); true when it can; left out when the catalogue could not answer. Only reads of a cart carry it"
+                      }
+                    }
+                  }
+                },
+                "subtotal_minor": {
+                  "type": "integer",
+                  "description": "Sum of the lines in minor units",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "total_minor": {
+            "type": "integer",
+            "description": "Total of all groups in minor units",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency code of the amounts (one currency in the pilot, decision D4 Proposed)",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "When the cart last changed",
+            "format": "date-time"
+          }
+        }
+      },
+      "CreateCartItemRequest": {
+        "type": "object",
+        "description": "A product and a quantity to add",
+        "required": [
+          "listing_id",
+          "quantity"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "listing_id": {
+            "type": "string",
+            "description": "Listing to add",
+            "format": "uuid"
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Units wanted",
+            "minimum": 1,
+            "maximum": 99
+          }
+        }
+      },
+      "UpdateCartItemRequest": {
+        "type": "object",
+        "description": "The new quantity of a cart line",
+        "required": [
+          "quantity"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "quantity": {
+            "type": "integer",
+            "description": "Units wanted",
+            "minimum": 1,
+            "maximum": 99
+          }
+        }
+      },
+      "CreateOrderRequest": {
+        "type": "object",
+        "description": "Checkout of a cart; no card data is accepted, the card is entered on the payment provider's hosted page",
+        "required": [
+          "cart_id",
+          "delivery_address",
+          "expected_total_minor",
+          "return_url"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "cart_id": {
+            "type": "string",
+            "description": "Cart to check out",
+            "format": "uuid"
+          },
+          "delivery_address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "expected_total_minor": {
+            "type": "integer",
+            "description": "Total the customer saw; a different current total gives 409",
+            "minimum": 0
+          },
+          "return_url": {
+            "type": "string",
+            "description": "Address the hosted page returns the customer to; provider-neutral",
+            "format": "uri",
+            "maxLength": 2000
+          }
+        }
+      },
+      "Order": {
+        "type": "object",
+        "description": "The customer's confirmed purchase",
+        "required": [
+          "order_id",
+          "order_number",
+          "customer_id",
+          "status",
+          "lines",
+          "delivery_address",
+          "shipments",
+          "history",
+          "total_minor",
+          "currency",
+          "placed_at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Identifier of the order",
+            "format": "uuid"
+          },
+          "order_number": {
+            "type": "string",
+            "description": "Number shown to the customer",
+            "pattern": "^ORD-[0-9]{8}$"
+          },
+          "customer_id": {
+            "type": "string",
+            "description": "Customer",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "description": "Order status",
+            "enum": [
+              "paid",
+              "shipped",
+              "delivered",
+              "cancelled"
+            ]
+          },
+          "lines": {
+            "type": "array",
+            "description": "Lines at the price and quantity fixed at creation",
+            "items": {
+              "type": "object",
+              "description": "An order line",
+              "required": [
+                "seller_id",
+                "listing_id",
+                "title",
+                "quantity",
+                "unit_price_minor",
+                "line_total_minor"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "seller_id": {
+                  "type": "string",
+                  "description": "Seller",
+                  "format": "uuid"
+                },
+                "listing_id": {
+                  "type": "string",
+                  "description": "Listing ordered",
+                  "format": "uuid"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Title at the time of ordering"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "description": "Units",
+                  "minimum": 1,
+                  "maximum": 99
+                },
+                "unit_price_minor": {
+                  "type": "integer",
+                  "description": "Price per unit in minor units",
+                  "minimum": 0
+                },
+                "line_total_minor": {
+                  "type": "integer",
+                  "description": "Quantity times unit price",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "delivery_address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "shipments": {
+            "type": "array",
+            "description": "Shipments recorded by sellers",
+            "items": {
+              "type": "object",
+              "description": "A shipment",
+              "required": [
+                "seller_order_id",
+                "carrier",
+                "tracking_reference",
+                "shipped_at"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "seller_order_id": {
+                  "type": "string",
+                  "description": "Seller order shipped",
+                  "format": "uuid"
+                },
+                "carrier": {
+                  "type": "string",
+                  "description": "Carrier"
+                },
+                "tracking_reference": {
+                  "type": "string",
+                  "description": "Tracking reference"
+                },
+                "shipped_at": {
+                  "type": "string",
+                  "description": "When it was shipped",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "history": {
+            "type": "array",
+            "description": "Status changes, oldest first, shown to the operator in a dispute",
+            "items": {
+              "type": "object",
+              "description": "A status change",
+              "required": [
+                "status",
+                "at"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "description": "Status reached"
+                },
+                "at": {
+                  "type": "string",
+                  "description": "When",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "total_minor": {
+            "type": "integer",
+            "description": "Order total in minor units",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency code of the amounts (one currency in the pilot, decision D4 Proposed)",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "placed_at": {
+            "type": "string",
+            "description": "When payment was confirmed and the order created",
+            "format": "date-time"
+          }
+        }
+      },
+      "OrderList": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Order"
+            }
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "Cursor for the next page; absent on the last page"
+          }
+        }
+      },
+      "SellerOrder": {
+        "type": "object",
+        "description": "The part of an order one seller must ship",
+        "required": [
+          "seller_order_id",
+          "order_id",
+          "order_number",
+          "status",
+          "lines",
+          "delivery_address",
+          "total_minor",
+          "currency",
+          "placed_at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "seller_order_id": {
+            "type": "string",
+            "description": "Identifier of the seller order",
+            "format": "uuid"
+          },
+          "order_id": {
+            "type": "string",
+            "description": "Order it belongs to",
+            "format": "uuid"
+          },
+          "order_number": {
+            "type": "string",
+            "description": "Order number",
+            "pattern": "^ORD-[0-9]{8}$"
+          },
+          "status": {
+            "type": "string",
+            "description": "Status of this part",
+            "enum": [
+              "paid",
+              "shipped",
+              "delivered",
+              "cancelled"
+            ]
+          },
+          "lines": {
+            "type": "array",
+            "description": "Items, quantity and price",
+            "items": {
+              "type": "object",
+              "description": "A line",
+              "required": [
+                "listing_id",
+                "title",
+                "quantity",
+                "unit_price_minor",
+                "line_total_minor"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "listing_id": {
+                  "type": "string",
+                  "description": "Listing ordered",
+                  "format": "uuid"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Title at the time of ordering"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "description": "Units",
+                  "minimum": 1,
+                  "maximum": 99
+                },
+                "unit_price_minor": {
+                  "type": "integer",
+                  "description": "Price per unit in minor units",
+                  "minimum": 0
+                },
+                "line_total_minor": {
+                  "type": "integer",
+                  "description": "Quantity times unit price",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "delivery_address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "shipment": {
+            "type": "object",
+            "nullable": true,
+            "description": "Carrier and tracking reference once shipped",
+            "additionalProperties": false,
+            "properties": {
+              "carrier": {
+                "type": "string",
+                "description": "Carrier"
+              },
+              "tracking_reference": {
+                "type": "string",
+                "description": "Tracking reference"
+              },
+              "shipped_at": {
+                "type": "string",
+                "description": "When it was shipped",
+                "format": "date-time"
+              }
+            }
+          },
+          "total_minor": {
+            "type": "integer",
+            "description": "Value of this part in minor units",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency code of the amounts (one currency in the pilot, decision D4 Proposed)",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "placed_at": {
+            "type": "string",
+            "description": "When the order was placed",
+            "format": "date-time"
+          }
+        }
+      },
+      "SellerOrderList": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SellerOrder"
+            }
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "Cursor for the next page; absent on the last page"
+          }
+        }
+      },
+      "CreateShipmentRequest": {
+        "type": "object",
+        "description": "Carrier and tracking reference of a shipped seller order",
+        "required": [
+          "carrier",
+          "tracking_reference"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "carrier": {
+            "type": "string",
+            "description": "Carrier name",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "tracking_reference": {
+            "type": "string",
+            "description": "Tracking reference",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        }
+      },
+      "Address": {
+        "type": "object",
+        "description": "A delivery address",
+        "required": [
+          "recipient_name",
+          "line1",
+          "city",
+          "postal_code",
+          "country"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "recipient_name": {
+            "type": "string",
+            "description": "Name of the person receiving the parcel",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "line1": {
+            "type": "string",
+            "description": "First address line",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "line2": {
+            "type": "string",
+            "description": "Second address line",
+            "maxLength": 120
+          },
+          "city": {
+            "type": "string",
+            "description": "City",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "postal_code": {
+            "type": "string",
+            "description": "Postal code",
+            "minLength": 2,
+            "maxLength": 12
+          },
+          "country": {
+            "type": "string",
+            "description": "Two-letter country code",
+            "pattern": "^[A-Z]{2}$"
+          }
+        }
+      },
+      "CheckoutStarted": {
+        "type": "object",
+        "description": "A payment was started; the order exists once the payment is confirmed",
+        "required": [
+          "payment_id",
+          "payment_status",
+          "hosted_payment_url",
+          "expires_at",
+          "total_minor",
+          "currency"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "payment_id": {
+            "type": "string",
+            "description": "Payment to read with getPayment",
+            "format": "uuid"
+          },
+          "payment_status": {
+            "type": "string",
+            "description": "Always pending at this point",
+            "enum": [
+              "pending"
+            ]
+          },
+          "hosted_payment_url": {
+            "type": "string",
+            "description": "Address of the provider's hosted payment page; card details are entered only there",
+            "format": "uri"
+          },
+          "expires_at": {
+            "type": "string",
+            "description": "When the reservation of the stock lapses",
+            "format": "date-time"
+          },
+          "total_minor": {
+            "type": "integer",
+            "description": "Amount to be paid in minor units",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency code of the amounts (one currency in the pilot, decision D4 Proposed)",
+            "pattern": "^[A-Z]{3}$"
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "The request is invalid",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The request is invalid",
+              "status": 400
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Authentication is missing or invalid",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Authentication is missing or invalid",
+              "status": 401
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "The resource does not exist",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The resource does not exist",
+              "status": 404
+            }
+          }
+        }
+      },
+      "TooManyRequests": {
+        "description": "Too many requests; retry after the time in Retry-After",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Too many requests; retry after the time in Retry-After",
+              "status": 429
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "The caller's role or ownership does not allow this operation",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The caller's role or ownership does not allow this operation",
+              "status": 403
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "The request conflicts with the current state of the resource",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The request conflicts with the current state of the resource",
+              "status": 409,
+              "detail": "The resource is not in a state that allows this request"
+            }
+          }
+        }
+      },
+      "ServiceUnavailable": {
+        "description": "A dependency is unavailable; retry later",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "A dependency is unavailable; retry later",
+              "status": 503
+            }
+          }
+        }
+      }
+    }
+  }
+}

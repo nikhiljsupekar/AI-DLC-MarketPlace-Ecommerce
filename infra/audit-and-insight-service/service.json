@@ -1,0 +1,14 @@
+{
+  "name": "infra-audit-and-insight-service",
+  "kind": "infrastructure",
+  "service": "audit-and-insight-service",
+  "environments": [
+    "dev",
+    "test",
+    "perf",
+    "stage",
+    "prod"
+  ],
+  "cloud": "GCP",
+  "tool": "Terraform"
+}

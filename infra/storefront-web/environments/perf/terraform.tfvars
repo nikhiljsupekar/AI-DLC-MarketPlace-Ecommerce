@@ -1,0 +1,10 @@
+region             = "us-central1"
+environment        = "perf"
+owner              = "developer"
+min_instances      = 0
+max_instances      = 10
+concurrency        = 80
+memory_mb          = 256
+cache_ttl_seconds  = 86400
+log_retention_days = 14
+name_prefix        = "mkt"

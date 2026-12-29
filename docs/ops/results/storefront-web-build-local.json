@@ -1,0 +1,21 @@
+{
+  "service": "storefront-web",
+  "stage": "build",
+  "environment": "local",
+  "command": "npm run build",
+  "exit_code": 0,
+  "started": "2026-10-16T18:02:59",
+  "finished": "2026-10-16T18:03:00",
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [],
+  "target": "local",
+  "evidence": "real-run",
+  "output_tail": "\n> storefront-web@1.0.0 build\n> vite build\n\n\u001b[36mvite v8.3.4 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n\u2713 30 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB \u2502 gzip:  0.28 kB\ndist/assets/index-DFf2MAbt.css   10.45 kB \u2502 gzip:  2.37 kB\ndist/assets/index-CQeAyGuH.js   248.11 kB \u2502 gzip: 76.62 kB\n\n\u001b[32m\u2713 built in 433ms\u001b[39m\n\n",
+  "artifact": {
+    "path": "dist/index.html",
+    "bytes": 452,
+    "sha256": "5ec08c18807637a1c0a645e8a9aaca6f737790561efbde7f39e1ebbf3e88a74f"
+  }
+}

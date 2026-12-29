@@ -1,0 +1,31 @@
+name: qa-coverage-inventory-service
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/inventory-service/**'
+      - 'qa/coverage/plan.json'
+      - '.github/workflows/qa-coverage-inventory-service.yml'
+  pull_request:
+    paths:
+      - 'backend/inventory-service/**'
+      - 'qa/coverage/plan.json'
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+        working-directory: backend/inventory-service
+      - run: mkdir -p coverage
+        working-directory: backend/inventory-service
+      - run: node --test --experimental-test-coverage --test-coverage-include="src/**" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info "tests/unit/**/*.test.mjs"
+        working-directory: backend/inventory-service

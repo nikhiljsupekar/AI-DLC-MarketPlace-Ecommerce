@@ -1,0 +1,117 @@
+{
+  "service": "discovery-service",
+  "stage": "unit-test",
+  "environment": "local",
+  "command": "node --test --test-reporter=tap \"tests/unit/**/*.test.mjs\" && node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-16T18:02:34",
+  "finished": "2026-10-16T18:02:35",
+  "passed": 27,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "id": "TC-02-109",
+      "name": "TC-02-109 TC-03-107 TC-04-147 Discovery Service step 1: a listing event creates, changes or deletes the product document",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-107",
+      "name": "TC-02-109 TC-03-107 TC-04-147 Discovery Service step 1: a listing event creates, changes or deletes the product document",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-147",
+      "name": "TC-02-109 TC-03-107 TC-04-147 Discovery Service step 1: a listing event creates, changes or deletes the product document",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-110",
+      "name": "TC-02-110 TC-03-108 TC-04-148 Discovery Service step 2: a category request returns the published products of the categor",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-108",
+      "name": "TC-02-110 TC-03-108 TC-04-148 Discovery Service step 2: a category request returns the published products of the categor",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-148",
+      "name": "TC-02-110 TC-03-108 TC-04-148 Discovery Service step 2: a category request returns the published products of the categor",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-111",
+      "name": "TC-02-111 TC-03-109 TC-04-149 Discovery Service step 3: a keyword request matches tokens, then applies price, category a",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-109",
+      "name": "TC-02-111 TC-03-109 TC-04-149 Discovery Service step 3: a keyword request matches tokens, then applies price, category a",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-149",
+      "name": "TC-02-111 TC-03-109 TC-04-149 Discovery Service step 3: a keyword request matches tokens, then applies price, category a",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-112",
+      "name": "TC-02-112 TC-03-110 TC-04-150 Discovery Service step 4: a product page returns all photos, description, price, availabil",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-110",
+      "name": "TC-02-112 TC-03-110 TC-04-150 Discovery Service step 4: a product page returns all photos, description, price, availabil",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-150",
+      "name": "TC-02-112 TC-03-110 TC-04-150 Discovery Service step 4: a product page returns all photos, description, price, availabil",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-113",
+      "name": "TC-02-113 TC-03-111 TC-04-151 Discovery Service step 5: when nothing matches an empty result with a total of 0 is return",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-111",
+      "name": "TC-02-113 TC-03-111 TC-04-151 Discovery Service step 5: when nothing matches an empty result with a total of 0 is return",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-151",
+      "name": "TC-02-113 TC-03-111 TC-04-151 Discovery Service step 5: when nothing matches an empty result with a total of 0 is return",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-114",
+      "name": "TC-02-114 TC-03-112 TC-04-152 Discovery Service failure handling: a query over its time limit is a failure, never a part",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-112",
+      "name": "TC-02-114 TC-03-112 TC-04-152 Discovery Service failure handling: a query over its time limit is a failure, never a part",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-152",
+      "name": "TC-02-114 TC-03-112 TC-04-152 Discovery Service failure handling: a query over its time limit is a failure, never a part",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-72",
+      "name": "TC-03-72 Search treats special characters as plain text: quotes, angle brackets and 300 characters raise no error",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-73",
+      "name": "TC-03-73 Search over the time limit returns a failure the screen can show and no partial page is sent",
+      "status": "passed"
+    }
+  ],
+  "target": "local",
+  "evidence": "real-run",
+  "output_tail": "\n\u2139   firestore-store.mjs | 100.00 |   100.00 |  100.00 | \n\u2139   log.mjs             | 100.00 |   100.00 |  100.00 | \n\u2139   memory-store.mjs    | 100.00 |   100.00 |  100.00 | \n\u2139   outbox.mjs          | 100.00 |   100.00 |  100.00 | \n\u2139   page.mjs            | 100.00 |   100.00 |  100.00 | \n\u2139   runtime.mjs         | 100.00 |   100.00 |  100.00 | \n\u2139   util.mjs            | 100.00 |   100.00 |  100.00 | \n\u2139   validate.mjs        | 100.00 |   100.00 |  100.00 | \n\u2139  routes.mjs           | 100.00 |   100.00 |  100.00 | \n\u2139  service.mjs          | 100.00 |   100.00 |  100.00 | \n\u2139 ----------------------------------------------------------------------\n\u2139 all files             | 100.00 |   100.00 |   98.14 | \n\u2139 ----------------------------------------------------------------------\n\u2139 end of coverage report\n\n"
+}

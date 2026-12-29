@@ -1,0 +1,112 @@
+{
+  "service": "settlement-service",
+  "level": "integration",
+  "environment": "local-stand-in",
+  "command": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:42:03",
+  "finished": "2026-10-15T13:42:04",
+  "tool": "tap",
+  "passed": 17,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "id": "TC-01-66",
+      "name": "TC-01-66 TC-03-161 Settlement Service works with its real dependencies on dev: a commission change, a fee preview and a ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-161",
+      "name": "TC-01-66 TC-03-161 Settlement Service works with its real dependencies on dev: a commission change, a fee preview and a ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-18",
+      "name": "TC-02-18 Settlement Service handles listCommissions on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-19",
+      "name": "TC-02-19 TC-04-36 Settlement Service refuses listCommissions without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-36",
+      "name": "TC-02-19 TC-04-36 Settlement Service refuses listCommissions without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-20",
+      "name": "TC-02-20 Settlement Service handles createCommission on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-21",
+      "name": "TC-02-21 Settlement Service refuses createCommission without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-65",
+      "name": "TC-02-65 A reason of 9 characters is refused and 10 is accepted",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-66",
+      "name": "TC-02-66 A new rate applies to later orders only: the first order keeps its fixed rate",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-33",
+      "name": "TC-04-33 Settlement Service handles getFeePreview on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-34",
+      "name": "TC-04-34 Settlement Service refuses getFeePreview without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-35",
+      "name": "TC-04-35 Settlement Service handles listCommissions on dev for the seller",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-37",
+      "name": "TC-04-37 Settlement Service handles listPayoutStatements on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-38",
+      "name": "TC-04-38 Settlement Service refuses listPayoutStatements without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-39",
+      "name": "TC-04-39 Settlement Service handles getPayoutStatement on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-40",
+      "name": "TC-04-40 Settlement Service refuses getPayoutStatement without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-110",
+      "name": "TC-04-110 A payout statement uses the commission fixed on each order",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-113",
+      "name": "TC-04-113 Fee preview refuses a price of zero or below",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-119",
+      "name": "TC-04-119 API Entry applies the rate limit with a retry hint",
+      "status": "passed"
+    }
+  ],
+  "target": "http://localhost:8110",
+  "evidence": "real-run"
+}

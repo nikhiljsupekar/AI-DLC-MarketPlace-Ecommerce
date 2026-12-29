@@ -1,0 +1,58 @@
+{
+  "operationId": "createListingRemoval",
+  "method": "POST",
+  "path": "/v1/listings/afe5ab1b-9c59-4516-9130-97107020ec3c/removals",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57425",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "idempotency-key": "key-mv99p6qc-raabya",
+      "content-type": "application/json",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate",
+      "content-length": "48"
+    },
+    "body": {
+      "reason": "Prohibited item reported by a buyer"
+    }
+  },
+  "status": 201,
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "location": "/v1/listings/afe5ab1b-9c59-4516-9130-97107020ec3c"
+    },
+    "body": {
+      "listing_id": "afe5ab1b-9c59-4516-9130-97107020ec3c",
+      "seller_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+      "status": "removed",
+      "version": 3,
+      "missing_fields": [],
+      "photos": [
+        {
+          "photo_id": "dd6c30e3-e4fb-4da2-b356-3dcf04e2028a",
+          "alt_text": "A synthetic lamp",
+          "content_type": "image/png",
+          "size_bytes": 1000,
+          "url": "https://images.example.test/listings/afe5ab1b-9c59-4516-9130-97107020ec3c/dd6c30e3-e4fb-4da2-b356-3dcf04e2028a"
+        }
+      ],
+      "created_at": "2026-10-15T08:19:09.714Z",
+      "updated_at": "2026-10-15T08:19:09.808Z",
+      "title": "Synthetic lamp-mv99p6np-8qoas7",
+      "description": "A synthetic listing for the integration tests",
+      "category_id": "ddfef13c-5eeb-40c3-a290-d04059a8b54d",
+      "price_minor": 2500,
+      "currency": "EUR",
+      "stock_quantity": 2,
+      "removal_reason": "Prohibited item reported by a buyer"
+    }
+  },
+  "recorded_from": "catalogue-service",
+  "environment": "local-stand-in"
+}

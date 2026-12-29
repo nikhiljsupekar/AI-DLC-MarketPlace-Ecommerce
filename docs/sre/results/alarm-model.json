@@ -1,0 +1,1275 @@
+{
+  "evidence": "model",
+  "kind": "alarm-evaluation-model",
+  "note": "A model of how Cloud Monitoring evaluates an alert policy over an injected outage; it is not a drill and not evidence from an environment",
+  "assumptions": {
+    "metric_delay_seconds": 180,
+    "evaluation_interval_seconds": 60,
+    "requests_per_minute": 100,
+    "horizon_days": 7,
+    "start_offsets": [
+      0,
+      7,
+      19,
+      31,
+      43,
+      55
+    ]
+  },
+  "tree_sha256": "b9ae73db711514e915cefa71751f3f366ab370cb79ea7ce23deabbd571fef057",
+  "results": [
+    {
+      "alarm": "account_and_seller_service_error_rate",
+      "scenario": "total outage",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "account_and_seller_service_slo_page_fast",
+      "scenario": "total outage",
+      "simulated_seconds": 289,
+      "bound_seconds": 291.8399999999943,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "account_and_seller_service_slo_page_slow",
+      "scenario": "total outage",
+      "simulated_seconds": 361,
+      "bound_seconds": 369.5999999999857,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "account_and_seller_service_slo_ticket",
+      "scenario": "total outage",
+      "simulated_seconds": 493,
+      "bound_seconds": 499.19999999997145,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "account_and_seller_service_latency_p95",
+      "scenario": "slowdown to three times the limit",
+      "simulated_seconds": 361,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "account_and_seller_service_concurrency",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 349,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "account_and_seller_service_cpu",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "account_and_seller_service_instances",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "account_and_seller_service_memory",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "account_and_seller_service_traffic_absent",
+      "scenario": "traffic stops",
+      "simulated_seconds": 829,
+      "bound_seconds": 900.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "api_entry_api_error_rate",
+      "scenario": "total outage",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "api_entry_slo_page_fast",
+      "scenario": "total outage",
+      "simulated_seconds": 289,
+      "bound_seconds": 291.8399999999943,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "api_entry_slo_page_slow",
+      "scenario": "total outage",
+      "simulated_seconds": 361,
+      "bound_seconds": 369.5999999999857,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "api_entry_slo_ticket",
+      "scenario": "total outage",
+      "simulated_seconds": 493,
+      "bound_seconds": 499.19999999997145,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "api_entry_api_latency",
+      "scenario": "slowdown to three times the limit",
+      "simulated_seconds": 2161,
+      "bound_seconds": 2280.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "api_entry_api_traffic_absent",
+      "scenario": "traffic stops",
+      "simulated_seconds": 829,
+      "bound_seconds": 900.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "audit_and_insight_service_error_rate",
+      "scenario": "total outage",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "audit_and_insight_service_slo_page_fast",
+      "scenario": "total outage",
+      "simulated_seconds": 289,
+      "bound_seconds": 291.8399999999943,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "audit_and_insight_service_slo_page_slow",
+      "scenario": "total outage",
+      "simulated_seconds": 361,
+      "bound_seconds": 369.5999999999857,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "audit_and_insight_service_slo_ticket",
+      "scenario": "total outage",
+      "simulated_seconds": 493,
+      "bound_seconds": 499.19999999997145,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "audit_and_insight_service_latency_p95",
+      "scenario": "slowdown to three times the limit",
+      "simulated_seconds": 361,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "audit_and_insight_service_concurrency",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 349,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "audit_and_insight_service_cpu",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "audit_and_insight_service_instances",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "audit_and_insight_service_memory",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "audit_and_insight_service_traffic_absent",
+      "scenario": "traffic stops",
+      "simulated_seconds": 829,
+      "bound_seconds": 900.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "catalogue_service_error_rate",
+      "scenario": "total outage",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "catalogue_service_slo_page_fast",
+      "scenario": "total outage",
+      "simulated_seconds": 289,
+      "bound_seconds": 291.8399999999943,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "catalogue_service_slo_page_slow",
+      "scenario": "total outage",
+      "simulated_seconds": 361,
+      "bound_seconds": 369.5999999999857,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "catalogue_service_slo_ticket",
+      "scenario": "total outage",
+      "simulated_seconds": 493,
+      "bound_seconds": 499.19999999997145,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "catalogue_service_latency_p95",
+      "scenario": "slowdown to three times the limit",
+      "simulated_seconds": 361,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "catalogue_service_concurrency",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 349,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "catalogue_service_cpu",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "catalogue_service_instances",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "catalogue_service_memory",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "catalogue_service_traffic_absent",
+      "scenario": "traffic stops",
+      "simulated_seconds": 829,
+      "bound_seconds": 900.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "console_web_error_rate",
+      "scenario": "total outage",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "console_web_slo_page_fast",
+      "scenario": "total outage",
+      "simulated_seconds": 289,
+      "bound_seconds": 291.8399999999943,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "console_web_slo_page_slow",
+      "scenario": "total outage",
+      "simulated_seconds": 361,
+      "bound_seconds": 369.5999999999857,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "console_web_slo_ticket",
+      "scenario": "total outage",
+      "simulated_seconds": 493,
+      "bound_seconds": 499.19999999997145,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "console_web_latency_p95",
+      "scenario": "slowdown to three times the limit",
+      "simulated_seconds": 361,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "console_web_concurrency",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 349,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "console_web_cpu",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "console_web_instances",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "console_web_memory",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "console_web_traffic_absent",
+      "scenario": "traffic stops",
+      "simulated_seconds": 829,
+      "bound_seconds": 900.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "discovery_service_error_rate",
+      "scenario": "total outage",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "discovery_service_slo_page_fast",
+      "scenario": "total outage",
+      "simulated_seconds": 289,
+      "bound_seconds": 291.8399999999943,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "discovery_service_slo_page_slow",
+      "scenario": "total outage",
+      "simulated_seconds": 361,
+      "bound_seconds": 369.5999999999857,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "discovery_service_slo_ticket",
+      "scenario": "total outage",
+      "simulated_seconds": 493,
+      "bound_seconds": 499.19999999997145,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "discovery_service_latency_p95",
+      "scenario": "slowdown to three times the limit",
+      "simulated_seconds": 361,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "discovery_service_concurrency",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 349,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "discovery_service_cpu",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "discovery_service_instances",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "discovery_service_memory",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "discovery_service_traffic_absent",
+      "scenario": "traffic stops",
+      "simulated_seconds": 829,
+      "bound_seconds": 900.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "event_bus_error_rate",
+      "scenario": "total outage",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "event_bus_slo_page_fast",
+      "scenario": "total outage",
+      "simulated_seconds": 289,
+      "bound_seconds": 291.8399999999943,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "event_bus_slo_page_slow",
+      "scenario": "total outage",
+      "simulated_seconds": 361,
+      "bound_seconds": 369.5999999999857,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "event_bus_slo_ticket",
+      "scenario": "total outage",
+      "simulated_seconds": 493,
+      "bound_seconds": 499.19999999997145,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "event_bus_latency",
+      "scenario": "slowdown to three times the limit",
+      "simulated_seconds": 601,
+      "bound_seconds": 720.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "event_bus_backlog",
+      "scenario": "the receiver stops",
+      "simulated_seconds": 1069,
+      "bound_seconds": 1200.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "event_bus_traffic_absent",
+      "scenario": "traffic stops",
+      "simulated_seconds": 829,
+      "bound_seconds": 900.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "identity_service_error_rate",
+      "scenario": "total outage",
+      "simulated_seconds": 2149,
+      "bound_seconds": 2280.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "identity_service_slo_page_fast",
+      "scenario": "total outage",
+      "simulated_seconds": 1969,
+      "bound_seconds": 1971.8399999999942,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "identity_service_slo_page_slow",
+      "scenario": "total outage",
+      "simulated_seconds": 2041,
+      "bound_seconds": 2049.599999999986,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "identity_service_slo_ticket",
+      "scenario": "total outage",
+      "simulated_seconds": 2173,
+      "bound_seconds": 2179.1999999999716,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "identity_service_signin_latency",
+      "scenario": "slowdown to three times the limit",
+      "simulated_seconds": 2161,
+      "bound_seconds": 2280.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "identity_service_signin_quota",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 229,
+      "bound_seconds": 360.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "identity_service_traffic_absent",
+      "scenario": "traffic stops",
+      "simulated_seconds": 2509,
+      "bound_seconds": 2580.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "image_store_error_rate",
+      "scenario": "total outage",
+      "simulated_seconds": 565,
+      "bound_seconds": 690.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "image_store_slo_page_fast",
+      "scenario": "total outage",
+      "simulated_seconds": 380,
+      "bound_seconds": 381.8399999999943,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "image_store_slo_page_slow",
+      "scenario": "total outage",
+      "simulated_seconds": 457,
+      "bound_seconds": 459.5999999999857,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "image_store_slo_ticket",
+      "scenario": "total outage",
+      "simulated_seconds": 589,
+      "bound_seconds": 589.1999999999714,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "image_store_lb_latency",
+      "scenario": "slowdown to three times the limit",
+      "simulated_seconds": 565,
+      "bound_seconds": 690.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "image_store_traffic_absent",
+      "scenario": "traffic stops",
+      "simulated_seconds": 925,
+      "bound_seconds": 990.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "inventory_service_error_rate",
+      "scenario": "total outage",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "inventory_service_slo_page_fast",
+      "scenario": "total outage",
+      "simulated_seconds": 289,
+      "bound_seconds": 291.8399999999943,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "inventory_service_slo_page_slow",
+      "scenario": "total outage",
+      "simulated_seconds": 361,
+      "bound_seconds": 369.5999999999857,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "inventory_service_slo_ticket",
+      "scenario": "total outage",
+      "simulated_seconds": 493,
+      "bound_seconds": 499.19999999997145,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "inventory_service_latency_p95",
+      "scenario": "slowdown to three times the limit",
+      "simulated_seconds": 361,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "inventory_service_concurrency",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 349,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "inventory_service_cpu",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "inventory_service_instances",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "inventory_service_memory",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "inventory_service_traffic_absent",
+      "scenario": "traffic stops",
+      "simulated_seconds": 829,
+      "bound_seconds": 900.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "marketplace_store_error_rate",
+      "scenario": "total outage",
+      "simulated_seconds": 589,
+      "bound_seconds": 720.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "marketplace_store_slo_page_fast",
+      "scenario": "total outage",
+      "simulated_seconds": 409,
+      "bound_seconds": 411.8399999999943,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "marketplace_store_slo_page_slow",
+      "scenario": "total outage",
+      "simulated_seconds": 481,
+      "bound_seconds": 489.5999999999857,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "marketplace_store_slo_ticket",
+      "scenario": "total outage",
+      "simulated_seconds": 613,
+      "bound_seconds": 619.1999999999714,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "marketplace_store_latency_p99",
+      "scenario": "slowdown to three times the limit",
+      "simulated_seconds": 601,
+      "bound_seconds": 720.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "marketplace_store_traffic_absent",
+      "scenario": "traffic stops",
+      "simulated_seconds": 949,
+      "bound_seconds": 1020.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "notification_service_error_rate",
+      "scenario": "total outage",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "notification_service_slo_page_fast",
+      "scenario": "total outage",
+      "simulated_seconds": 289,
+      "bound_seconds": 291.8399999999943,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "notification_service_slo_page_slow",
+      "scenario": "total outage",
+      "simulated_seconds": 361,
+      "bound_seconds": 369.5999999999857,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "notification_service_slo_ticket",
+      "scenario": "total outage",
+      "simulated_seconds": 493,
+      "bound_seconds": 499.19999999997145,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "notification_service_latency_p95",
+      "scenario": "slowdown to three times the limit",
+      "simulated_seconds": 361,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "notification_service_concurrency",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 349,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "notification_service_cpu",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "notification_service_instances",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "notification_service_memory",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "notification_service_traffic_absent",
+      "scenario": "traffic stops",
+      "simulated_seconds": 829,
+      "bound_seconds": 900.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "ordering_service_error_rate",
+      "scenario": "total outage",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "ordering_service_slo_page_fast",
+      "scenario": "total outage",
+      "simulated_seconds": 289,
+      "bound_seconds": 291.8399999999943,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "ordering_service_slo_page_slow",
+      "scenario": "total outage",
+      "simulated_seconds": 361,
+      "bound_seconds": 369.5999999999857,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "ordering_service_slo_ticket",
+      "scenario": "total outage",
+      "simulated_seconds": 493,
+      "bound_seconds": 499.19999999997145,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "ordering_service_latency_p95",
+      "scenario": "slowdown to three times the limit",
+      "simulated_seconds": 361,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "ordering_service_concurrency",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 349,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "ordering_service_cpu",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "ordering_service_instances",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "ordering_service_memory",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "ordering_service_traffic_absent",
+      "scenario": "traffic stops",
+      "simulated_seconds": 829,
+      "bound_seconds": 900.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "payment_service_error_rate",
+      "scenario": "total outage",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "payment_service_slo_page_fast",
+      "scenario": "total outage",
+      "simulated_seconds": 289,
+      "bound_seconds": 291.8399999999943,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "payment_service_slo_page_slow",
+      "scenario": "total outage",
+      "simulated_seconds": 361,
+      "bound_seconds": 369.5999999999857,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "payment_service_slo_ticket",
+      "scenario": "total outage",
+      "simulated_seconds": 493,
+      "bound_seconds": 499.19999999997145,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "payment_service_latency_p95",
+      "scenario": "slowdown to three times the limit",
+      "simulated_seconds": 361,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "payment_service_concurrency",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 349,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "payment_service_cpu",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "payment_service_instances",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "payment_service_memory",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "payment_service_traffic_absent",
+      "scenario": "traffic stops",
+      "simulated_seconds": 829,
+      "bound_seconds": 900.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "reputation_service_error_rate",
+      "scenario": "total outage",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "reputation_service_slo_page_fast",
+      "scenario": "total outage",
+      "simulated_seconds": 289,
+      "bound_seconds": 291.8399999999943,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "reputation_service_slo_page_slow",
+      "scenario": "total outage",
+      "simulated_seconds": 361,
+      "bound_seconds": 369.5999999999857,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "reputation_service_slo_ticket",
+      "scenario": "total outage",
+      "simulated_seconds": 493,
+      "bound_seconds": 499.19999999997145,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "reputation_service_latency_p95",
+      "scenario": "slowdown to three times the limit",
+      "simulated_seconds": 361,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "reputation_service_concurrency",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 349,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "reputation_service_cpu",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "reputation_service_instances",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "reputation_service_memory",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "reputation_service_traffic_absent",
+      "scenario": "traffic stops",
+      "simulated_seconds": 829,
+      "bound_seconds": 900.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "returns_and_disputes_service_error_rate",
+      "scenario": "total outage",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "returns_and_disputes_service_slo_page_fast",
+      "scenario": "total outage",
+      "simulated_seconds": 289,
+      "bound_seconds": 291.8399999999943,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "returns_and_disputes_service_slo_page_slow",
+      "scenario": "total outage",
+      "simulated_seconds": 361,
+      "bound_seconds": 369.5999999999857,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "returns_and_disputes_service_slo_ticket",
+      "scenario": "total outage",
+      "simulated_seconds": 493,
+      "bound_seconds": 499.19999999997145,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "returns_and_disputes_service_latency_p95",
+      "scenario": "slowdown to three times the limit",
+      "simulated_seconds": 361,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "returns_and_disputes_service_concurrency",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 349,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "returns_and_disputes_service_cpu",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "returns_and_disputes_service_instances",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "returns_and_disputes_service_memory",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "returns_and_disputes_service_traffic_absent",
+      "scenario": "traffic stops",
+      "simulated_seconds": 829,
+      "bound_seconds": 900.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "settlement_service_error_rate",
+      "scenario": "total outage",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "settlement_service_slo_page_fast",
+      "scenario": "total outage",
+      "simulated_seconds": 289,
+      "bound_seconds": 291.8399999999943,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "settlement_service_slo_page_slow",
+      "scenario": "total outage",
+      "simulated_seconds": 361,
+      "bound_seconds": 369.5999999999857,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "settlement_service_slo_ticket",
+      "scenario": "total outage",
+      "simulated_seconds": 493,
+      "bound_seconds": 499.19999999997145,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "settlement_service_latency_p95",
+      "scenario": "slowdown to three times the limit",
+      "simulated_seconds": 361,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "settlement_service_concurrency",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 349,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "settlement_service_cpu",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "settlement_service_instances",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "settlement_service_memory",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "settlement_service_traffic_absent",
+      "scenario": "traffic stops",
+      "simulated_seconds": 829,
+      "bound_seconds": 900.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "storefront_web_error_rate",
+      "scenario": "total outage",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "storefront_web_slo_page_fast",
+      "scenario": "total outage",
+      "simulated_seconds": 289,
+      "bound_seconds": 291.8399999999943,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "storefront_web_slo_page_slow",
+      "scenario": "total outage",
+      "simulated_seconds": 361,
+      "bound_seconds": 369.5999999999857,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "storefront_web_slo_ticket",
+      "scenario": "total outage",
+      "simulated_seconds": 493,
+      "bound_seconds": 499.19999999997145,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "storefront_web_latency_p95",
+      "scenario": "slowdown to three times the limit",
+      "simulated_seconds": 361,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "storefront_web_concurrency",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 349,
+      "bound_seconds": 480.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "storefront_web_cpu",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "storefront_web_instances",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "storefront_web_memory",
+      "scenario": "demand above the limit",
+      "simulated_seconds": 469,
+      "bound_seconds": 600.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "storefront_web_traffic_absent",
+      "scenario": "traffic stops",
+      "simulated_seconds": 829,
+      "bound_seconds": 900.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "account_and_seller_service_errors",
+      "scenario": "total outage",
+      "simulated_seconds": 241,
+      "bound_seconds": 540.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "api_entry_errors",
+      "scenario": "total outage",
+      "simulated_seconds": 1921,
+      "bound_seconds": 2220.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "audit_and_insight_service_errors",
+      "scenario": "total outage",
+      "simulated_seconds": 241,
+      "bound_seconds": 540.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "catalogue_service_errors",
+      "scenario": "total outage",
+      "simulated_seconds": 241,
+      "bound_seconds": 540.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "console_web_errors",
+      "scenario": "total outage",
+      "simulated_seconds": 241,
+      "bound_seconds": 540.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "discovery_service_errors",
+      "scenario": "total outage",
+      "simulated_seconds": 241,
+      "bound_seconds": 540.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "event_bus_dead_letter",
+      "scenario": "not modelled: the policy needs the real metric history",
+      "simulated_seconds": null,
+      "bound_seconds": 300.0,
+      "verdict": "Not modelled"
+    },
+    {
+      "alarm": "inventory_service_errors",
+      "scenario": "total outage",
+      "simulated_seconds": 241,
+      "bound_seconds": 540.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "notification_service_errors",
+      "scenario": "total outage",
+      "simulated_seconds": 241,
+      "bound_seconds": 540.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "ordering_service_errors",
+      "scenario": "total outage",
+      "simulated_seconds": 241,
+      "bound_seconds": 540.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "payment_service_errors",
+      "scenario": "total outage",
+      "simulated_seconds": 241,
+      "bound_seconds": 540.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "reputation_service_errors",
+      "scenario": "total outage",
+      "simulated_seconds": 241,
+      "bound_seconds": 540.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "returns_and_disputes_service_errors",
+      "scenario": "total outage",
+      "simulated_seconds": 241,
+      "bound_seconds": 540.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "settlement_service_errors",
+      "scenario": "total outage",
+      "simulated_seconds": 241,
+      "bound_seconds": 540.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "storefront_web_errors",
+      "scenario": "total outage",
+      "simulated_seconds": 241,
+      "bound_seconds": 540.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "synthetic_monitoring_availability",
+      "scenario": "a probe fails",
+      "simulated_seconds": 661,
+      "bound_seconds": 86640.0,
+      "verdict": "Detects within the bound"
+    },
+    {
+      "alarm": "synthetic_monitoring_failed_or_missing",
+      "scenario": "a probe fails",
+      "simulated_seconds": 229,
+      "bound_seconds": 540.0,
+      "verdict": "Detects within the bound"
+    }
+  ]
+}

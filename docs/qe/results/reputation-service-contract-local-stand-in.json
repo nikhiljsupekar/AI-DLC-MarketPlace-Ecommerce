@@ -1,0 +1,92 @@
+{
+  "service": "reputation-service",
+  "level": "contract",
+  "environment": "local-stand-in",
+  "command": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:49:30",
+  "finished": "2026-10-15T13:49:31",
+  "tool": "recording-proxy",
+  "passed": 6,
+  "failed": 0,
+  "skipped": 1,
+  "cases": [
+    {
+      "id": "TC-03-10",
+      "name": "TC-03-10 Reputation Service handles getReputation on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-36",
+      "name": "TC-03-36 Reputation Service handles createRating on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-37",
+      "name": "TC-03-37 Reputation Service refuses createRating without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-77",
+      "name": "TC-03-77 A seller with no ratings shows zero ratings",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-95",
+      "name": "TC-03-95 A second rating for the same order is refused",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-99",
+      "name": "TC-03-99 API Entry refuses a call with an invalid or expired token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-114",
+      "name": "TC-03-114 Event Bus redelivers an event when a subscriber fails and a repeat changes nothing",
+      "status": "skipped"
+    }
+  ],
+  "target": "local stand-in",
+  "evidence": "real-run",
+  "exchanges": 19,
+  "operations": {
+    "getReputation": {
+      "method": "GET",
+      "path": "/v1/reputations/{seller_id}",
+      "exchanges": 4,
+      "statuses": [
+        200
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-03"
+      ]
+    },
+    "createRating": {
+      "method": "POST",
+      "path": "/v1/ratings",
+      "exchanges": 11,
+      "statuses": [
+        201,
+        403,
+        401,
+        409
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-09"
+      ]
+    }
+  },
+  "violations": [
+    "PUT /__seed/orders_fake/cc2bf12d-760b-4b41-8b1b-bc9c25819835 -> 204: PUT /__seed/orders_fake/cc2bf12d-760b-4b41-8b1b-bc9c25819835 matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/6579c4eb-1407-4931-9180-5ac896abf38c -> 204: PUT /__seed/orders_fake/6579c4eb-1407-4931-9180-5ac896abf38c matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/6bc0e644-5451-4551-b288-76a45085647c -> 204: PUT /__seed/orders_fake/6bc0e644-5451-4551-b288-76a45085647c matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/17a26091-87a8-4318-9481-6af713790b40 -> 204: PUT /__seed/orders_fake/17a26091-87a8-4318-9481-6af713790b40 matches no operation of the OpenAPI documents"
+  ],
+  "fixtures": [
+    "qa/e2e/fixtures/recorded/createRating.json",
+    "qa/e2e/fixtures/recorded/getReputation.json"
+  ]
+}

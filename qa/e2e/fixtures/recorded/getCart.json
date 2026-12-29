@@ -1,0 +1,35 @@
+{
+  "operationId": "getCart",
+  "method": "GET",
+  "path": "/v1/carts/a2efdd2c-3bf7-4be5-b38e-298465cf2448",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57201",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "cart_id": "a2efdd2c-3bf7-4be5-b38e-298465cf2448",
+      "customer_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+      "groups": [],
+      "total_minor": 0,
+      "currency": "EUR",
+      "updated_at": "2026-10-15T08:19:24.861Z"
+    }
+  },
+  "recorded_from": "ordering-service",
+  "environment": "local-stand-in"
+}

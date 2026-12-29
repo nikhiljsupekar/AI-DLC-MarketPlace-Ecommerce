@@ -1,0 +1,287 @@
+# owner: DevOps
+name: console-web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/console-web/**'
+      - 'infra/console-web/**'
+      - '.github/workflows/console-web.yml'
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  unit-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+        working-directory: frontend/console-web
+      - run: npm test
+        working-directory: frontend/console-web
+      - run: mkdir -p coverage
+        working-directory: frontend/console-web
+      - run: npx vitest run --coverage --coverage.include="src/**" --coverage.reporter=lcov --coverage.reportsDirectory=coverage --coverage.thresholds.lines=100 --coverage.thresholds.branches=100
+        working-directory: frontend/console-web
+
+  build:
+    needs: unit-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+        working-directory: frontend/console-web
+      - run: npm run build
+        working-directory: frontend/console-web
+      - run: docker build -t console-web:ci frontend/console-web
+
+  deploy-dev:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: dev
+    concurrency:
+      group: console-web-dev
+      cancel-in-progress: false
+    env:
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+      TF_VAR_container_image: ${{ vars.GCP_ARTIFACT_REGISTRY }}/console-web:${{ github.sha }}
+      TF_VAR_api_base_url: ${{ vars.API_BASE_URL }}
+      TF_VAR_domain: ${{ vars.DOMAIN }}
+      TF_VAR_sign_in_url: ${{ vars.SIGN_IN_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - run: gcloud auth configure-docker ${{ vars.GCP_REGION }}-docker.pkg.dev --quiet
+      - run: docker build -t ${{ vars.GCP_ARTIFACT_REGISTRY }}/console-web:${{ github.sha }} frontend/console-web && docker push ${{ vars.GCP_ARTIFACT_REGISTRY }}/console-web:${{ github.sha }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+        working-directory: infra/console-web/environments/dev
+      - run: terraform validate
+        working-directory: infra/console-web/environments/dev
+      - run: terraform plan -out=release.tfplan
+        working-directory: infra/console-web/environments/dev
+      - run: terraform apply -auto-approve release.tfplan
+        working-directory: infra/console-web/environments/dev
+
+  integration-dev:
+    needs: deploy-dev
+    runs-on: ubuntu-latest
+    environment: dev
+    env:
+      TARGET_ENV: dev
+      API_BASE_URL: ${{ vars.API_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+        working-directory: frontend/console-web
+      - run: npm run test:integration
+        working-directory: frontend/console-web
+
+  deploy-test:
+    needs: integration-dev
+    runs-on: ubuntu-latest
+    environment: test
+    concurrency:
+      group: console-web-test
+      cancel-in-progress: false
+    env:
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+      TF_VAR_container_image: ${{ vars.GCP_ARTIFACT_REGISTRY }}/console-web:${{ github.sha }}
+      TF_VAR_api_base_url: ${{ vars.API_BASE_URL }}
+      TF_VAR_domain: ${{ vars.DOMAIN }}
+      TF_VAR_sign_in_url: ${{ vars.SIGN_IN_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - run: gcloud auth configure-docker ${{ vars.GCP_REGION }}-docker.pkg.dev --quiet
+      - run: docker build -t ${{ vars.GCP_ARTIFACT_REGISTRY }}/console-web:${{ github.sha }} frontend/console-web && docker push ${{ vars.GCP_ARTIFACT_REGISTRY }}/console-web:${{ github.sha }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+        working-directory: infra/console-web/environments/test
+      - run: terraform validate
+        working-directory: infra/console-web/environments/test
+      - run: terraform plan -out=release.tfplan
+        working-directory: infra/console-web/environments/test
+      - run: terraform apply -auto-approve release.tfplan
+        working-directory: infra/console-web/environments/test
+
+  e2e-test:
+    needs: deploy-test
+    uses: ./.github/workflows/qa-e2e.yml
+    with:
+      target_env: test
+    secrets: inherit
+
+  deploy-perf:
+    needs: e2e-test
+    runs-on: ubuntu-latest
+    environment: perf
+    concurrency:
+      group: console-web-perf
+      cancel-in-progress: false
+    env:
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+      TF_VAR_container_image: ${{ vars.GCP_ARTIFACT_REGISTRY }}/console-web:${{ github.sha }}
+      TF_VAR_api_base_url: ${{ vars.API_BASE_URL }}
+      TF_VAR_domain: ${{ vars.DOMAIN }}
+      TF_VAR_sign_in_url: ${{ vars.SIGN_IN_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - run: gcloud auth configure-docker ${{ vars.GCP_REGION }}-docker.pkg.dev --quiet
+      - run: docker build -t ${{ vars.GCP_ARTIFACT_REGISTRY }}/console-web:${{ github.sha }} frontend/console-web && docker push ${{ vars.GCP_ARTIFACT_REGISTRY }}/console-web:${{ github.sha }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+        working-directory: infra/console-web/environments/perf
+      - run: terraform validate
+        working-directory: infra/console-web/environments/perf
+      - run: terraform plan -out=release.tfplan
+        working-directory: infra/console-web/environments/perf
+      - run: terraform apply -auto-approve release.tfplan
+        working-directory: infra/console-web/environments/perf
+
+  deploy-stage:
+    needs: deploy-perf
+    runs-on: ubuntu-latest
+    environment: stage
+    concurrency:
+      group: console-web-stage
+      cancel-in-progress: false
+    env:
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+      TF_VAR_container_image: ${{ vars.GCP_ARTIFACT_REGISTRY }}/console-web:${{ github.sha }}
+      TF_VAR_api_base_url: ${{ vars.API_BASE_URL }}
+      TF_VAR_domain: ${{ vars.DOMAIN }}
+      TF_VAR_sign_in_url: ${{ vars.SIGN_IN_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - run: gcloud auth configure-docker ${{ vars.GCP_REGION }}-docker.pkg.dev --quiet
+      - run: docker build -t ${{ vars.GCP_ARTIFACT_REGISTRY }}/console-web:${{ github.sha }} frontend/console-web && docker push ${{ vars.GCP_ARTIFACT_REGISTRY }}/console-web:${{ github.sha }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+        working-directory: infra/console-web/environments/stage
+      - run: terraform validate
+        working-directory: infra/console-web/environments/stage
+      - run: terraform plan -out=release.tfplan
+        working-directory: infra/console-web/environments/stage
+      - run: terraform apply -auto-approve release.tfplan
+        working-directory: infra/console-web/environments/stage
+
+  e2e-stage:
+    needs: deploy-stage
+    uses: ./.github/workflows/qa-e2e.yml
+    with:
+      target_env: stage
+    secrets: inherit
+
+  synthetic-stage:
+    needs: [deploy-stage, e2e-stage]
+    uses: ./.github/workflows/qa-synthetic.yml
+    with:
+      target_env: stage
+    secrets: inherit
+
+  deploy-prod:
+    needs: synthetic-stage
+    runs-on: ubuntu-latest
+    environment: prod
+    concurrency:
+      group: console-web-prod
+      cancel-in-progress: false
+    env:
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+      TF_VAR_container_image: ${{ vars.GCP_ARTIFACT_REGISTRY }}/console-web:${{ github.sha }}
+      TF_VAR_api_base_url: ${{ vars.API_BASE_URL }}
+      TF_VAR_domain: ${{ vars.DOMAIN }}
+      TF_VAR_sign_in_url: ${{ vars.SIGN_IN_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - run: gcloud auth configure-docker ${{ vars.GCP_REGION }}-docker.pkg.dev --quiet
+      - run: docker build -t ${{ vars.GCP_ARTIFACT_REGISTRY }}/console-web:${{ github.sha }} frontend/console-web && docker push ${{ vars.GCP_ARTIFACT_REGISTRY }}/console-web:${{ github.sha }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+        working-directory: infra/console-web/environments/prod
+      - run: terraform validate
+        working-directory: infra/console-web/environments/prod
+      - run: terraform plan -out=release.tfplan
+        working-directory: infra/console-web/environments/prod
+      - run: terraform apply -auto-approve release.tfplan
+        working-directory: infra/console-web/environments/prod
+
+  synthetic-prod:
+    needs: deploy-prod
+    uses: ./.github/workflows/qa-synthetic.yml
+    with:
+      target_env: prod
+    secrets: inherit
+
+  rollback-prod:
+    needs: [deploy-prod, synthetic-prod]
+    if: ${{ always() && needs.synthetic-prod.result == 'failure' }}
+    runs-on: ubuntu-latest
+    environment: prod
+    concurrency:
+      group: console-web-prod
+      cancel-in-progress: false
+    env:
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+      TF_VAR_container_image: ${{ vars.GCP_ARTIFACT_REGISTRY }}/console-web:${{ vars.LAST_GOOD_SHA }}
+      TF_VAR_api_base_url: ${{ vars.API_BASE_URL }}
+      TF_VAR_domain: ${{ vars.DOMAIN }}
+      TF_VAR_sign_in_url: ${{ vars.SIGN_IN_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ vars.LAST_GOOD_SHA }}
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+        working-directory: infra/console-web/environments/prod
+      - run: terraform validate
+        working-directory: infra/console-web/environments/prod
+      - run: terraform plan -out=release.tfplan
+        working-directory: infra/console-web/environments/prod
+      - run: terraform apply -auto-approve release.tfplan
+        working-directory: infra/console-web/environments/prod
+
+  record-good-prod:
+    needs: synthetic-prod
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: gh variable set LAST_GOOD_SHA --env prod --repo ${{ github.repository }} --body "${{ github.sha }}"
+        env:
+          GH_TOKEN: ${{ secrets.VARIABLES_TOKEN }}

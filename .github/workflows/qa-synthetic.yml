@@ -1,0 +1,78 @@
+name: qa-synthetic
+
+# Stage and prod belong to DevOps: this workflow is called from DevOps's pipeline right after the artifacts are deployed there, or started by hand.
+# deploy-canary builds the probe image, pushes it and applies infra/synthetic-monitoring for the environment (the scheduled Cloud Run job and its alerts); probe then runs the same probes once.
+# Credentials are short-lived (workload identity federation); the synthetic accounts are read by the probe from the secret store, never passed here.
+on:
+  workflow_call:
+    inputs:
+      target_env:
+        description: stage or prod
+        type: string
+        required: true
+    secrets:
+      SYNTHETIC_TOKEN:
+        required: true
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: stage or prod
+        type: choice
+        options: [stage, prod]
+        required: true
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy-canary:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target_env }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --omit=dev
+        working-directory: qa/synthetic
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: gcloud auth configure-docker ${{ vars.GCP_REGION }}-docker.pkg.dev --quiet
+      - run: docker build -t ${{ vars.GCP_ARTIFACT_REGISTRY }}/synthetic:${{ github.sha }} qa/synthetic && docker push ${{ vars.GCP_ARTIFACT_REGISTRY }}/synthetic:${{ github.sha }}
+      - run: terraform init
+        working-directory: infra/synthetic-monitoring/environments/${{ inputs.target_env }}
+      - run: terraform apply -auto-approve
+        working-directory: infra/synthetic-monitoring/environments/${{ inputs.target_env }}
+        env:
+          TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+          TF_VAR_container_image: ${{ vars.GCP_ARTIFACT_REGISTRY }}/synthetic:${{ github.sha }}
+
+  probe:
+    needs: deploy-canary
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target_env }}
+    env:
+      TARGET_ENV: ${{ inputs.target_env }}
+      BASE_URL: ${{ vars.WEB_URL }}
+      CONSOLE_URL: ${{ vars.CONSOLE_URL }}
+      API_BASE_URL: ${{ vars.API_BASE_URL }}
+      IDENTITY_BASE_URL: ${{ vars.IDENTITY_BASE_URL }}
+      SYNTHETIC_TOKEN: ${{ secrets.SYNTHETIC_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: qa/synthetic
+      - run: npx playwright test
+        working-directory: qa/synthetic
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: synthetic-report-${{ inputs.target_env }}
+          path: qa/synthetic/test-results

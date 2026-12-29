@@ -1,0 +1,122 @@
+{
+  "name": "audit-and-insight-service",
+  "kind": "serverless function",
+  "container": "Audit and Insight Service",
+  "language": "nodejs",
+  "runtime": "nodejs24",
+  "cloud": "GCP",
+  "cloud_service": "Cloud Run functions, Cloud Logging and Cloud Scheduler",
+  "folder": "backend/audit-and-insight-service",
+  "infra": "infra/audit-and-insight-service",
+  "pipeline": ".github/workflows/audit-and-insight-service.yml",
+  "entry": "src/handler.mjs",
+  "operations": [
+    "listAuditEntries",
+    "getTradeFigures"
+  ],
+  "environment_variables": [
+    "GCP_PROJECT_ID",
+    "FIRESTORE_DATABASE_ID",
+    "EVENT_TOPIC_PREFIX",
+    "SERVICE_NAME",
+    "INTERNAL_CALLER_EMAILS",
+    "CORS_ALLOWED_ORIGINS"
+  ],
+  "commands": {
+    "install": "npm ci",
+    "unit": "node --test --test-reporter=tap \"tests/unit/**/*.test.mjs\"",
+    "integration": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+    "build": "npm run build --if-present",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\""
+  },
+  "reporter": {
+    "unit": "tap",
+    "integration": "tap"
+  },
+  "local_only_environment_variables": [],
+  "build_note": "no build step: the function runs from src with production dependencies; the pipeline deploys the folder with npm ci --omit=dev",
+  "coverage": {
+    "tool": "node:test",
+    "report": {
+      "format": "lcov",
+      "path": "coverage/lcov.info"
+    },
+    "thresholds": {
+      "lines": 100,
+      "branches": 100
+    },
+    "sources": {
+      "folder": "src",
+      "extensions": [
+        ".js",
+        ".mjs",
+        ".cjs",
+        ".ts"
+      ]
+    },
+    "exclude": []
+  },
+  "performance": {
+    "command": "jmeter -n -t tests/perf/audit-and-insight-service.jmx -l results.jtl -e -o report",
+    "targets": [
+      {
+        "id": "NFR-1",
+        "percentile": 95.0,
+        "limit_ms": 2000.0
+      },
+      {
+        "id": "NFR-2",
+        "percentile": 95.0,
+        "limit_ms": 1000.0
+      },
+      {
+        "id": "NFR-3",
+        "percentile": 95.0,
+        "limit_ms": 5000.0
+      },
+      {
+        "id": "P1-NFR-1",
+        "percentile": 95.0,
+        "limit_ms": 2000.0
+      },
+      {
+        "id": "P1-NFR-2",
+        "percentile": 95.0,
+        "limit_ms": 5000.0
+      },
+      {
+        "id": "P2-NFR-1",
+        "percentile": 95.0,
+        "limit_ms": 2000.0
+      },
+      {
+        "id": "P2-NFR-2",
+        "percentile": 95.0,
+        "limit_ms": 1000.0
+      },
+      {
+        "id": "P2-NFR-3",
+        "percentile": 95.0,
+        "limit_ms": 5000.0
+      },
+      {
+        "id": "P3-NFR-1",
+        "percentile": 95.0,
+        "limit_ms": 2000.0
+      },
+      {
+        "id": "P3-NFR-2",
+        "percentile": 95.0,
+        "limit_ms": 3000.0
+      },
+      {
+        "id": "P4-NFR-1",
+        "percentile": 95.0,
+        "limit_ms": 2000.0
+      }
+    ],
+    "max_error_rate_pct": 1.0,
+    "requests_per_minute": 120,
+    "duration_minutes": 5
+  }
+}

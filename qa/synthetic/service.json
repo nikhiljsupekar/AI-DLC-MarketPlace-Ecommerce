@@ -1,0 +1,38 @@
+{
+  "name": "synthetic",
+  "kind": "test suite",
+  "suite": "synthetic monitoring",
+  "framework": "playwright",
+  "language": "nodejs",
+  "folder": "qa/synthetic",
+  "entry": "tests",
+  "handler": "npx playwright test",
+  "runtime": "Cloud Run job (Node.js 24, Playwright probe, scheduled)",
+  "environment_variables": [
+    "TARGET_ENV",
+    "BASE_URL",
+    "CONSOLE_URL",
+    "API_BASE_URL",
+    "IDENTITY_BASE_URL",
+    "SYNTHETIC_TOKEN",
+    "SYNTHETIC_SECRET_ID",
+    "GCP_PROJECT_ID",
+    "SYNTHETIC_KEYWORD",
+    "SYNTHETIC_SEARCH_LIMIT_MS",
+    "SYNTHETIC_BACKUP_WINDOW_HOURS",
+    "BACKUP_LIST_URL",
+    "ALERT_CHECK_URL"
+  ],
+  "commands": {
+    "install": "npm ci && npx playwright install --with-deps chromium",
+    "probe": "npx playwright test"
+  },
+  "reporter": {
+    "probe": "playwright-json:test-results/results.json"
+  },
+  "environments": [
+    "stage",
+    "prod"
+  ],
+  "infra": "infra/synthetic-monitoring"
+}

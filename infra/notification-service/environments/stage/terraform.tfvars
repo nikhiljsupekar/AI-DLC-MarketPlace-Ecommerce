@@ -1,0 +1,14 @@
+region                      = "us-central1"
+environment                 = "stage"
+owner                       = "devops"
+min_instances               = 0
+max_instances               = 10
+concurrency                 = 80
+timeout_seconds             = 30
+memory_mb                   = 256
+log_retention_days          = 30
+alarm_error_threshold       = 5
+tasks_dispatches_per_second = 10
+tasks_max_concurrent        = 5
+retry_window_minutes        = 5
+name_prefix                 = "mkt"

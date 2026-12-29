@@ -1,0 +1,795 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\playwright.config.mjs",
+    "rootDir": "C:/Users/nikhi/E-commerce/qa/synthetic/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/nikhi/E-commerce/qa/synthetic/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/nikhi/E-commerce/qa/synthetic/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "",
+        "testDir": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\tests",
+        "snapshotDir": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://127.0.0.1:18081"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 6,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "synthetic-read.spec.mjs",
+      "file": "synthetic-read.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-01-67 Probe confirms the production console offers no case queue",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 376,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T13:45:32.061Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6877faa7ab51f9c91030-ee4905a48300d692422f",
+          "file": "synthetic-read.spec.mjs",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "TC-01-69 TC-02-162 Console Web: keep the console available to the operator and the support agent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 335,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T13:45:32.677Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6877faa7ab51f9c91030-6fc9b10a685fb1fa7bcf",
+          "file": "synthetic-read.spec.mjs",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "TC-04-203 Console Web: keep the console available to sellers",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 239,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T13:45:33.040Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6877faa7ab51f9c91030-73e4d2a99da52eb2e94e",
+          "file": "synthetic-read.spec.mjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "TC-03-176 Storefront Web: be available for customers to browse and order",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 232,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T13:45:33.293Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6877faa7ab51f9c91030-2f0f1d5ce48e78298ac8",
+          "file": "synthetic-read.spec.mjs",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "TC-02-157 Probe reads the trade dashboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 280,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T13:45:33.541Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6877faa7ab51f9c91030-c8b85d1cda075f8ce44a",
+          "file": "synthetic-read.spec.mjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "TC-02-158 Probe lists the audit record",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 91,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T13:45:33.835Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6877faa7ab51f9c91030-5cc44c3f0354bb50b846",
+          "file": "synthetic-read.spec.mjs",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "TC-03-169 Probe loads a category page",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10305,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-screen=\"SCR-01\"]').locator('[data-component=\"product-card\"]').first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('[data-screen=\"SCR-01\"]').locator('[data-component=\"product-card\"]').first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-screen=\"SCR-01\"]').locator('[data-component=\"product-card\"]').first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-screen=\"SCR-01\"]').locator('[data-component=\"product-card\"]').first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('[data-screen=\"SCR-01\"]').locator('[data-component=\"product-card\"]').first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-screen=\"SCR-01\"]').locator('[data-component=\"product-card\"]').first()\u001b[22m\n\n    at probeCategoryPage (C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes.mjs:68:31)\n    at C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\tests\\synthetic-read.spec.mjs:31:3",
+                    "location": {
+                      "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes.mjs",
+                      "column": 31,
+                      "line": 68
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m..\\canary\\probes.mjs:68\n\n\u001b[0m \u001b[90m 66 |\u001b[39m   \u001b[36mawait\u001b[39m first\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 67 |\u001b[39m   \u001b[36mconst\u001b[39m cards \u001b[33m=\u001b[39m screen(page\u001b[33m,\u001b[39m \u001b[32m'SCR-01'\u001b[39m)\u001b[33m.\u001b[39mlocator(\u001b[32m'[data-component=\"product-card\"]'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 68 |\u001b[39m   \u001b[36mawait\u001b[39m expect(cards\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 69 |\u001b[39m   expect(\u001b[36mawait\u001b[39m cards\u001b[33m.\u001b[39mcount())\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m24\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 70 |\u001b[39m   \u001b[36mawait\u001b[39m expect(cards\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mgetByRole(\u001b[32m'img'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 71 |\u001b[39m   \u001b[36mawait\u001b[39m expect(cards\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mlocator(\u001b[32m'[data-component=\"price-display\"]'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes.mjs",
+                        "column": 31,
+                        "line": 68
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-screen=\"SCR-01\"]').locator('[data-component=\"product-card\"]').first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('[data-screen=\"SCR-01\"]').locator('[data-component=\"product-card\"]').first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-screen=\"SCR-01\"]').locator('[data-component=\"product-card\"]').first()\u001b[22m\n\n\n   at ..\\canary\\probes.mjs:68\n\n  66 |   await first.click();\n  67 |   const cards = screen(page, 'SCR-01').locator('[data-component=\"product-card\"]');\n> 68 |   await expect(cards.first()).toBeVisible();\n     |                               ^\n  69 |   expect(await cards.count()).toBeLessThanOrEqual(24);\n  70 |   await expect(cards.first().getByRole('img')).toBeVisible();\n  71 |   await expect(cards.first().locator('[data-component=\"price-display\"]')).toBeVisible();\n    at probeCategoryPage (C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes.mjs:68:31)\n    at C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\tests\\synthetic-read.spec.mjs:31:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T13:45:33.937Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\test-results\\synthetic-read-TC-03-169-Probe-loads-a-category-page\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes.mjs",
+                    "column": 31,
+                    "line": 68
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6877faa7ab51f9c91030-bc3de878489d402fe473",
+          "file": "synthetic-read.spec.mjs",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "TC-03-170 Probe times a keyword search",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10222,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-screen=\"SCR-02\"]').locator('[data-component=\"product-card\"]').first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('[data-screen=\"SCR-02\"]').locator('[data-component=\"product-card\"]').first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-screen=\"SCR-02\"]').locator('[data-component=\"product-card\"]').first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-screen=\"SCR-02\"]').locator('[data-component=\"product-card\"]').first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('[data-screen=\"SCR-02\"]').locator('[data-component=\"product-card\"]').first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-screen=\"SCR-02\"]').locator('[data-component=\"product-card\"]').first()\u001b[22m\n\n    at probeSearchTiming (C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes.mjs:79:91)\n    at C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\tests\\synthetic-read.spec.mjs:35:3",
+                    "location": {
+                      "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes.mjs",
+                      "column": 91,
+                      "line": 79
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m..\\canary\\probes.mjs:79\n\n\u001b[0m \u001b[90m 77 |\u001b[39m   \u001b[36mconst\u001b[39m start \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow()\u001b[33m;\u001b[39m\n \u001b[90m 78 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`${s.storefront}/#/search?q=${encodeURIComponent(s.keyword)}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 79 |\u001b[39m   \u001b[36mawait\u001b[39m expect(screen(page\u001b[33m,\u001b[39m \u001b[32m'SCR-02'\u001b[39m)\u001b[33m.\u001b[39mlocator(\u001b[32m'[data-component=\"product-card\"]'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 80 |\u001b[39m   \u001b[36mconst\u001b[39m took \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m-\u001b[39m start\u001b[33m;\u001b[39m\n \u001b[90m 81 |\u001b[39m   expect(took\u001b[33m,\u001b[39m \u001b[32m`the search took ${took} ms`\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(s\u001b[33m.\u001b[39msearchLimitMs)\u001b[33m;\u001b[39m\n \u001b[90m 82 |\u001b[39m   \u001b[36mreturn\u001b[39m took\u001b[33m;\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes.mjs",
+                        "column": 91,
+                        "line": 79
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-screen=\"SCR-02\"]').locator('[data-component=\"product-card\"]').first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('[data-screen=\"SCR-02\"]').locator('[data-component=\"product-card\"]').first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-screen=\"SCR-02\"]').locator('[data-component=\"product-card\"]').first()\u001b[22m\n\n\n   at ..\\canary\\probes.mjs:79\n\n  77 |   const start = Date.now();\n  78 |   await page.goto(`${s.storefront}/#/search?q=${encodeURIComponent(s.keyword)}`);\n> 79 |   await expect(screen(page, 'SCR-02').locator('[data-component=\"product-card\"]').first()).toBeVisible();\n     |                                                                                           ^\n  80 |   const took = Date.now() - start;\n  81 |   expect(took, `the search took ${took} ms`).toBeLessThanOrEqual(s.searchLimitMs);\n  82 |   return took;\n    at probeSearchTiming (C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes.mjs:79:91)\n    at C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\tests\\synthetic-read.spec.mjs:35:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T13:45:45.043Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\test-results\\synthetic-read-TC-03-170-Probe-times-a-keyword-search\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes.mjs",
+                    "column": 91,
+                    "line": 79
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6877faa7ab51f9c91030-1eac25f2a4fa33b67450",
+          "file": "synthetic-read.spec.mjs",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "TC-03-171 Probe opens a product page",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 120079,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes.mjs",
+                        "column": 101,
+                        "line": 89
+                      },
+                      "message": "Error: locator.click: Test timeout of 120000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-screen=\"SCR-02\"]').locator('[data-component=\"product-card\"]').first().getByRole('link')\u001b[22m\n\n\n   at ..\\canary\\probes.mjs:89\n\n  87 |   const s = settings();\n  88 |   await page.goto(`${s.storefront}/#/search?q=${encodeURIComponent(s.keyword)}`);\n> 89 |   await screen(page, 'SCR-02').locator('[data-component=\"product-card\"]').first().getByRole('link').click();\n     |                                                                                                     ^\n  90 |   const view = screen(page, 'SCR-03');\n  91 |   await expect(view.getByRole('img').first()).toBeVisible();\n  92 |   await expect(view.locator('[data-component=\"price-display\"]')).toBeVisible();\n    at probeProductPage (C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes.mjs:89:101)\n    at C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\tests\\synthetic-read.spec.mjs:39:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T13:45:56.070Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\test-results\\synthetic-read-TC-03-171-Probe-opens-a-product-page\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6877faa7ab51f9c91030-fade33e050abf61a87ab",
+          "file": "synthetic-read.spec.mjs",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "TC-04-198 Probe reads the seller listings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 203,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T13:47:56.849Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6877faa7ab51f9c91030-4ed7c2c486770d98456d",
+          "file": "synthetic-read.spec.mjs",
+          "line": 42,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "synthetic-stage.spec.mjs",
+      "file": "synthetic-stage.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-03-172 Probe places and cancels a synthetic order in staging",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 252,
+                  "error": {
+                    "message": "TypeError: Cannot read properties of undefined (reading 'product_id')",
+                    "stack": "TypeError: Cannot read properties of undefined (reading 'product_id')\n    at probeOrderAndCancel (C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes-stage.mjs:32:61)\n    at C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\tests\\synthetic-stage.spec.mjs:11:3",
+                    "location": {
+                      "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes-stage.mjs",
+                      "column": 61,
+                      "line": 32
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m..\\canary\\probes-stage.mjs:32\n\n\u001b[0m \u001b[90m 30 |\u001b[39m   expect(found\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mconst\u001b[39m product \u001b[33m=\u001b[39m found\u001b[33m.\u001b[39mbody\u001b[33m.\u001b[39mitems[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 32 |\u001b[39m   \u001b[36mconst\u001b[39m before \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m seller(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`/v1/stocks/${product.product_id}`\u001b[39m))\u001b[33m.\u001b[39mbody\u001b[33m.\u001b[39mavailable_quantity\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 33 |\u001b[39m   \u001b[36mconst\u001b[39m cart \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m customer(\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/v1/carts'\u001b[39m\u001b[33m,\u001b[39m { body\u001b[33m:\u001b[39m {} }))\u001b[33m.\u001b[39mbody\u001b[33m;\u001b[39m\n \u001b[90m 34 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m line \u001b[36mof\u001b[39m cart\u001b[33m.\u001b[39mgroups\u001b[33m.\u001b[39mflatMap((g) \u001b[33m=>\u001b[39m g\u001b[33m.\u001b[39mlines)) \u001b[36mawait\u001b[39m customer(\u001b[32m'DELETE'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`/v1/carts/${cart.cart_id}/items/${line.item_id}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 35 |\u001b[39m   \u001b[36mconst\u001b[39m added \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m customer(\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`/v1/carts/${cart.cart_id}/items`\u001b[39m\u001b[33m,\u001b[39m { body\u001b[33m:\u001b[39m { listing_id\u001b[33m:\u001b[39m product\u001b[33m.\u001b[39mproduct_id\u001b[33m,\u001b[39m quantity\u001b[33m:\u001b[39m \u001b[35m1\u001b[39m } })\u001b[33m;\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes-stage.mjs",
+                        "column": 61,
+                        "line": 32
+                      },
+                      "message": "TypeError: Cannot read properties of undefined (reading 'product_id')\n\n   at ..\\canary\\probes-stage.mjs:32\n\n  30 |   expect(found.status).toBe(200);\n  31 |   const product = found.body.items[0];\n> 32 |   const before = (await seller('GET', `/v1/stocks/${product.product_id}`)).body.available_quantity;\n     |                                                             ^\n  33 |   const cart = (await customer('POST', '/v1/carts', { body: {} })).body;\n  34 |   for (const line of cart.groups.flatMap((g) => g.lines)) await customer('DELETE', `/v1/carts/${cart.cart_id}/items/${line.item_id}`);\n  35 |   const added = await customer('POST', `/v1/carts/${cart.cart_id}/items`, { body: { listing_id: product.product_id, quantity: 1 } });\n    at probeOrderAndCancel (C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes-stage.mjs:32:61)\n    at C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\tests\\synthetic-stage.spec.mjs:11:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T13:45:32.092Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\test-results\\synthetic-stage-TC-03-172--0e02b--synthetic-order-in-staging\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes-stage.mjs",
+                    "column": 61,
+                    "line": 32
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "94e37f992bace805921f-e7af603efbdff8c25f9d",
+          "file": "synthetic-stage.spec.mjs",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "TC-04-199 Probe publishes and unpublishes a synthetic listing in staging",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 59447,
+                  "error": {
+                    "message": "Error: the published listing is found in search\n\nthe published listing is found in search\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate",
+                    "stack": "Error: the published listing is found in search\n\nthe published listing is found in search\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n    at untilTrue (C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes-stage.mjs:20:77)\n    at probePublishAndRemove (C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes-stage.mjs:66:11)\n    at C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\tests\\synthetic-stage.spec.mjs:16:3",
+                    "location": {
+                      "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes-stage.mjs",
+                      "column": 77,
+                      "line": 20
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m..\\canary\\probes-stage.mjs:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m untilTrue(check\u001b[33m,\u001b[39m message) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m   \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(check\u001b[33m,\u001b[39m { message\u001b[33m,\u001b[39m timeout\u001b[33m:\u001b[39m \u001b[35m60\u001b[39m_000\u001b[33m,\u001b[39m intervals\u001b[33m:\u001b[39m [\u001b[35m1000\u001b[39m] })\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m }\n \u001b[90m 22 |\u001b[39m\n \u001b[90m 23 |\u001b[39m \u001b[90m// TC-03-172: the synthetic customer adds the synthetic product, checks out, pays through the payment double and cancels; the order is confirmed, then cancelled, and the stock is restored.\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes-stage.mjs",
+                        "column": 77,
+                        "line": 20
+                      },
+                      "message": "Error: the published listing is found in search\n\nthe published listing is found in search\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n\n   at ..\\canary\\probes-stage.mjs:20\n\n  18 |\n  19 | async function untilTrue(check, message) {\n> 20 |   await expect.poll(check, { message, timeout: 60_000, intervals: [1000] }).toBe(true);\n     |                                                                             ^\n  21 | }\n  22 |\n  23 | // TC-03-172: the synthetic customer adds the synthetic product, checks out, pays through the payment double and cancels; the order is confirmed, then cancelled, and the stock is restored.\n    at untilTrue (C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes-stage.mjs:20:77)\n    at probePublishAndRemove (C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes-stage.mjs:66:11)\n    at C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\tests\\synthetic-stage.spec.mjs:16:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T13:45:33.502Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\test-results\\synthetic-stage-TC-04-199--14376-ynthetic-listing-in-staging\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes-stage.mjs",
+                    "column": 77,
+                    "line": 20
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "94e37f992bace805921f-acd8c82723a8de56b5f4",
+          "file": "synthetic-stage.spec.mjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "TC-03-189 Ordering Service: alert the on-call responder when order creation fails (continuous probe)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 222,
+                  "error": {
+                    "message": "Error: ALERT_CHECK_URL: the read-only alert status that the SRE provides\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m",
+                    "stack": "Error: ALERT_CHECK_URL: the read-only alert status that the SRE provides\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n    at probeOrderAlertPath (C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes-stage.mjs:82:85)\n    at C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\tests\\synthetic-stage.spec.mjs:21:3",
+                    "location": {
+                      "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes-stage.mjs",
+                      "column": 85,
+                      "line": 82
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m..\\canary\\probes-stage.mjs:82\n\n\u001b[0m \u001b[90m 80 |\u001b[39m   expect(refused\u001b[33m.\u001b[39mfilter((status) \u001b[33m=>\u001b[39m status \u001b[33m<\u001b[39m \u001b[35m400\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'the failing attempts must all be refused'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m 81 |\u001b[39m   \u001b[36mconst\u001b[39m hook \u001b[33m=\u001b[39m process\u001b[33m.\u001b[39menv\u001b[33m.\u001b[39m\u001b[33mALERT_CHECK_URL\u001b[39m\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 82 |\u001b[39m   expect(hook\u001b[33m,\u001b[39m \u001b[32m'ALERT_CHECK_URL: the read-only alert status that the SRE provides'\u001b[39m)\u001b[33m.\u001b[39mtoBeTruthy()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 83 |\u001b[39m   \u001b[36mawait\u001b[39m untilTrue(\u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m (\u001b[36mawait\u001b[39m (\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mrequest\u001b[33m.\u001b[39m\u001b[36mget\u001b[39m(hook))\u001b[33m.\u001b[39mjson())\u001b[33m.\u001b[39malerted \u001b[33m===\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'the responder is alerted'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 84 |\u001b[39m   expect((\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m-\u001b[39m started) \u001b[33m/\u001b[39m \u001b[35m60\u001b[39m_000\u001b[33m,\u001b[39m \u001b[32m'minutes until the responder was alerted'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m5\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 85 |\u001b[39m }\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes-stage.mjs",
+                        "column": 85,
+                        "line": 82
+                      },
+                      "message": "Error: ALERT_CHECK_URL: the read-only alert status that the SRE provides\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n\n   at ..\\canary\\probes-stage.mjs:82\n\n  80 |   expect(refused.filter((status) => status < 400), 'the failing attempts must all be refused').toEqual([]);\n  81 |   const hook = process.env.ALERT_CHECK_URL;\n> 82 |   expect(hook, 'ALERT_CHECK_URL: the read-only alert status that the SRE provides').toBeTruthy();\n     |                                                                                     ^\n  83 |   await untilTrue(async () => (await (await page.request.get(hook)).json()).alerted === true, 'the responder is alerted');\n  84 |   expect((Date.now() - started) / 60_000, 'minutes until the responder was alerted').toBeLessThanOrEqual(5);\n  85 | }\n    at probeOrderAlertPath (C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes-stage.mjs:82:85)\n    at C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\tests\\synthetic-stage.spec.mjs:21:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T13:46:33.950Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\test-results\\synthetic-stage-TC-03-189--91025-ion-fails-continuous-probe-\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes-stage.mjs",
+                    "column": 85,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "94e37f992bace805921f-a3264bd00a4c3f258542",
+          "file": "synthetic-stage.spec.mjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "TC-01-74 TC-02-170 TC-03-188 TC-04-211 Marketplace Store: the latest backup is within the recovery point (continuous probe)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 12,
+                  "error": {
+                    "message": "Error: BACKUP_LIST_URL: the read-only list of the database backups of the environment\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m",
+                    "stack": "Error: BACKUP_LIST_URL: the read-only list of the database backups of the environment\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n    at probeBackupAge (C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes.mjs:112:97)\n    at C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\tests\\synthetic-stage.spec.mjs:26:9",
+                    "location": {
+                      "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes.mjs",
+                      "column": 97,
+                      "line": 112
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m..\\canary\\probes.mjs:112\n\n\u001b[0m \u001b[90m 110 |\u001b[39m   \u001b[36mconst\u001b[39m s \u001b[33m=\u001b[39m settings()\u001b[33m;\u001b[39m\n \u001b[90m 111 |\u001b[39m   \u001b[36mconst\u001b[39m url \u001b[33m=\u001b[39m process\u001b[33m.\u001b[39menv\u001b[33m.\u001b[39m\u001b[33mBACKUP_LIST_URL\u001b[39m\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 112 |\u001b[39m   expect(url\u001b[33m,\u001b[39m \u001b[32m'BACKUP_LIST_URL: the read-only list of the database backups of the environment'\u001b[39m)\u001b[33m.\u001b[39mtoBeTruthy()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 113 |\u001b[39m   \u001b[36mconst\u001b[39m { \u001b[33mGoogleAuth\u001b[39m } \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[36mimport\u001b[39m(\u001b[32m'google-auth-library'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 114 |\u001b[39m   \u001b[36mconst\u001b[39m client \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mGoogleAuth\u001b[39m()\u001b[33m.\u001b[39mgetClient()\u001b[33m;\u001b[39m\n \u001b[90m 115 |\u001b[39m   \u001b[36mconst\u001b[39m answer \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m client\u001b[33m.\u001b[39mrequest({ url })\u001b[33m;\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes.mjs",
+                        "column": 97,
+                        "line": 112
+                      },
+                      "message": "Error: BACKUP_LIST_URL: the read-only list of the database backups of the environment\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n\n   at ..\\canary\\probes.mjs:112\n\n  110 |   const s = settings();\n  111 |   const url = process.env.BACKUP_LIST_URL;\n> 112 |   expect(url, 'BACKUP_LIST_URL: the read-only list of the database backups of the environment').toBeTruthy();\n      |                                                                                                 ^\n  113 |   const { GoogleAuth } = await import('google-auth-library');\n  114 |   const client = await new GoogleAuth().getClient();\n  115 |   const answer = await client.request({ url });\n    at probeBackupAge (C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes.mjs:112:97)\n    at C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\tests\\synthetic-stage.spec.mjs:26:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T13:46:35.658Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\test-results\\synthetic-stage-TC-01-74-T-9a903-ery-point-continuous-probe-\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\nikhi\\E-commerce\\qa\\synthetic\\canary\\probes.mjs",
+                    "column": 97,
+                    "line": 112
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "94e37f992bace805921f-61a6c4e9e0bbb86c7cb1",
+          "file": "synthetic-stage.spec.mjs",
+          "line": 24,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-15T13:45:31.280Z",
+    "duration": 146014.691,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 7,
+    "flaky": 0
+  }
+}

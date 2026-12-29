@@ -1,0 +1,192 @@
+{
+  "service": "ordering-service",
+  "level": "integration",
+  "environment": "local-stand-in",
+  "command": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:41:53",
+  "finished": "2026-10-15T13:41:54",
+  "tool": "tap",
+  "passed": 33,
+  "failed": 0,
+  "skipped": 1,
+  "cases": [
+    {
+      "id": "TC-01-45",
+      "name": "TC-01-45 Ordering Service works with its real dependencies on dev: a cart becomes an order once the payment is confirmed",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-16",
+      "name": "TC-02-16 Ordering Service handles getOrder on dev for the operator",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-17",
+      "name": "TC-02-17 TC-03-26 Ordering Service refuses getOrder without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-26",
+      "name": "TC-02-17 TC-03-26 Ordering Service refuses getOrder without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-79",
+      "name": "TC-02-79 API Entry routes a call with a valid token to the owning service",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-11",
+      "name": "TC-03-11 Ordering Service handles createCart on dev: the cart of the customer is opened or returned",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-12",
+      "name": "TC-03-12 Ordering Service refuses createCart without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-13",
+      "name": "TC-03-13 Ordering Service handles getCart on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-14",
+      "name": "TC-03-14 Ordering Service refuses getCart without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-15",
+      "name": "TC-03-15 Ordering Service handles createCartItem on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-16",
+      "name": "TC-03-16 Ordering Service refuses createCartItem without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-17",
+      "name": "TC-03-17 Ordering Service handles updateCartItem on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-18",
+      "name": "TC-03-18 Ordering Service refuses updateCartItem without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-19",
+      "name": "TC-03-19 Ordering Service handles deleteCartItem on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-20",
+      "name": "TC-03-20 Ordering Service refuses deleteCartItem without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-21",
+      "name": "TC-03-21 Ordering Service handles createOrder on dev: stock is reserved, the hosted payment starts and the order exists ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-22",
+      "name": "TC-03-22 Ordering Service refuses createOrder without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-23",
+      "name": "TC-03-23 Ordering Service handles listOrders on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-24",
+      "name": "TC-03-24 Ordering Service refuses listOrders without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-25",
+      "name": "TC-03-25 Ordering Service handles getOrder on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-78",
+      "name": "TC-03-78 Adding more than the stock tells the customer the maximum available",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-79",
+      "name": "TC-03-79 Cart groups lines by seller with a total",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-83",
+      "name": "TC-03-83 createOrder starts the payment and the order does not exist yet",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-87",
+      "name": "TC-03-87 A failed or timed-out payment releases the reservations and keeps the cart",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-91",
+      "name": "TC-03-91 A customer cannot read the order of another customer",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-113",
+      "name": "TC-03-113 Event Bus delivers a published event to every subscriber",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-27",
+      "name": "TC-04-27 Ordering Service handles listSellerOrders on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-28",
+      "name": "TC-04-28 Ordering Service refuses listSellerOrders without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-29",
+      "name": "TC-04-29 Ordering Service handles getSellerOrder on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-30",
+      "name": "TC-04-30 Ordering Service refuses getSellerOrder without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-31",
+      "name": "TC-04-31 Ordering Service handles createShipment on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-32",
+      "name": "TC-04-32 Ordering Service refuses createShipment without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-103",
+      "name": "TC-04-103 A seller cannot read the seller order of another seller",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-105",
+      "name": "TC-04-105 Shipping is refused without a tracking reference",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-106",
+      "name": "TC-04-106 Shipping is refused for a seller order that is not paid",
+      "status": "passed"
+    }
+  ],
+  "target": "http://localhost:8110",
+  "evidence": "real-run"
+}

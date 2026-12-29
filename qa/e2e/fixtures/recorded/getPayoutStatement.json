@@ -1,0 +1,46 @@
+{
+  "operationId": "getPayoutStatement",
+  "method": "GET",
+  "path": "/v1/payout-statements/2026-10",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57746",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "statement_id": "2026-10",
+      "seller_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+      "period_start": "2026-10-01",
+      "period_end": "2026-10-31",
+      "entries": [
+        {
+          "order_id": "69a85312-98e6-4e8a-a01a-be583c4525af",
+          "order_number": "ORD-05535503",
+          "order_value_minor": 10000,
+          "commission_minor": 1200,
+          "amount_due_minor": 8800,
+          "payout_date": "2026-10-29"
+        }
+      ],
+      "total_due_minor": 8800,
+      "currency": "EUR",
+      "issued_at": "2026-11-01T00:00:00.000Z"
+    }
+  },
+  "recorded_from": "settlement-service",
+  "environment": "local-stand-in"
+}

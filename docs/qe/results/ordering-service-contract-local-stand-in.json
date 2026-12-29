@@ -1,0 +1,446 @@
+{
+  "service": "ordering-service",
+  "level": "contract",
+  "environment": "local-stand-in",
+  "command": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:49:23",
+  "finished": "2026-10-15T13:49:27",
+  "tool": "recording-proxy",
+  "passed": 33,
+  "failed": 0,
+  "skipped": 1,
+  "cases": [
+    {
+      "id": "TC-01-45",
+      "name": "TC-01-45 Ordering Service works with its real dependencies on dev: a cart becomes an order once the payment is confirmed",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-16",
+      "name": "TC-02-16 Ordering Service handles getOrder on dev for the operator",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-17",
+      "name": "TC-02-17 TC-03-26 Ordering Service refuses getOrder without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-26",
+      "name": "TC-02-17 TC-03-26 Ordering Service refuses getOrder without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-79",
+      "name": "TC-02-79 API Entry routes a call with a valid token to the owning service",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-11",
+      "name": "TC-03-11 Ordering Service handles createCart on dev: the cart of the customer is opened or returned",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-12",
+      "name": "TC-03-12 Ordering Service refuses createCart without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-13",
+      "name": "TC-03-13 Ordering Service handles getCart on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-14",
+      "name": "TC-03-14 Ordering Service refuses getCart without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-15",
+      "name": "TC-03-15 Ordering Service handles createCartItem on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-16",
+      "name": "TC-03-16 Ordering Service refuses createCartItem without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-17",
+      "name": "TC-03-17 Ordering Service handles updateCartItem on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-18",
+      "name": "TC-03-18 Ordering Service refuses updateCartItem without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-19",
+      "name": "TC-03-19 Ordering Service handles deleteCartItem on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-20",
+      "name": "TC-03-20 Ordering Service refuses deleteCartItem without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-21",
+      "name": "TC-03-21 Ordering Service handles createOrder on dev: stock is reserved, the hosted payment starts and the order exists ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-22",
+      "name": "TC-03-22 Ordering Service refuses createOrder without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-23",
+      "name": "TC-03-23 Ordering Service handles listOrders on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-24",
+      "name": "TC-03-24 Ordering Service refuses listOrders without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-25",
+      "name": "TC-03-25 Ordering Service handles getOrder on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-78",
+      "name": "TC-03-78 Adding more than the stock tells the customer the maximum available",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-79",
+      "name": "TC-03-79 Cart groups lines by seller with a total",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-83",
+      "name": "TC-03-83 createOrder starts the payment and the order does not exist yet",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-87",
+      "name": "TC-03-87 A failed or timed-out payment releases the reservations and keeps the cart",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-91",
+      "name": "TC-03-91 A customer cannot read the order of another customer",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-113",
+      "name": "TC-03-113 Event Bus delivers a published event to every subscriber",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-27",
+      "name": "TC-04-27 Ordering Service handles listSellerOrders on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-28",
+      "name": "TC-04-28 Ordering Service refuses listSellerOrders without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-29",
+      "name": "TC-04-29 Ordering Service handles getSellerOrder on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-30",
+      "name": "TC-04-30 Ordering Service refuses getSellerOrder without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-31",
+      "name": "TC-04-31 Ordering Service handles createShipment on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-32",
+      "name": "TC-04-32 Ordering Service refuses createShipment without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-103",
+      "name": "TC-04-103 A seller cannot read the seller order of another seller",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-105",
+      "name": "TC-04-105 Shipping is refused without a tracking reference",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-106",
+      "name": "TC-04-106 Shipping is refused for a seller order that is not paid",
+      "status": "passed"
+    }
+  ],
+  "target": "local stand-in",
+  "evidence": "real-run",
+  "exchanges": 227,
+  "operations": {
+    "createCart": {
+      "method": "POST",
+      "path": "/v1/carts",
+      "exchanges": 33,
+      "statuses": [
+        201,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-04"
+      ]
+    },
+    "getCart": {
+      "method": "GET",
+      "path": "/v1/carts/{cart_id}",
+      "exchanges": 13,
+      "statuses": [
+        200,
+        403,
+        404,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-04",
+        "SCR-06"
+      ]
+    },
+    "createCartItem": {
+      "method": "POST",
+      "path": "/v1/carts/{cart_id}/items",
+      "exchanges": 28,
+      "statuses": [
+        201,
+        403,
+        401,
+        409
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-03",
+        "SCR-04"
+      ]
+    },
+    "updateCartItem": {
+      "method": "PATCH",
+      "path": "/v1/carts/{cart_id}/items/{item_id}",
+      "exchanges": 3,
+      "statuses": [
+        200,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-04"
+      ]
+    },
+    "deleteCartItem": {
+      "method": "DELETE",
+      "path": "/v1/carts/{cart_id}/items/{item_id}",
+      "exchanges": 11,
+      "statuses": [
+        204,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-04"
+      ]
+    },
+    "createOrder": {
+      "method": "POST",
+      "path": "/v1/orders",
+      "exchanges": 20,
+      "statuses": [
+        202,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-06"
+      ]
+    },
+    "listOrders": {
+      "method": "GET",
+      "path": "/v1/orders",
+      "exchanges": 19,
+      "statuses": [
+        200,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-07"
+      ]
+    },
+    "getOrder": {
+      "method": "GET",
+      "path": "/v1/orders/{order_id}",
+      "exchanges": 7,
+      "statuses": [
+        200,
+        403,
+        401,
+        404
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-06",
+        "SCR-07",
+        "SCR-19"
+      ]
+    },
+    "listSellerOrders": {
+      "method": "GET",
+      "path": "/v1/seller-orders",
+      "exchanges": 14,
+      "statuses": [
+        200,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-13"
+      ]
+    },
+    "getSellerOrder": {
+      "method": "GET",
+      "path": "/v1/seller-orders/{seller_order_id}",
+      "exchanges": 4,
+      "statuses": [
+        200,
+        403,
+        401,
+        404
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-13"
+      ]
+    },
+    "createShipment": {
+      "method": "POST",
+      "path": "/v1/seller-orders/{seller_order_id}/shipments",
+      "exchanges": 6,
+      "statuses": [
+        201,
+        403,
+        401,
+        400,
+        409
+      ],
+      "violations": [
+        "createShipment POST /v1/seller-orders/1ddc08b9-c6d1-4334-8b22-bdffab0a6eec/shipments -> 400: request $.tracking_reference: shorter than minLength 1"
+      ],
+      "screens": [
+        "SCR-13"
+      ]
+    }
+  },
+  "violations": [
+    "PUT /__seed/listings_fake/9e4340d6-f8ae-406c-a1a2-ed6a0762cebe -> 204: PUT /__seed/listings_fake/9e4340d6-f8ae-406c-a1a2-ed6a0762cebe matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/9e4340d6-f8ae-406c-a1a2-ed6a0762cebe -> 204: PUT /__seed/stock_fake/9e4340d6-f8ae-406c-a1a2-ed6a0762cebe matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/463e25f6-b223-4418-b2cf-3cd910e95cd1 -> 204: PUT /__seed/listings_fake/463e25f6-b223-4418-b2cf-3cd910e95cd1 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/463e25f6-b223-4418-b2cf-3cd910e95cd1 -> 204: PUT /__seed/stock_fake/463e25f6-b223-4418-b2cf-3cd910e95cd1 matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/8be03b16-d588-4b71-b83a-77235f56f60d -> 204: PUT /__seed/listings_fake/8be03b16-d588-4b71-b83a-77235f56f60d matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/8be03b16-d588-4b71-b83a-77235f56f60d -> 204: PUT /__seed/stock_fake/8be03b16-d588-4b71-b83a-77235f56f60d matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/c4ccd0b0-ded0-4826-8bec-a9b906ffcae5 -> 204: PUT /__seed/listings_fake/c4ccd0b0-ded0-4826-8bec-a9b906ffcae5 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/c4ccd0b0-ded0-4826-8bec-a9b906ffcae5 -> 204: PUT /__seed/stock_fake/c4ccd0b0-ded0-4826-8bec-a9b906ffcae5 matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/fb83751b-4375-42a1-a171-e0244ceb9752 -> 204: PUT /__seed/listings_fake/fb83751b-4375-42a1-a171-e0244ceb9752 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/fb83751b-4375-42a1-a171-e0244ceb9752 -> 204: PUT /__seed/stock_fake/fb83751b-4375-42a1-a171-e0244ceb9752 matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/60238b4f-7231-45ab-87d7-b47868a1899a -> 204: PUT /__seed/listings_fake/60238b4f-7231-45ab-87d7-b47868a1899a matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/60238b4f-7231-45ab-87d7-b47868a1899a -> 204: PUT /__seed/stock_fake/60238b4f-7231-45ab-87d7-b47868a1899a matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/6f05256b-4e38-410d-87f5-0761487e6d8f -> 204: PUT /__seed/listings_fake/6f05256b-4e38-410d-87f5-0761487e6d8f matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/6f05256b-4e38-410d-87f5-0761487e6d8f -> 204: PUT /__seed/stock_fake/6f05256b-4e38-410d-87f5-0761487e6d8f matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/99f4eafd-a19d-4b67-84a2-ac7bfb770eaf -> 204: PUT /__seed/listings_fake/99f4eafd-a19d-4b67-84a2-ac7bfb770eaf matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/99f4eafd-a19d-4b67-84a2-ac7bfb770eaf -> 204: PUT /__seed/stock_fake/99f4eafd-a19d-4b67-84a2-ac7bfb770eaf matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/614e55ef-dea5-4ddf-876c-0c3731c538c2 -> 204: PUT /__seed/listings_fake/614e55ef-dea5-4ddf-876c-0c3731c538c2 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/614e55ef-dea5-4ddf-876c-0c3731c538c2 -> 204: PUT /__seed/stock_fake/614e55ef-dea5-4ddf-876c-0c3731c538c2 matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/7ef22fd1-25eb-4470-b1d1-71567c53f98f -> 204: PUT /__seed/listings_fake/7ef22fd1-25eb-4470-b1d1-71567c53f98f matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/7ef22fd1-25eb-4470-b1d1-71567c53f98f -> 204: PUT /__seed/stock_fake/7ef22fd1-25eb-4470-b1d1-71567c53f98f matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/77b630df-5896-48be-8f51-8912d82d0656 -> 204: PUT /__seed/listings_fake/77b630df-5896-48be-8f51-8912d82d0656 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/77b630df-5896-48be-8f51-8912d82d0656 -> 204: PUT /__seed/stock_fake/77b630df-5896-48be-8f51-8912d82d0656 matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/ad205cfa-6913-48f0-9116-9cc02ad07d96 -> 204: PUT /__seed/listings_fake/ad205cfa-6913-48f0-9116-9cc02ad07d96 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/ad205cfa-6913-48f0-9116-9cc02ad07d96 -> 204: PUT /__seed/stock_fake/ad205cfa-6913-48f0-9116-9cc02ad07d96 matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/37cd83b5-d62f-49e1-a817-676805ad78c5 -> 204: PUT /__seed/listings_fake/37cd83b5-d62f-49e1-a817-676805ad78c5 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/37cd83b5-d62f-49e1-a817-676805ad78c5 -> 204: PUT /__seed/stock_fake/37cd83b5-d62f-49e1-a817-676805ad78c5 matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/225c891f-63e2-42b6-b46e-fb668187884a -> 204: PUT /__seed/listings_fake/225c891f-63e2-42b6-b46e-fb668187884a matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/225c891f-63e2-42b6-b46e-fb668187884a -> 204: PUT /__seed/stock_fake/225c891f-63e2-42b6-b46e-fb668187884a matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/d759b0e0-0ffe-4e5d-a6aa-8dab236531df -> 204: PUT /__seed/listings_fake/d759b0e0-0ffe-4e5d-a6aa-8dab236531df matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/d759b0e0-0ffe-4e5d-a6aa-8dab236531df -> 204: PUT /__seed/stock_fake/d759b0e0-0ffe-4e5d-a6aa-8dab236531df matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/89cd5dc9-6be4-4b7b-96d9-e6d02fec94f7 -> 204: PUT /__seed/listings_fake/89cd5dc9-6be4-4b7b-96d9-e6d02fec94f7 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/89cd5dc9-6be4-4b7b-96d9-e6d02fec94f7 -> 204: PUT /__seed/stock_fake/89cd5dc9-6be4-4b7b-96d9-e6d02fec94f7 matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/206572aa-4008-4a6e-8412-1b8e9bdf6267 -> 204: PUT /__seed/listings_fake/206572aa-4008-4a6e-8412-1b8e9bdf6267 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/206572aa-4008-4a6e-8412-1b8e9bdf6267 -> 204: PUT /__seed/stock_fake/206572aa-4008-4a6e-8412-1b8e9bdf6267 matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/a0f15610-b8af-4655-b7ae-ae3db7c1a781 -> 204: PUT /__seed/listings_fake/a0f15610-b8af-4655-b7ae-ae3db7c1a781 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/a0f15610-b8af-4655-b7ae-ae3db7c1a781 -> 204: PUT /__seed/stock_fake/a0f15610-b8af-4655-b7ae-ae3db7c1a781 matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/eb1aaf33-091b-4768-823d-2cf4fabe1837 -> 204: PUT /__seed/listings_fake/eb1aaf33-091b-4768-823d-2cf4fabe1837 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/eb1aaf33-091b-4768-823d-2cf4fabe1837 -> 204: PUT /__seed/stock_fake/eb1aaf33-091b-4768-823d-2cf4fabe1837 matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/8ef718a0-e480-4d12-bee3-8aefdc2e4264 -> 204: PUT /__seed/listings_fake/8ef718a0-e480-4d12-bee3-8aefdc2e4264 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/8ef718a0-e480-4d12-bee3-8aefdc2e4264 -> 204: PUT /__seed/stock_fake/8ef718a0-e480-4d12-bee3-8aefdc2e4264 matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/9c23b5f4-ad51-40b0-a211-d79b9b6a48c2 -> 204: PUT /__seed/listings_fake/9c23b5f4-ad51-40b0-a211-d79b9b6a48c2 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/9c23b5f4-ad51-40b0-a211-d79b9b6a48c2 -> 204: PUT /__seed/stock_fake/9c23b5f4-ad51-40b0-a211-d79b9b6a48c2 matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/0845fdc2-714a-427a-b46d-2f79956e1095 -> 204: PUT /__seed/listings_fake/0845fdc2-714a-427a-b46d-2f79956e1095 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/0845fdc2-714a-427a-b46d-2f79956e1095 -> 204: PUT /__seed/stock_fake/0845fdc2-714a-427a-b46d-2f79956e1095 matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/232d486c-c032-4628-ac01-4b7a30457302 -> 204: PUT /__seed/listings_fake/232d486c-c032-4628-ac01-4b7a30457302 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/232d486c-c032-4628-ac01-4b7a30457302 -> 204: PUT /__seed/stock_fake/232d486c-c032-4628-ac01-4b7a30457302 matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/19dafa52-8ed0-4751-8770-f9310d569aee -> 204: PUT /__seed/listings_fake/19dafa52-8ed0-4751-8770-f9310d569aee matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/19dafa52-8ed0-4751-8770-f9310d569aee -> 204: PUT /__seed/stock_fake/19dafa52-8ed0-4751-8770-f9310d569aee matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/4603024e-5142-4e4c-9665-131e4235a990 -> 204: PUT /__seed/listings_fake/4603024e-5142-4e4c-9665-131e4235a990 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/4603024e-5142-4e4c-9665-131e4235a990 -> 204: PUT /__seed/stock_fake/4603024e-5142-4e4c-9665-131e4235a990 matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "PUT /__seed/listings_fake/70bdfd23-a6b2-4e62-8f1c-12ca1dfd3217 -> 204: PUT /__seed/listings_fake/70bdfd23-a6b2-4e62-8f1c-12ca1dfd3217 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/70bdfd23-a6b2-4e62-8f1c-12ca1dfd3217 -> 204: PUT /__seed/stock_fake/70bdfd23-a6b2-4e62-8f1c-12ca1dfd3217 matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "createShipment POST /v1/seller-orders/1ddc08b9-c6d1-4334-8b22-bdffab0a6eec/shipments -> 400: request $.tracking_reference: shorter than minLength 1",
+    "PUT /__seed/listings_fake/36f2cf5d-6e70-4dde-9c4c-fe00b3e38e13 -> 204: PUT /__seed/listings_fake/36f2cf5d-6e70-4dde-9c4c-fe00b3e38e13 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stock_fake/36f2cf5d-6e70-4dde-9c4c-fe00b3e38e13 -> 204: PUT /__seed/stock_fake/36f2cf5d-6e70-4dde-9c4c-fe00b3e38e13 matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents"
+  ],
+  "fixtures": [
+    "qa/e2e/fixtures/recorded/createCart.json",
+    "qa/e2e/fixtures/recorded/createCartItem.json",
+    "qa/e2e/fixtures/recorded/createOrder.json",
+    "qa/e2e/fixtures/recorded/listOrders.json",
+    "qa/e2e/fixtures/recorded/getOrder.json",
+    "qa/e2e/fixtures/recorded/listSellerOrders.json",
+    "qa/e2e/fixtures/recorded/getCart.json",
+    "qa/e2e/fixtures/recorded/deleteCartItem.json",
+    "qa/e2e/fixtures/recorded/updateCartItem.json",
+    "qa/e2e/fixtures/recorded/getSellerOrder.json",
+    "qa/e2e/fixtures/recorded/createShipment.json"
+  ]
+}

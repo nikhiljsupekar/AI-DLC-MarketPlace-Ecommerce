@@ -1,0 +1,12 @@
+region                  = "us-central1"
+environment             = "test"
+owner                   = "developer"
+min_instances           = 0
+max_instances           = 2
+concurrency             = 80
+timeout_seconds         = 10
+memory_mb               = 512
+log_retention_days      = 14
+alarm_error_threshold   = 20
+search_result_page_size = 24
+name_prefix             = "mkt"

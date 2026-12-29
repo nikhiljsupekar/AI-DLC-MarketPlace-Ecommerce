@@ -1,0 +1,11 @@
+{
+  "name": "marketplace-kernel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared kernel (request pipeline, validation, pagination, document store adapters, events). Canonical source; node sync.mjs copies src/kernel and tests/unit/kernel into every backend service.",
+  "scripts": {
+    "test": "node --test \"tests/unit/**/*.test.mjs\"",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 \"tests/unit/**/*.test.mjs\""
+  }
+}

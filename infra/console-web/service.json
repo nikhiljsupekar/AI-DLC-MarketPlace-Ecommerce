@@ -1,0 +1,14 @@
+{
+  "name": "infra-console-web",
+  "kind": "infrastructure",
+  "service": "console-web",
+  "environments": [
+    "dev",
+    "test",
+    "perf",
+    "stage",
+    "prod"
+  ],
+  "cloud": "GCP",
+  "tool": "Terraform"
+}

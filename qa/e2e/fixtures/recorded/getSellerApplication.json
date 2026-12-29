@@ -1,0 +1,36 @@
+{
+  "operationId": "getSellerApplication",
+  "method": "GET",
+  "path": "/v1/seller-applications/9cb6172c-b543-40ba-988b-55e43fa57016",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:62333",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "application_id": "9cb6172c-b543-40ba-988b-55e43fa57016",
+      "account_id": "2c96fd1e-1559-438a-bbd8-9110520c82dd",
+      "seller_name": "Shop s-mv99p2dd-4kl4ui",
+      "contact_email": "5d9dcd63-2f36-4b92-8669-78a343b21d28@example.test",
+      "status": "pending",
+      "expected_decision_days": 3,
+      "submitted_at": "2026-10-15T08:19:04.150Z"
+    }
+  },
+  "recorded_from": "account-and-seller-service",
+  "environment": "local-stand-in"
+}

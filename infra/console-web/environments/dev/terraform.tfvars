@@ -1,0 +1,11 @@
+region             = "us-central1"
+environment        = "dev"
+owner              = "developer"
+min_instances      = 0
+max_instances      = 1
+concurrency        = 80
+memory_mb          = 256
+cache_ttl_seconds  = 0
+log_retention_days = 7
+name_prefix        = "mkt"
+use_load_balancer  = false

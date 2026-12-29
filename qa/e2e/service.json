@@ -1,0 +1,49 @@
+{
+  "name": "e2e",
+  "kind": "test suite",
+  "suite": "end-to-end",
+  "framework": "playwright",
+  "language": "nodejs",
+  "folder": "qa/e2e",
+  "entry": "tests",
+  "environment_variables": [
+    "TARGET_ENV",
+    "BASE_URL",
+    "CONSOLE_URL",
+    "API_BASE_URL",
+    "E2E_TOKEN_CUSTOMER",
+    "E2E_TOKEN_CUSTOMER_B",
+    "E2E_TOKEN_CUSTOMER_POOL",
+    "E2E_TOKEN_SELLER",
+    "E2E_TOKEN_SELLER_B",
+    "E2E_TOKEN_OPERATOR",
+    "E2E_TOKEN_AGENT",
+    "E2E_TOKEN_APPLICANT",
+    "E2E_TOKEN_APPLICANT_B",
+    "E2E_TOKEN_APPLICANT_C",
+    "E2E_TOKEN_APPLICANT_D",
+    "E2E_TOKEN_EXPIRED",
+    "E2E_CONFIRMATION_CODE",
+    "E2E_NEW_PASSWORD",
+    "PAYMENT_SIGNING_SECRET",
+    "RESTORE_DRILL_REPORT",
+    "ALARM_DRILL_REPORT",
+    "SETTLE_TIMEOUT_MS",
+    "TEST_TIMEOUT_MS",
+    "E2E_LOAD_SAMPLES",
+    "E2E_SEARCH_SAMPLES"
+  ],
+  "commands": {
+    "install": "npm ci && npx playwright install --with-deps chromium",
+    "journey": "npx playwright test --project=journey",
+    "replay": "npx playwright test --project=replay"
+  },
+  "reporter": {
+    "journey": "playwright-json:test-results/results.json",
+    "replay": "playwright-json:test-results/results.json"
+  },
+  "environments": [
+    "test",
+    "stage"
+  ]
+}

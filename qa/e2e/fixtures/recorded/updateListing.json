@@ -1,0 +1,51 @@
+{
+  "operationId": "updateListing",
+  "method": "PATCH",
+  "path": "/v1/listings/a9e2a4a2-783a-4610-b077-4dabbcc5d8de",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57425",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "content-type": "application/json",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate",
+      "content-length": "63"
+    },
+    "body": {
+      "listing_version": 1,
+      "price_minor": 1750,
+      "title": "Changed lamp"
+    }
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "listing_id": "a9e2a4a2-783a-4610-b077-4dabbcc5d8de",
+      "seller_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+      "status": "draft",
+      "version": 2,
+      "missing_fields": [
+        "category_id",
+        "photos"
+      ],
+      "photos": [],
+      "created_at": "2026-10-15T08:19:10.538Z",
+      "updated_at": "2026-10-15T08:19:10.570Z",
+      "title": "Changed lamp",
+      "description": "A synthetic lamp for the integration test",
+      "price_minor": 1750,
+      "currency": "EUR",
+      "stock_quantity": 3
+    }
+  },
+  "recorded_from": "catalogue-service",
+  "environment": "local-stand-in"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "infra-discovery-service",
+  "kind": "infrastructure",
+  "service": "discovery-service",
+  "environments": [
+    "dev",
+    "test",
+    "perf",
+    "stage",
+    "prod"
+  ],
+  "cloud": "GCP",
+  "tool": "Terraform"
+}

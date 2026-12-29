@@ -1,0 +1,82 @@
+{
+  "service": "discovery-service",
+  "level": "integration",
+  "environment": "local-stand-in",
+  "command": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:41:43",
+  "finished": "2026-10-15T13:41:44",
+  "tool": "tap",
+  "passed": 10,
+  "failed": 0,
+  "skipped": 3,
+  "cases": [
+    {
+      "id": "TC-02-73",
+      "name": "TC-02-73 A removed listing leaves browse and search and the seller is told",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-03-08",
+      "name": "TC-03-08 Discovery Service handles listProducts on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-09",
+      "name": "TC-03-09 Discovery Service handles getProduct on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-69",
+      "name": "TC-03-69 Discovery Service returns pages of 24 products with the total",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-71",
+      "name": "TC-03-71 Search with no match returns an empty result so the screen can show suggestions",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-74",
+      "name": "TC-03-74 Price filter includes both bounds",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-75",
+      "name": "TC-03-75 Sorting is applied across all pages on the server",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-76",
+      "name": "TC-03-76 A removed or unpublished product gives not found",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-97",
+      "name": "TC-03-97 Scope guard: the wishlist is not offered in release 1",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-101",
+      "name": "TC-03-101 API Entry applies the rate limit with a retry hint",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-124",
+      "name": "TC-03-124 Marketplace Store keeps documents separated by owner",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-03-125",
+      "name": "TC-03-125 Marketplace Store rolls back a change when a write fails: neither document changes",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-153",
+      "name": "TC-04-153 Discovery Service works with its real dependencies on dev: a listing event becomes a product that browse, sear",
+      "status": "passed"
+    }
+  ],
+  "target": "http://localhost:8110",
+  "evidence": "real-run"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "infra-payment-service",
+  "kind": "infrastructure",
+  "service": "payment-service",
+  "environments": [
+    "dev",
+    "test",
+    "perf",
+    "stage",
+    "prod"
+  ],
+  "cloud": "GCP",
+  "tool": "Terraform"
+}

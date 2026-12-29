@@ -1,0 +1,49 @@
+{
+  "operationId": "listDisputes",
+  "method": "GET",
+  "path": "/v1/disputes",
+  "query": "status=open&page_size=100",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:58872",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "dispute_id": "a9193dde-f451-40da-af57-19bd39efe03b",
+          "order_id": "58c143d5-c92b-40ae-8534-d04b7f76767c",
+          "customer_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+          "seller_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+          "status": "open",
+          "history": [
+            {
+              "at": "2026-10-15T08:20:23.817Z",
+              "event": "customer asked to return the order: The item does not fit"
+            },
+            {
+              "at": "2026-10-15T08:20:23.829Z",
+              "event": "seller declined the request: The item was as described"
+            }
+          ],
+          "opened_at": "2026-10-15T08:20:23.829Z"
+        }
+      ]
+    }
+  },
+  "recorded_from": "returns-and-disputes-service",
+  "environment": "local-stand-in"
+}

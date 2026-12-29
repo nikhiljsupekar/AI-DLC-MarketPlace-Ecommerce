@@ -1,0 +1,1253 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Account and Seller Service",
+    "version": "1.0.0",
+    "description": "Registers accounts, verifies email addresses, records seller applications and the operator's decisions. Sign-in and token issue are consumed from the managed identity service."
+  },
+  "servers": [
+    {
+      "url": "https://api.example.com",
+      "description": "Placeholder; replace with the deployed base URL"
+    }
+  ],
+  "x-hosted-by": {
+    "container": "Account and Seller Service",
+    "cloudService": "Cloud Run functions"
+  },
+  "tags": [
+    {
+      "name": "accounts"
+    },
+    {
+      "name": "seller-applications"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/accounts": {
+      "post": {
+        "operationId": "createAccount",
+        "summary": "Register an account with email and password and send the verification email",
+        "description": "Register an account with email and password and send the verification email. Serves US-P2-07, US-P1-01.",
+        "tags": [
+          "accounts"
+        ],
+        "x-story": [
+          "US-P2-07",
+          "US-P1-01"
+        ],
+        "x-persona": [
+          "P2",
+          "P1"
+        ],
+        "x-screens": [
+          "SCR-05"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Client-chosen key that makes a retried request safe",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAccountRequest"
+              },
+              "example": {
+                "email": "buyer@example.com",
+                "password": "test-only-password-1",
+                "display_name": "Test Buyer"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The resource was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                },
+                "example": {
+                  "account_id": "00000001-1a2b-4c3d-8e4f-0123456789ab",
+                  "email": "buyer@example.com",
+                  "display_name": "Test Buyer",
+                  "roles": [
+                    "customer"
+                  ],
+                  "email_verified": false,
+                  "created_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "URL of the created resource",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "409": {
+            "description": "An account with this email address already exists",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "An account with this email address already exists",
+                  "status": 409
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-public-reason": "Registration happens before the person has a token"
+      }
+    },
+    "/v1/accounts/{account_id}/email-verifications": {
+      "post": {
+        "operationId": "confirmEmailVerification",
+        "summary": "Confirm the email address with the code sent to it so the first sign-in is allowed",
+        "description": "Confirm the email address with the code sent to it so the first sign-in is allowed. Serves US-P2-07.",
+        "tags": [
+          "accounts"
+        ],
+        "x-story": [
+          "US-P2-07"
+        ],
+        "x-persona": [
+          "P2"
+        ],
+        "x-screens": [
+          "SCR-05"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "The Account identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Client-chosen key that makes a retried request safe",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmEmailVerificationRequest"
+              },
+              "example": {
+                "code": "123456"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The resource was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                },
+                "example": {
+                  "account_id": "00000001-1a2b-4c3d-8e4f-0123456789ab",
+                  "email": "buyer@example.com",
+                  "display_name": "Test Buyer",
+                  "roles": [
+                    "customer"
+                  ],
+                  "email_verified": false,
+                  "created_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "URL of the created resource",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-public-reason": "The emailed code proves the address before the first sign-in"
+      }
+    },
+    "/v1/accounts/{account_id}": {
+      "get": {
+        "operationId": "getAccount",
+        "summary": "Read the signed-in person's account and roles",
+        "description": "Read the signed-in person's account and roles. Serves US-P2-07, US-P1-01.",
+        "tags": [
+          "accounts"
+        ],
+        "x-story": [
+          "US-P2-07",
+          "US-P1-01"
+        ],
+        "x-persona": [
+          "P2",
+          "P1"
+        ],
+        "x-screens": [
+          "SCR-05"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "The Account identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                },
+                "example": {
+                  "account_id": "00000001-1a2b-4c3d-8e4f-0123456789ab",
+                  "email": "buyer@example.com",
+                  "display_name": "Test Buyer",
+                  "roles": [
+                    "customer"
+                  ],
+                  "email_verified": false,
+                  "created_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteAccount",
+        "summary": "Delete the personal data of an account within 30 days of a verified request (NFR-12)",
+        "description": "Delete the personal data of an account within 30 days of a verified request (NFR-12). Serves US-P2-07.",
+        "tags": [
+          "accounts"
+        ],
+        "x-story": [
+          "US-P2-07"
+        ],
+        "x-persona": [
+          "P2"
+        ],
+        "x-screens": [],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "The Account identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Deletion accepted; completed within 30 days of the verified request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletionScheduled"
+                },
+                "example": {
+                  "status": "scheduled",
+                  "completion_due": "2026-11-13T09:30:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/seller-applications": {
+      "post": {
+        "operationId": "createSellerApplication",
+        "summary": "Submit a seller application with name, contact, payout details and acceptance of the terms",
+        "description": "Submit a seller application with name, contact, payout details and acceptance of the terms. Serves US-P1-01.",
+        "tags": [
+          "seller-applications"
+        ],
+        "x-story": [
+          "US-P1-01"
+        ],
+        "x-persona": [
+          "P1"
+        ],
+        "x-screens": [
+          "SCR-10"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Client-chosen key that makes a retried request safe",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSellerApplicationRequest"
+              },
+              "example": {
+                "seller_name": "Test Pottery Studio",
+                "contact_email": "seller@example.com",
+                "contact_phone": "+1 555 0100",
+                "payout_account_holder": "Test Pottery Studio",
+                "payout_reference": "TESTPAYOUT0001",
+                "accepted_seller_terms": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The resource was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApplication"
+                },
+                "example": {
+                  "application_id": "00000002-1a2b-4c3d-8e4f-0123456789ab",
+                  "account_id": "00000001-1a2b-4c3d-8e4f-0123456789ab",
+                  "seller_name": "Test Pottery Studio",
+                  "contact_email": "seller@example.com",
+                  "status": "pending",
+                  "expected_decision_days": 3,
+                  "decision_reason": null,
+                  "decided_at": null,
+                  "submitted_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "URL of the created resource",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "description": "The account already has a pending or approved application",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "The account already has a pending or approved application",
+                  "status": 409
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listSellerApplications",
+        "summary": "List applications, pending first, for the operator",
+        "description": "List applications, pending first, for the operator. Serves US-P3-02.",
+        "tags": [
+          "seller-applications"
+        ],
+        "x-story": [
+          "US-P3-02"
+        ],
+        "x-persona": [
+          "P3"
+        ],
+        "x-screens": [
+          "SCR-17"
+        ],
+        "x-sequences": [
+          "seq-03-operator-commission-and-approval.md"
+        ],
+        "parameters": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of items to return",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "description": "Cursor returned by the previous page",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Only applications with this status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "approved",
+                "rejected"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApplicationList"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "application_id": "00000002-1a2b-4c3d-8e4f-0123456789ab",
+                      "account_id": "00000001-1a2b-4c3d-8e4f-0123456789ab",
+                      "seller_name": "Test Pottery Studio",
+                      "contact_email": "seller@example.com",
+                      "status": "pending",
+                      "expected_decision_days": 3,
+                      "decision_reason": null,
+                      "decided_at": null,
+                      "submitted_at": "2026-10-14T09:30:00Z"
+                    }
+                  ],
+                  "next_page_token": "eyJvZmZzZXQiOjF9"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/seller-applications/{application_id}": {
+      "get": {
+        "operationId": "getSellerApplication",
+        "summary": "Read one application with its status and the expected approval time",
+        "description": "Read one application with its status and the expected approval time. Serves US-P1-01, US-P3-02.",
+        "tags": [
+          "seller-applications"
+        ],
+        "x-story": [
+          "US-P1-01",
+          "US-P3-02"
+        ],
+        "x-persona": [
+          "P1",
+          "P3"
+        ],
+        "x-screens": [
+          "SCR-10",
+          "SCR-17"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "application_id",
+            "in": "path",
+            "required": true,
+            "description": "The SellerApplication identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApplication"
+                },
+                "example": {
+                  "application_id": "00000002-1a2b-4c3d-8e4f-0123456789ab",
+                  "account_id": "00000001-1a2b-4c3d-8e4f-0123456789ab",
+                  "seller_name": "Test Pottery Studio",
+                  "contact_email": "seller@example.com",
+                  "status": "pending",
+                  "expected_decision_days": 3,
+                  "decision_reason": null,
+                  "decided_at": null,
+                  "submitted_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/seller-applications/{application_id}/decisions": {
+      "post": {
+        "operationId": "createSellerApplicationDecision",
+        "summary": "Approve or reject an application with a reason of at least 10 characters",
+        "description": "Approve or reject an application with a reason of at least 10 characters. Serves US-P3-02. The reason must have at least 10 characters; the decision is written to the audit record kept for 12 months and is refused if the entry cannot be written.",
+        "tags": [
+          "seller-applications"
+        ],
+        "x-story": [
+          "US-P3-02"
+        ],
+        "x-persona": [
+          "P3"
+        ],
+        "x-screens": [
+          "SCR-17"
+        ],
+        "x-sequences": [
+          "seq-03-operator-commission-and-approval.md"
+        ],
+        "parameters": [
+          {
+            "name": "application_id",
+            "in": "path",
+            "required": true,
+            "description": "The SellerApplication identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Client-chosen key that makes a retried request safe",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSellerApplicationDecisionRequest"
+              },
+              "example": {
+                "decision": "approved",
+                "reason": "Identity and goods checked, terms accepted."
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The resource was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApplication"
+                },
+                "example": {
+                  "application_id": "00000002-1a2b-4c3d-8e4f-0123456789ab",
+                  "account_id": "00000001-1a2b-4c3d-8e4f-0123456789ab",
+                  "seller_name": "Test Pottery Studio",
+                  "contact_email": "seller@example.com",
+                  "status": "pending",
+                  "expected_decision_days": 3,
+                  "decision_reason": null,
+                  "decided_at": null,
+                  "submitted_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "URL of the created resource",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "The application was already decided",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "The application was already decided",
+                  "status": 409
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "required": [
+          "title",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri",
+            "description": "A URI reference that identifies the problem type"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem type"
+          },
+          "status": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599,
+            "description": "The HTTP status code"
+          },
+          "detail": {
+            "type": "string",
+            "description": "An explanation specific to this occurrence"
+          },
+          "instance": {
+            "type": "string",
+            "description": "A URI reference that identifies this occurrence"
+          },
+          "errors": {
+            "type": "array",
+            "description": "Field-level problems, for example the missing fields of a listing",
+            "items": {
+              "type": "object",
+              "description": "A field problem",
+              "required": [
+                "field",
+                "message"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Name of the field"
+                },
+                "message": {
+                  "type": "string",
+                  "description": "What is wrong"
+                }
+              }
+            }
+          }
+        }
+      },
+      "CreateAccountRequest": {
+        "type": "object",
+        "description": "Registration of an account; the password is never stored by the API and is never returned",
+        "required": [
+          "email",
+          "password",
+          "display_name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Email address that will be verified before the first sign-in",
+            "format": "email",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "description": "Password chosen by the person; held only as a salted hash by the identity service",
+            "minLength": 12,
+            "maxLength": 128,
+            "writeOnly": true
+          },
+          "display_name": {
+            "type": "string",
+            "description": "Name shown to other people",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        }
+      },
+      "Account": {
+        "type": "object",
+        "description": "The sign-in identity of one person and its roles",
+        "required": [
+          "account_id",
+          "email",
+          "display_name",
+          "roles",
+          "email_verified",
+          "created_at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "description": "Identifier of the account",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string",
+            "description": "Email address of the account",
+            "format": "email"
+          },
+          "display_name": {
+            "type": "string",
+            "description": "Name shown to other people"
+          },
+          "roles": {
+            "type": "array",
+            "description": "Roles the account holds; seller and operator functions are refused without the role",
+            "items": {
+              "type": "string",
+              "description": "A role",
+              "enum": [
+                "customer",
+                "seller",
+                "operator"
+              ]
+            },
+            "minItems": 1
+          },
+          "email_verified": {
+            "type": "boolean",
+            "description": "True once the emailed code was confirmed; sign-in is refused before"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When the account was created",
+            "format": "date-time"
+          }
+        }
+      },
+      "ConfirmEmailVerificationRequest": {
+        "type": "object",
+        "description": "The code sent to the email address",
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Six-digit code from the verification email",
+            "pattern": "^[0-9]{6}$"
+          }
+        }
+      },
+      "CreateSellerApplicationRequest": {
+        "type": "object",
+        "description": "An application to sell; payout details are encrypted with a key we control and never returned (SC-5)",
+        "required": [
+          "seller_name",
+          "contact_email",
+          "payout_account_holder",
+          "payout_reference",
+          "accepted_seller_terms"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "seller_name": {
+            "type": "string",
+            "description": "Trading name of the seller",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "contact_email": {
+            "type": "string",
+            "description": "Contact email address",
+            "format": "email"
+          },
+          "contact_phone": {
+            "type": "string",
+            "description": "Contact phone number",
+            "pattern": "^\\+?[0-9 ]{6,20}$"
+          },
+          "payout_account_holder": {
+            "type": "string",
+            "description": "Name on the payout account",
+            "minLength": 1,
+            "maxLength": 120,
+            "writeOnly": true
+          },
+          "payout_reference": {
+            "type": "string",
+            "description": "Payout account reference supplied by the seller; synthetic in tests",
+            "minLength": 6,
+            "maxLength": 40,
+            "writeOnly": true
+          },
+          "accepted_seller_terms": {
+            "type": "boolean",
+            "description": "Must be true: the seller accepts the seller terms",
+            "enum": [
+              true
+            ]
+          }
+        }
+      },
+      "SellerApplication": {
+        "type": "object",
+        "description": "A seller application and its status",
+        "required": [
+          "application_id",
+          "account_id",
+          "seller_name",
+          "contact_email",
+          "status",
+          "expected_decision_days",
+          "submitted_at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "application_id": {
+            "type": "string",
+            "description": "Identifier of the application",
+            "format": "uuid"
+          },
+          "account_id": {
+            "type": "string",
+            "description": "Account that applied",
+            "format": "uuid"
+          },
+          "seller_name": {
+            "type": "string",
+            "description": "Trading name of the seller"
+          },
+          "contact_email": {
+            "type": "string",
+            "description": "Contact email address",
+            "format": "email"
+          },
+          "status": {
+            "type": "string",
+            "description": "pending until the operator decides; only an approved seller may publish a listing",
+            "enum": [
+              "pending",
+              "approved",
+              "rejected"
+            ]
+          },
+          "expected_decision_days": {
+            "type": "integer",
+            "description": "Expected days until a decision (assumed default 3, open question Q-4 of the acceptance traceability)",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "decision_reason": {
+            "type": "string",
+            "description": "Reason the operator gave, absent while pending",
+            "nullable": true
+          },
+          "decided_at": {
+            "type": "string",
+            "description": "When the operator decided",
+            "format": "date-time",
+            "nullable": true
+          },
+          "submitted_at": {
+            "type": "string",
+            "description": "When the application was submitted",
+            "format": "date-time"
+          }
+        }
+      },
+      "SellerApplicationList": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SellerApplication"
+            }
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "Cursor for the next page; absent on the last page"
+          }
+        }
+      },
+      "CreateSellerApplicationDecisionRequest": {
+        "type": "object",
+        "description": "The operator's decision with its reason",
+        "required": [
+          "decision",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "type": "string",
+            "description": "approved grants the seller role; rejected keeps the account a customer",
+            "enum": [
+              "approved",
+              "rejected"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "description": "Reason for the decision, at least 10 characters, kept in the audit record for 12 months",
+            "minLength": 10,
+            "maxLength": 500
+          }
+        }
+      },
+      "DeletionScheduled": {
+        "type": "object",
+        "description": "Acknowledgement that the personal data of the account will be deleted",
+        "required": [
+          "status",
+          "completion_due"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Always scheduled; the deletion is completed within 30 days (NFR-12)",
+            "enum": [
+              "scheduled"
+            ]
+          },
+          "completion_due": {
+            "type": "string",
+            "description": "Latest time by which the deletion is completed",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "The request is invalid",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The request is invalid",
+              "status": 400
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Authentication is missing or invalid",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Authentication is missing or invalid",
+              "status": 401
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "The resource does not exist",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The resource does not exist",
+              "status": 404
+            }
+          }
+        }
+      },
+      "TooManyRequests": {
+        "description": "Too many requests; retry after the time in Retry-After",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Too many requests; retry after the time in Retry-After",
+              "status": 429
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "The caller's role or ownership does not allow this operation",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The caller's role or ownership does not allow this operation",
+              "status": 403
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "The request conflicts with the current state of the resource",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The request conflicts with the current state of the resource",
+              "status": 409,
+              "detail": "The resource is not in a state that allows this request"
+            }
+          }
+        }
+      },
+      "ServiceUnavailable": {
+        "description": "A dependency is unavailable; retry later",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "A dependency is unavailable; retry later",
+              "status": 503
+            }
+          }
+        }
+      }
+    }
+  }
+}

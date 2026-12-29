@@ -1,0 +1,45 @@
+{
+  "operationId": "createSellerApplicationDecision",
+  "method": "POST",
+  "path": "/v1/seller-applications/8ac2291a-a230-48a9-8706-70223250beae/decisions",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:62333",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "idempotency-key": "key-mv99p2mp-83ydzx",
+      "content-type": "application/json",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate",
+      "content-length": "65"
+    },
+    "body": {
+      "decision": "approved",
+      "reason": "Documents checked and complete"
+    }
+  },
+  "status": 201,
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "location": "/v1/seller-applications/8ac2291a-a230-48a9-8706-70223250beae"
+    },
+    "body": {
+      "application_id": "8ac2291a-a230-48a9-8706-70223250beae",
+      "account_id": "962d8fe5-afcf-40bc-8a6a-bac31a12e002",
+      "seller_name": "Shop s-mv99p2lt-g15k6j",
+      "contact_email": "46213cbd-c395-4f48-8de3-93f8f799beab@example.test",
+      "status": "approved",
+      "expected_decision_days": 3,
+      "submitted_at": "2026-10-15T08:19:04.463Z",
+      "decision_reason": "Documents checked and complete",
+      "decided_at": "2026-10-15T08:19:04.480Z"
+    }
+  },
+  "recorded_from": "account-and-seller-service",
+  "environment": "local-stand-in"
+}

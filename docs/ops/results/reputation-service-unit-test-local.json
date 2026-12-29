@@ -1,0 +1,42 @@
+{
+  "service": "reputation-service",
+  "stage": "unit-test",
+  "environment": "local",
+  "command": "node --test --test-reporter=tap \"tests/unit/**/*.test.mjs\" && node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-16T18:02:41",
+  "finished": "2026-10-16T18:02:41",
+  "passed": 27,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "id": "TC-03-96",
+      "name": "TC-03-96 Ratings of 1 and 5 are accepted and 0 and 6 are refused with a problem body",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-144",
+      "name": "TC-03-144 Reputation Service step 1: asks the Ordering Service whether the order is delivered and belongs to the caller,",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-145",
+      "name": "TC-03-145 Reputation Service step 2: refuses a second rating for the same order and keeps the first",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-146",
+      "name": "TC-03-146 Reputation Service step 3: stores the rating, updates the seller and product averages and publishes a rating-s",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-147",
+      "name": "TC-03-147 Reputation Service failure handling: when the average update fails the rating is kept and the average is recom",
+      "status": "passed"
+    }
+  ],
+  "target": "local",
+  "evidence": "real-run",
+  "output_tail": "\n\u2139   log.mjs             | 100.00 |   100.00 |  100.00 | \n\u2139   memory-store.mjs    | 100.00 |   100.00 |  100.00 | \n\u2139   outbox.mjs          | 100.00 |   100.00 |  100.00 | \n\u2139   page.mjs            | 100.00 |   100.00 |  100.00 | \n\u2139   runtime.mjs         | 100.00 |   100.00 |  100.00 | \n\u2139   util.mjs            | 100.00 |   100.00 |  100.00 | \n\u2139   validate.mjs        | 100.00 |   100.00 |  100.00 | \n\u2139  ports.mjs            | 100.00 |   100.00 |  100.00 | \n\u2139  routes.mjs           | 100.00 |   100.00 |  100.00 | \n\u2139  service.mjs          | 100.00 |   100.00 |  100.00 | \n\u2139 ----------------------------------------------------------------------\n\u2139 all files             | 100.00 |   100.00 |   97.92 | \n\u2139 ----------------------------------------------------------------------\n\u2139 end of coverage report\n\n"
+}

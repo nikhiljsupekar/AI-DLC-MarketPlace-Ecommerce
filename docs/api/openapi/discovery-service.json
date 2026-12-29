@@ -1,0 +1,612 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Discovery Service",
+    "version": "1.0.0",
+    "description": "Answers browse, search, filter, sort and product-page requests on the server for a catalogue of 50,000 listings."
+  },
+  "servers": [
+    {
+      "url": "https://api.example.com",
+      "description": "Placeholder; replace with the deployed base URL"
+    }
+  ],
+  "x-hosted-by": {
+    "container": "Discovery Service",
+    "cloudService": "Cloud Run"
+  },
+  "tags": [
+    {
+      "name": "products"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/products": {
+      "get": {
+        "operationId": "listProducts",
+        "summary": "Browse by category or search by keyword, filter by price, category and rating, sort, in pages, on the server",
+        "description": "Browse by category or search by keyword, filter by price, category and rating, sort, in pages, on the server. Serves US-P2-01, US-P2-02, US-P2-03. Search, sort and filter run on the server; the response carries one page and the total count.",
+        "tags": [
+          "products"
+        ],
+        "x-story": [
+          "US-P2-01",
+          "US-P2-02",
+          "US-P2-03"
+        ],
+        "x-persona": [
+          "P2"
+        ],
+        "x-screens": [
+          "SCR-01",
+          "SCR-02"
+        ],
+        "x-sequences": [
+          "seq-01-customer-browse-and-pay.md"
+        ],
+        "parameters": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of items to return",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 24
+            }
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "description": "Cursor returned by the previous page",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Keyword matched against title and description on the server",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "category_id",
+            "in": "query",
+            "required": false,
+            "description": "Only products of this category",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "min_price_minor",
+            "in": "query",
+            "required": false,
+            "description": "Lowest price in minor units",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "max_price_minor",
+            "in": "query",
+            "required": false,
+            "description": "Highest price in minor units",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "min_rating",
+            "in": "query",
+            "required": false,
+            "description": "Lowest average rating",
+            "schema": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "description": "Order of the results; relevance applies only with q",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "relevance",
+                "price_asc",
+                "price_desc",
+                "rating_desc",
+                "newest"
+              ],
+              "default": "relevance"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductList"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "product_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                      "title": "Blue ceramic mug",
+                      "description": "Hand-thrown 300 ml mug, dishwasher safe.",
+                      "category_id": "0000001e-1a2b-4c3d-8e4f-0123456789ab",
+                      "category_name": "Kitchenware",
+                      "price_minor": 1800,
+                      "currency": "USD",
+                      "available_quantity": 25,
+                      "seller": {
+                        "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                        "display_name": "Test Pottery Studio",
+                        "average_rating": 4.6,
+                        "rating_count": 38
+                      },
+                      "photos": [
+                        {
+                          "url": "https://images.example.com/listings/mug-front.jpg",
+                          "alt_text": "Blue ceramic mug seen from the front"
+                        }
+                      ],
+                      "average_rating": 4.5,
+                      "published_at": "2026-10-14T09:30:00Z"
+                    }
+                  ],
+                  "next_page_token": "eyJvZmZzZXQiOjF9",
+                  "total_count": 1
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-public-reason": "Browse and search are open to visitors (US-P2-01, US-P2-02)"
+      }
+    },
+    "/v1/products/{product_id}": {
+      "get": {
+        "operationId": "getProduct",
+        "summary": "Read a product page with photos, price, availability, seller name and rating",
+        "description": "Read a product page with photos, price, availability, seller name and rating. Serves US-P2-04, US-P2-05.",
+        "tags": [
+          "products"
+        ],
+        "x-story": [
+          "US-P2-04",
+          "US-P2-05"
+        ],
+        "x-persona": [
+          "P2"
+        ],
+        "x-screens": [
+          "SCR-03"
+        ],
+        "x-sequences": [
+          "seq-02-seller-publish-and-ship.md"
+        ],
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "description": "The Product identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                },
+                "example": {
+                  "product_id": "00000028-1a2b-4c3d-8e4f-0123456789ab",
+                  "title": "Blue ceramic mug",
+                  "description": "Hand-thrown 300 ml mug, dishwasher safe.",
+                  "category_id": "0000001e-1a2b-4c3d-8e4f-0123456789ab",
+                  "category_name": "Kitchenware",
+                  "price_minor": 1800,
+                  "currency": "USD",
+                  "available_quantity": 25,
+                  "seller": {
+                    "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                    "display_name": "Test Pottery Studio",
+                    "average_rating": 4.6,
+                    "rating_count": 38
+                  },
+                  "photos": [
+                    {
+                      "url": "https://images.example.com/listings/mug-front.jpg",
+                      "alt_text": "Blue ceramic mug seen from the front"
+                    }
+                  ],
+                  "average_rating": 4.5,
+                  "published_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-public-reason": "The product page is open to visitors (US-P2-04)"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "required": [
+          "title",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri",
+            "description": "A URI reference that identifies the problem type"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem type"
+          },
+          "status": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599,
+            "description": "The HTTP status code"
+          },
+          "detail": {
+            "type": "string",
+            "description": "An explanation specific to this occurrence"
+          },
+          "instance": {
+            "type": "string",
+            "description": "A URI reference that identifies this occurrence"
+          },
+          "errors": {
+            "type": "array",
+            "description": "Field-level problems, for example the missing fields of a listing",
+            "items": {
+              "type": "object",
+              "description": "A field problem",
+              "required": [
+                "field",
+                "message"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Name of the field"
+                },
+                "message": {
+                  "type": "string",
+                  "description": "What is wrong"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Product": {
+        "type": "object",
+        "description": "The read-only view of a published listing",
+        "required": [
+          "product_id",
+          "title",
+          "category_id",
+          "price_minor",
+          "currency",
+          "available_quantity",
+          "seller",
+          "photos",
+          "published_at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "description": "Identifier of the product (equals the listing identifier)",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "description": "Title"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description"
+          },
+          "category_id": {
+            "type": "string",
+            "description": "Category",
+            "format": "uuid"
+          },
+          "category_name": {
+            "type": "string",
+            "description": "Category name"
+          },
+          "price_minor": {
+            "type": "integer",
+            "description": "Price in minor units",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency code of the amounts (one currency in the pilot, decision D4 Proposed)",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "available_quantity": {
+            "type": "integer",
+            "description": "Units that can still be ordered",
+            "minimum": 0
+          },
+          "seller": {
+            "type": "object",
+            "description": "The seller shown on the product",
+            "required": [
+              "seller_id",
+              "display_name",
+              "rating_count"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "seller_id": {
+                "type": "string",
+                "description": "Seller identifier",
+                "format": "uuid"
+              },
+              "display_name": {
+                "type": "string",
+                "description": "Seller name"
+              },
+              "average_rating": {
+                "type": "number",
+                "description": "Average rating from 1 to 5, absent when unrated",
+                "minimum": 1,
+                "maximum": 5,
+                "nullable": true
+              },
+              "rating_count": {
+                "type": "integer",
+                "description": "Number of ratings",
+                "minimum": 0
+              }
+            }
+          },
+          "photos": {
+            "type": "array",
+            "description": "Photos in display order",
+            "items": {
+              "type": "object",
+              "description": "A photo",
+              "required": [
+                "url",
+                "alt_text"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "description": "Photo address",
+                  "format": "uri"
+                },
+                "alt_text": {
+                  "type": "string",
+                  "description": "Alternative text"
+                }
+              }
+            },
+            "maxItems": 8
+          },
+          "average_rating": {
+            "type": "number",
+            "description": "Average rating of the product, absent when unrated",
+            "minimum": 1,
+            "maximum": 5,
+            "nullable": true
+          },
+          "published_at": {
+            "type": "string",
+            "description": "When the product became visible",
+            "format": "date-time"
+          }
+        }
+      },
+      "ProductList": {
+        "type": "object",
+        "required": [
+          "items",
+          "total_count"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Product"
+            }
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "Cursor for the next page; absent on the last page"
+          },
+          "total_count": {
+            "type": "integer",
+            "description": "Number of products that match, for the page header",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "The request is invalid",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The request is invalid",
+              "status": 400
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Authentication is missing or invalid",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Authentication is missing or invalid",
+              "status": 401
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "The resource does not exist",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The resource does not exist",
+              "status": 404
+            }
+          }
+        }
+      },
+      "TooManyRequests": {
+        "description": "Too many requests; retry after the time in Retry-After",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Too many requests; retry after the time in Retry-After",
+              "status": 429
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "The caller's role or ownership does not allow this operation",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The caller's role or ownership does not allow this operation",
+              "status": 403
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "The request conflicts with the current state of the resource",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The request conflicts with the current state of the resource",
+              "status": 409,
+              "detail": "The resource is not in a state that allows this request"
+            }
+          }
+        }
+      },
+      "ServiceUnavailable": {
+        "description": "A dependency is unavailable; retry later",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "A dependency is unavailable; retry later",
+              "status": 503
+            }
+          }
+        }
+      }
+    }
+  }
+}

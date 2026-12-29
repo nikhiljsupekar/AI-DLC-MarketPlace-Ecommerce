@@ -1,0 +1,21 @@
+{
+  "service": "console-web",
+  "stage": "build",
+  "environment": "local",
+  "command": "npm run build",
+  "exit_code": 0,
+  "started": "2026-10-16T18:02:53",
+  "finished": "2026-10-16T18:02:54",
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [],
+  "target": "local",
+  "evidence": "real-run",
+  "output_tail": "\n> console-web@1.0.0 build\n> vite build\n\n\u001b[36mvite v8.3.4 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n\u2713 29 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.46 kB \u2502 gzip:  0.28 kB\ndist/assets/index-DFf2MAbt.css   10.45 kB \u2502 gzip:  2.37 kB\ndist/assets/index-BEeDJFPQ.js   260.19 kB \u2502 gzip: 79.22 kB\n\n\u001b[32m\u2713 built in 323ms\u001b[39m\n\n",
+  "artifact": {
+    "path": "dist/index.html",
+    "bytes": 460,
+    "sha256": "3d43f3d482d9d2a283c88fbcf76856de453b3a61204281355388246e1e09743d"
+  }
+}

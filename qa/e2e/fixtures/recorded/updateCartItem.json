@@ -1,0 +1,55 @@
+{
+  "operationId": "updateCartItem",
+  "method": "PATCH",
+  "path": "/v1/carts/a2efdd2c-3bf7-4be5-b38e-298465cf2448/items/ef4ea8be-610f-4764-a975-4665cf19bcbb",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57201",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "content-type": "application/json",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate",
+      "content-length": "14"
+    },
+    "body": {
+      "quantity": 3
+    }
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "cart_id": "a2efdd2c-3bf7-4be5-b38e-298465cf2448",
+      "customer_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+      "groups": [
+        {
+          "seller_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+          "seller_name": "Seller bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+          "lines": [
+            {
+              "item_id": "ef4ea8be-610f-4764-a975-4665cf19bcbb",
+              "listing_id": "60238b4f-7231-45ab-87d7-b47868a1899a",
+              "title": "Lamp 60238b4f-7231-45ab-87d7-b47868a1899a",
+              "quantity": 3,
+              "unit_price_minor": 2500,
+              "line_total_minor": 7500
+            }
+          ],
+          "subtotal_minor": 7500
+        }
+      ],
+      "total_minor": 7500,
+      "currency": "EUR",
+      "updated_at": "2026-10-15T08:19:25.208Z"
+    }
+  },
+  "recorded_from": "ordering-service",
+  "environment": "local-stand-in"
+}

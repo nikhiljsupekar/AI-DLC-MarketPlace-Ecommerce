@@ -1,0 +1,202 @@
+{
+  "service": "account-and-seller-service",
+  "level": "integration",
+  "environment": "local-stand-in",
+  "command": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:41:33",
+  "finished": "2026-10-15T13:41:34",
+  "tool": "tap",
+  "passed": 24,
+  "failed": 0,
+  "skipped": 7,
+  "cases": [
+    {
+      "id": "TC-01-23",
+      "name": "TC-01-23 TC-02-115 Event Bus delivers a published event to every subscriber",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-02-115",
+      "name": "TC-01-23 TC-02-115 Event Bus delivers a published event to every subscriber",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-01-24",
+      "name": "TC-01-24 Event Bus redelivers an event when a subscriber fails and a repeat changes nothing",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-01-31",
+      "name": "TC-01-31 Marketplace Store keeps documents separated by owner",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-32",
+      "name": "TC-01-32 Marketplace Store rolls back a change when a write fails: neither document changes",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-02-01",
+      "name": "TC-02-01 Account and Seller Service handles getSellerApplication on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-02",
+      "name": "TC-02-02 Account and Seller Service refuses getSellerApplication without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-03",
+      "name": "TC-02-03 Account and Seller Service handles listSellerApplications on dev: pending first",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-04",
+      "name": "TC-02-04 Account and Seller Service refuses listSellerApplications without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-05",
+      "name": "TC-02-05 Account and Seller Service handles createSellerApplicationDecision on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-06",
+      "name": "TC-02-06 Account and Seller Service refuses createSellerApplicationDecision without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-07",
+      "name": "TC-02-07 createSellerApplicationDecision refuses a reason of 9 characters and accepts 10; the accepted action writes one",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-68",
+      "name": "TC-02-68 A caller without the operator role cannot decide an application",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-71",
+      "name": "TC-02-71 Approval grants the seller role so the seller can publish",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-02-82",
+      "name": "TC-02-82 API Entry applies the rate limit with a retry hint",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-117",
+      "name": "TC-02-117 Image Store accepts an upload on a signed link and refuses it after the link expires",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-02-165",
+      "name": "TC-02-165 Account and Seller Service: refuse an operator action without a reason",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-01",
+      "name": "TC-03-01 TC-04-01 Account and Seller Service handles createAccount on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-01",
+      "name": "TC-03-01 TC-04-01 Account and Seller Service handles createAccount on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-02",
+      "name": "TC-03-02 Account and Seller Service handles confirmEmailVerification on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-03",
+      "name": "TC-03-03 TC-04-02 Account and Seller Service handles getAccount on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-02",
+      "name": "TC-03-03 TC-04-02 Account and Seller Service handles getAccount on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-04",
+      "name": "TC-03-04 TC-04-03 Account and Seller Service refuses getAccount without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-03",
+      "name": "TC-03-04 TC-04-03 Account and Seller Service refuses getAccount without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-05",
+      "name": "TC-03-05 Account and Seller Service handles deleteAccount on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-06",
+      "name": "TC-03-06 Account and Seller Service refuses deleteAccount without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-80",
+      "name": "TC-03-80 Registering with an email that already exists is refused",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-115",
+      "name": "TC-03-115 TC-04-156 Identity Service issues a token with role claims and an expiry time",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-156",
+      "name": "TC-03-115 TC-04-156 Identity Service issues a token with role claims and an expiry time",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-03-116",
+      "name": "TC-03-116 TC-04-157 Identity Service refuses a registration for an existing email and a sign-in before verification",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-157",
+      "name": "TC-03-116 TC-04-157 Identity Service refuses a registration for an existing email and a sign-in before verification",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-03-184",
+      "name": "TC-03-184 Account and Seller Service: delete the personal data of a customer within 30 days of a verified request",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-04",
+      "name": "TC-04-04 Account and Seller Service handles createSellerApplication on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-05",
+      "name": "TC-04-05 Account and Seller Service refuses createSellerApplication without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-06",
+      "name": "TC-04-06 Account and Seller Service handles getSellerApplication on dev for the applicant",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-07",
+      "name": "TC-04-07 Account and Seller Service refuses getSellerApplication without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-88",
+      "name": "TC-04-88 Account and Seller Service stores the application pending with the payout details encrypted",
+      "status": "passed"
+    }
+  ],
+  "target": "http://localhost:8110",
+  "evidence": "real-run"
+}

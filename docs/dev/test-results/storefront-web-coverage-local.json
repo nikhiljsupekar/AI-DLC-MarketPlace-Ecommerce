@@ -1,0 +1,304 @@
+{
+  "service": "storefront-web",
+  "level": "coverage",
+  "environment": "local",
+  "command": "npx vitest run --coverage --coverage.include=\"src/**\" --coverage.reporter=lcov --coverage.reportsDirectory=coverage --coverage.thresholds.lines=100 --coverage.thresholds.branches=100",
+  "exit_code": 0,
+  "started": "2026-10-14T20:14:25",
+  "finished": "2026-10-14T20:14:29",
+  "tool": "vitest",
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [],
+  "target": "local",
+  "evidence": "real-run",
+  "thresholds": {
+    "lines": 100,
+    "branches": 100
+  },
+  "totals": {
+    "lines": {
+      "covered": 337,
+      "total": 337,
+      "pct": 100.0
+    },
+    "branches": {
+      "covered": 183,
+      "total": 183,
+      "pct": 100.0
+    }
+  },
+  "files": [
+    {
+      "file": "src/.gitkeep",
+      "lines": [
+        0,
+        0
+      ],
+      "branches": [
+        0,
+        0
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/App.jsx",
+      "lines": [
+        16,
+        16
+      ],
+      "branches": [
+        8,
+        8
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/api.js",
+      "lines": [
+        22,
+        22
+      ],
+      "branches": [
+        0,
+        0
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/components.jsx",
+      "lines": [
+        15,
+        15
+      ],
+      "branches": [
+        4,
+        4
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/main.jsx",
+      "lines": [
+        1,
+        1
+      ],
+      "branches": [
+        0,
+        0
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/screens/account-checkout.jsx",
+      "lines": [
+        49,
+        49
+      ],
+      "branches": [
+        40,
+        40
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/screens/browse.jsx",
+      "lines": [
+        17,
+        17
+      ],
+      "branches": [
+        6,
+        6
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/screens/orders.jsx",
+      "lines": [
+        46,
+        46
+      ],
+      "branches": [
+        20,
+        20
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/screens/product-cart.jsx",
+      "lines": [
+        35,
+        35
+      ],
+      "branches": [
+        16,
+        16
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/services.js",
+      "lines": [
+        14,
+        14
+      ],
+      "branches": [
+        15,
+        15
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/shared/api-core.js",
+      "lines": [
+        25,
+        25
+      ],
+      "branches": [
+        33,
+        33
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/shared/format.js",
+      "lines": [
+        5,
+        5
+      ],
+      "branches": [
+        0,
+        0
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/shared/router.js",
+      "lines": [
+        19,
+        19
+      ],
+      "branches": [
+        6,
+        6
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/shared/session.js",
+      "lines": [
+        17,
+        17
+      ],
+      "branches": [
+        12,
+        12
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/shared/ui.jsx",
+      "lines": [
+        45,
+        45
+      ],
+      "branches": [
+        19,
+        19
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/shared/use-resource.js",
+      "lines": [
+        11,
+        11
+      ],
+      "branches": [
+        4,
+        4
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/styles/app.css",
+      "lines": [
+        0,
+        0
+      ],
+      "branches": [
+        0,
+        0
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    },
+    {
+      "file": "src/styles/tokens.css",
+      "lines": [
+        0,
+        0
+      ],
+      "branches": [
+        0,
+        0
+      ],
+      "uncovered_lines": [],
+      "uncovered_branches": []
+    }
+  ],
+  "unloaded": [],
+  "exclusions": [],
+  "ignore_pragmas": [],
+  "report_found": true,
+  "gate": true,
+  "history": [
+    {
+      "at": "2026-10-14T19:46:21",
+      "lines": 100.0,
+      "branches": 100.0,
+      "unloaded": 0,
+      "gate": true
+    },
+    {
+      "at": "2026-10-14T20:01:46",
+      "lines": 100.0,
+      "branches": 100.0,
+      "unloaded": 0,
+      "gate": true
+    },
+    {
+      "at": "2026-10-14T20:06:34",
+      "lines": 100.0,
+      "branches": 100.0,
+      "unloaded": 0,
+      "gate": true
+    },
+    {
+      "at": "2026-10-14T20:14:29",
+      "lines": 100.0,
+      "branches": 100.0,
+      "unloaded": 0,
+      "gate": true
+    }
+  ],
+  "output_tail": "\n RUN  v5.0.4 C:/Users/nikhi/E-commerce/frontend/storefront-web\n      Coverage enabled with v8\n\n\n Test Files  6 passed (6)\n      Tests  71 passed (71)\n   Start at  20:14:26\n   Duration  3.10s (environment 53%, tests 28%, setup 13%, worker 3%, transform 2%, import 1%)\n\n"
+}

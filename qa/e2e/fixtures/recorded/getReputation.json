@@ -1,0 +1,32 @@
+{
+  "operationId": "getReputation",
+  "method": "GET",
+  "path": "/v1/reputations/acd124ec-9231-4b2c-91ef-fe3e6026f766",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57631",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "seller_id": "acd124ec-9231-4b2c-91ef-fe3e6026f766",
+      "rating_count": 1,
+      "average_rating": 4
+    }
+  },
+  "recorded_from": "reputation-service",
+  "environment": "local-stand-in"
+}

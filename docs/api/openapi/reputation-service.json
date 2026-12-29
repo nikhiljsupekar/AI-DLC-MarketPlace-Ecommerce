@@ -1,0 +1,485 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Reputation Service",
+    "version": "1.0.0",
+    "description": "Stores ratings of delivered orders and derives each seller's reputation."
+  },
+  "servers": [
+    {
+      "url": "https://api.example.com",
+      "description": "Placeholder; replace with the deployed base URL"
+    }
+  ],
+  "x-hosted-by": {
+    "container": "Reputation Service",
+    "cloudService": "Cloud Run functions"
+  },
+  "tags": [
+    {
+      "name": "reputations"
+    },
+    {
+      "name": "ratings"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/reputations/{seller_id}": {
+      "get": {
+        "operationId": "getReputation",
+        "summary": "Read a seller's average rating and number of ratings",
+        "description": "Read a seller's average rating and number of ratings. Serves US-P2-05.",
+        "tags": [
+          "reputations"
+        ],
+        "x-story": [
+          "US-P2-05"
+        ],
+        "x-persona": [
+          "P2"
+        ],
+        "x-screens": [
+          "SCR-03"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "seller_id",
+            "in": "path",
+            "required": true,
+            "description": "The Reputation identifier",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request succeeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reputation"
+                },
+                "example": {
+                  "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                  "average_rating": 4.6,
+                  "rating_count": 38
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-public-reason": "A seller's reputation is shown to visitors on the product page"
+      }
+    },
+    "/v1/ratings": {
+      "post": {
+        "operationId": "createRating",
+        "summary": "Rate a delivered order from 1 to 5 once, with an optional comment",
+        "description": "Rate a delivered order from 1 to 5 once, with an optional comment. Serves US-P2-11.",
+        "tags": [
+          "ratings"
+        ],
+        "x-story": [
+          "US-P2-11"
+        ],
+        "x-persona": [
+          "P2"
+        ],
+        "x-screens": [
+          "SCR-09"
+        ],
+        "x-sequences": [],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Client-chosen key that makes a retried request safe",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRatingRequest"
+              },
+              "example": {
+                "order_id": "0000000a-1a2b-4c3d-8e4f-0123456789ab",
+                "score": 5,
+                "comment": "Arrived well packed."
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The resource was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rating"
+                },
+                "example": {
+                  "rating_id": "0000005a-1a2b-4c3d-8e4f-0123456789ab",
+                  "order_id": "0000000a-1a2b-4c3d-8e4f-0123456789ab",
+                  "seller_id": "00000003-1a2b-4c3d-8e4f-0123456789ab",
+                  "score": 5,
+                  "comment": "Arrived well packed.",
+                  "created_at": "2026-10-14T09:30:00Z"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "URL of the created resource",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "description": "The order is not delivered or was already rated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "The order is not delivered or was already rated",
+                  "status": 409
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "required": [
+          "title",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri",
+            "description": "A URI reference that identifies the problem type"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem type"
+          },
+          "status": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599,
+            "description": "The HTTP status code"
+          },
+          "detail": {
+            "type": "string",
+            "description": "An explanation specific to this occurrence"
+          },
+          "instance": {
+            "type": "string",
+            "description": "A URI reference that identifies this occurrence"
+          },
+          "errors": {
+            "type": "array",
+            "description": "Field-level problems, for example the missing fields of a listing",
+            "items": {
+              "type": "object",
+              "description": "A field problem",
+              "required": [
+                "field",
+                "message"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Name of the field"
+                },
+                "message": {
+                  "type": "string",
+                  "description": "What is wrong"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Reputation": {
+        "type": "object",
+        "description": "A seller's reputation derived from ratings",
+        "required": [
+          "seller_id",
+          "rating_count"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "seller_id": {
+            "type": "string",
+            "description": "Seller",
+            "format": "uuid"
+          },
+          "average_rating": {
+            "type": "number",
+            "description": "Average from 1 to 5, absent when unrated",
+            "minimum": 1,
+            "maximum": 5,
+            "nullable": true
+          },
+          "rating_count": {
+            "type": "integer",
+            "description": "Number of ratings",
+            "minimum": 0
+          }
+        }
+      },
+      "CreateRatingRequest": {
+        "type": "object",
+        "description": "A rating of a delivered order",
+        "required": [
+          "order_id",
+          "score"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Delivered order being rated",
+            "format": "uuid"
+          },
+          "score": {
+            "type": "integer",
+            "description": "Whole number from 1 to 5",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "comment": {
+            "type": "string",
+            "description": "Optional comment",
+            "maxLength": 1000
+          }
+        }
+      },
+      "Rating": {
+        "type": "object",
+        "description": "A saved rating, one per delivered order",
+        "required": [
+          "rating_id",
+          "order_id",
+          "seller_id",
+          "score",
+          "created_at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "rating_id": {
+            "type": "string",
+            "description": "Identifier",
+            "format": "uuid"
+          },
+          "order_id": {
+            "type": "string",
+            "description": "Order rated",
+            "format": "uuid"
+          },
+          "seller_id": {
+            "type": "string",
+            "description": "Seller rated",
+            "format": "uuid"
+          },
+          "score": {
+            "type": "integer",
+            "description": "Score from 1 to 5",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "comment": {
+            "type": "string",
+            "description": "Comment",
+            "nullable": true,
+            "maxLength": 1000
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When it was saved",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "The request is invalid",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The request is invalid",
+              "status": 400
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Authentication is missing or invalid",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Authentication is missing or invalid",
+              "status": 401
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "The resource does not exist",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The resource does not exist",
+              "status": 404
+            }
+          }
+        }
+      },
+      "TooManyRequests": {
+        "description": "Too many requests; retry after the time in Retry-After",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Too many requests; retry after the time in Retry-After",
+              "status": 429
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "The caller's role or ownership does not allow this operation",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The caller's role or ownership does not allow this operation",
+              "status": 403
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "The request conflicts with the current state of the resource",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "The request conflicts with the current state of the resource",
+              "status": 409,
+              "detail": "The resource is not in a state that allows this request"
+            }
+          }
+        }
+      },
+      "ServiceUnavailable": {
+        "description": "A dependency is unavailable; retry later",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "A dependency is unavailable; retry later",
+              "status": 503
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "operationId": "listCommissions",
+  "method": "GET",
+  "path": "/v1/commissions",
+  "query": "page_size=1",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57746",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": []
+    }
+  },
+  "recorded_from": "settlement-service",
+  "environment": "local-stand-in"
+}

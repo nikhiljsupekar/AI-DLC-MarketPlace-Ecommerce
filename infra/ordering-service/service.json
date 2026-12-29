@@ -1,0 +1,14 @@
+{
+  "name": "infra-ordering-service",
+  "kind": "infrastructure",
+  "service": "ordering-service",
+  "environments": [
+    "dev",
+    "test",
+    "perf",
+    "stage",
+    "prod"
+  ],
+  "cloud": "GCP",
+  "tool": "Terraform"
+}

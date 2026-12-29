@@ -1,0 +1,185 @@
+# owner: DevOps
+name: event-bus
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'infra/event-bus/**'
+      - '.github/workflows/event-bus.yml'
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive
+        working-directory: infra/event-bus
+
+  deploy-dev:
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: dev
+    concurrency:
+      group: event-bus-dev
+      cancel-in-progress: false
+    env:
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+        working-directory: infra/event-bus/environments/dev
+      - run: terraform validate
+        working-directory: infra/event-bus/environments/dev
+      - run: terraform plan -out=release.tfplan
+        working-directory: infra/event-bus/environments/dev
+      - run: terraform apply -auto-approve release.tfplan
+        working-directory: infra/event-bus/environments/dev
+
+  deploy-test:
+    needs: deploy-dev
+    runs-on: ubuntu-latest
+    environment: test
+    concurrency:
+      group: event-bus-test
+      cancel-in-progress: false
+    env:
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+        working-directory: infra/event-bus/environments/test
+      - run: terraform validate
+        working-directory: infra/event-bus/environments/test
+      - run: terraform plan -out=release.tfplan
+        working-directory: infra/event-bus/environments/test
+      - run: terraform apply -auto-approve release.tfplan
+        working-directory: infra/event-bus/environments/test
+
+  deploy-perf:
+    needs: deploy-test
+    runs-on: ubuntu-latest
+    environment: perf
+    concurrency:
+      group: event-bus-perf
+      cancel-in-progress: false
+    env:
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+        working-directory: infra/event-bus/environments/perf
+      - run: terraform validate
+        working-directory: infra/event-bus/environments/perf
+      - run: terraform plan -out=release.tfplan
+        working-directory: infra/event-bus/environments/perf
+      - run: terraform apply -auto-approve release.tfplan
+        working-directory: infra/event-bus/environments/perf
+
+  deploy-stage:
+    needs: deploy-perf
+    runs-on: ubuntu-latest
+    environment: stage
+    concurrency:
+      group: event-bus-stage
+      cancel-in-progress: false
+    env:
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+        working-directory: infra/event-bus/environments/stage
+      - run: terraform validate
+        working-directory: infra/event-bus/environments/stage
+      - run: terraform plan -out=release.tfplan
+        working-directory: infra/event-bus/environments/stage
+      - run: terraform apply -auto-approve release.tfplan
+        working-directory: infra/event-bus/environments/stage
+
+  deploy-prod:
+    needs: deploy-stage
+    runs-on: ubuntu-latest
+    environment: prod
+    concurrency:
+      group: event-bus-prod
+      cancel-in-progress: false
+    env:
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+        working-directory: infra/event-bus/environments/prod
+      - run: terraform validate
+        working-directory: infra/event-bus/environments/prod
+      - run: terraform plan -out=release.tfplan
+        working-directory: infra/event-bus/environments/prod
+      - run: terraform apply -auto-approve release.tfplan
+        working-directory: infra/event-bus/environments/prod
+
+  rollback-prod:
+    needs: [deploy-prod]
+    if: ${{ always() && needs.deploy-prod.result == 'failure' }}
+    runs-on: ubuntu-latest
+    environment: prod
+    concurrency:
+      group: event-bus-prod
+      cancel-in-progress: false
+    env:
+      TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ vars.LAST_GOOD_SHA }}
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+        working-directory: infra/event-bus/environments/prod
+      - run: terraform validate
+        working-directory: infra/event-bus/environments/prod
+      - run: terraform plan -out=release.tfplan
+        working-directory: infra/event-bus/environments/prod
+      - run: terraform apply -auto-approve release.tfplan
+        working-directory: infra/event-bus/environments/prod
+
+  record-good-prod:
+    needs: deploy-prod
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: gh variable set LAST_GOOD_SHA --env prod --repo ${{ github.repository }} --body "${{ github.sha }}"
+        env:
+          GH_TOKEN: ${{ secrets.VARIABLES_TOKEN }}

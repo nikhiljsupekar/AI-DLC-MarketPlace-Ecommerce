@@ -1,0 +1,21 @@
+{
+  "service": "payment-service",
+  "stage": "build",
+  "environment": "local",
+  "command": "npm run build --if-present",
+  "exit_code": 0,
+  "started": "2026-10-16T18:02:40",
+  "finished": "2026-10-16T18:02:41",
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [],
+  "target": "local",
+  "evidence": "real-run",
+  "output_tail": "\n\nchecked the Dockerfile and digested the build context (22 files)",
+  "artifact": {
+    "path": "build context (Dockerfile, package files, src)",
+    "bytes": 156153,
+    "sha256": "f2fc91431ffa5d97e628e2bde0815c404a8a1128e5ecb129e12cb3c536cb0510"
+  }
+}

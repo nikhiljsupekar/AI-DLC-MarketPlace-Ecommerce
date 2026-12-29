@@ -1,0 +1,40 @@
+{
+  "operationId": "listAuditEntries",
+  "method": "GET",
+  "path": "/v1/audit-entries",
+  "query": "action=listing_removed",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57391",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "audit_entry_id": "a4c9a531-eebd-5a26-ad94-6836c1cdbab4",
+          "operator_id": "cccccccc-cccc-4ccc-8ccc-ccccccccccc1",
+          "action": "listing_removed",
+          "subject_id": "ca4e9420-5906-4af8-ae89-1e5f873061c3",
+          "reason": "Synthetic removal for the integration test",
+          "occurred_at": "2026-10-15T08:19:07.915Z",
+          "retain_until": "2027-10-15"
+        }
+      ]
+    }
+  },
+  "recorded_from": "audit-and-insight-service",
+  "environment": "local-stand-in"
+}

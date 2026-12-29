@@ -1,0 +1,64 @@
+{
+  "operationId": "createShipment",
+  "method": "POST",
+  "path": "/v1/seller-orders/41679f2a-e9fc-441b-98da-23f9de941bb2/shipments",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57201",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "idempotency-key": "key-mv99pk3k-aqr0kc",
+      "content-type": "application/json",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate",
+      "content-length": "63"
+    },
+    "body": {
+      "carrier": "PostCo",
+      "tracking_reference": "TRK-mv99pk3k-6kfa9o"
+    }
+  },
+  "status": 201,
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "location": "/v1/seller-orders/41679f2a-e9fc-441b-98da-23f9de941bb2"
+    },
+    "body": {
+      "seller_order_id": "41679f2a-e9fc-441b-98da-23f9de941bb2",
+      "order_id": "0db7f971-68cc-4ffc-be15-c342de387ada",
+      "order_number": "ORD-00000010",
+      "status": "shipped",
+      "lines": [
+        {
+          "listing_id": "232d486c-c032-4628-ac01-4b7a30457302",
+          "title": "Lamp 232d486c-c032-4628-ac01-4b7a30457302",
+          "quantity": 1,
+          "unit_price_minor": 2500,
+          "line_total_minor": 2500
+        }
+      ],
+      "delivery_address": {
+        "recipient_name": "Synthetic Customer",
+        "line1": "1 Test Street",
+        "city": "Testville",
+        "postal_code": "1000 AA",
+        "country": "NL"
+      },
+      "total_minor": 2500,
+      "currency": "EUR",
+      "placed_at": "2026-10-15T08:19:27.071Z",
+      "shipment": {
+        "carrier": "PostCo",
+        "tracking_reference": "TRK-mv99pk3k-6kfa9o",
+        "shipped_at": "2026-10-15T08:19:27.119Z"
+      }
+    }
+  },
+  "recorded_from": "ordering-service",
+  "environment": "local-stand-in"
+}

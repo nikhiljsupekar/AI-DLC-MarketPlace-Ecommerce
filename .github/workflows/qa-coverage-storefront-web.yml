@@ -1,0 +1,31 @@
+name: qa-coverage-storefront-web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/storefront-web/**'
+      - 'qa/coverage/plan.json'
+      - '.github/workflows/qa-coverage-storefront-web.yml'
+  pull_request:
+    paths:
+      - 'frontend/storefront-web/**'
+      - 'qa/coverage/plan.json'
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+        working-directory: frontend/storefront-web
+      - run: mkdir -p coverage
+        working-directory: frontend/storefront-web
+      - run: npx vitest run --coverage --coverage.include="src/**" --coverage.reporter=lcov --coverage.reportsDirectory=coverage --coverage.thresholds.lines=100 --coverage.thresholds.branches=100
+        working-directory: frontend/storefront-web

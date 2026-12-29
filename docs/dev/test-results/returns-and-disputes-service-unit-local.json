@@ -1,0 +1,187 @@
+{
+  "service": "returns-and-disputes-service",
+  "level": "unit",
+  "environment": "local",
+  "command": "node --test --test-reporter=tap \"tests/unit/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:41:28",
+  "finished": "2026-10-15T13:41:28",
+  "tool": "tap",
+  "passed": 31,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "id": "TC-01-53",
+      "name": "TC-01-53 TC-02-144 TC-03-148 TC-04-185 Returns and Disputes Service step 1: a request is accepted only if the order is n",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-144",
+      "name": "TC-01-53 TC-02-144 TC-03-148 TC-04-185 Returns and Disputes Service step 1: a request is accepted only if the order is n",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-148",
+      "name": "TC-01-53 TC-02-144 TC-03-148 TC-04-185 Returns and Disputes Service step 1: a request is accepted only if the order is n",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-185",
+      "name": "TC-01-53 TC-02-144 TC-03-148 TC-04-185 Returns and Disputes Service step 1: a request is accepted only if the order is n",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-54",
+      "name": "TC-01-54 TC-02-145 TC-03-149 TC-04-186 Returns and Disputes Service step 2: the seller answers with a reason, accepts or",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-145",
+      "name": "TC-01-54 TC-02-145 TC-03-149 TC-04-186 Returns and Disputes Service step 2: the seller answers with a reason, accepts or",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-149",
+      "name": "TC-01-54 TC-02-145 TC-03-149 TC-04-186 Returns and Disputes Service step 2: the seller answers with a reason, accepts or",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-186",
+      "name": "TC-01-54 TC-02-145 TC-03-149 TC-04-186 Returns and Disputes Service step 2: the seller answers with a reason, accepts or",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-55",
+      "name": "TC-01-55 TC-02-146 TC-03-150 TC-04-187 Returns and Disputes Service step 3: an operator decides a dispute with a reason ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-146",
+      "name": "TC-01-55 TC-02-146 TC-03-150 TC-04-187 Returns and Disputes Service step 3: an operator decides a dispute with a reason ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-150",
+      "name": "TC-01-55 TC-02-146 TC-03-150 TC-04-187 Returns and Disputes Service step 3: an operator decides a dispute with a reason ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-187",
+      "name": "TC-01-55 TC-02-146 TC-03-150 TC-04-187 Returns and Disputes Service step 3: an operator decides a dispute with a reason ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-56",
+      "name": "TC-01-56 TC-02-147 TC-03-151 TC-04-188 Returns and Disputes Service step 4: a decided refund or an accepted request is s",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-147",
+      "name": "TC-01-56 TC-02-147 TC-03-151 TC-04-188 Returns and Disputes Service step 4: a decided refund or an accepted request is s",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-151",
+      "name": "TC-01-56 TC-02-147 TC-03-151 TC-04-188 Returns and Disputes Service step 4: a decided refund or an accepted request is s",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-188",
+      "name": "TC-01-56 TC-02-147 TC-03-151 TC-04-188 Returns and Disputes Service step 4: a decided refund or an accepted request is s",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-57",
+      "name": "TC-01-57 TC-02-148 TC-03-152 TC-04-189 Returns and Disputes Service step 5: a dispute returns the order, payment, shipme",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-148",
+      "name": "TC-01-57 TC-02-148 TC-03-152 TC-04-189 Returns and Disputes Service step 5: a dispute returns the order, payment, shipme",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-152",
+      "name": "TC-01-57 TC-02-148 TC-03-152 TC-04-189 Returns and Disputes Service step 5: a dispute returns the order, payment, shipme",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-189",
+      "name": "TC-01-57 TC-02-148 TC-03-152 TC-04-189 Returns and Disputes Service step 5: a dispute returns the order, payment, shipme",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-58",
+      "name": "TC-01-58 TC-02-149 TC-03-153 TC-04-190 Returns and Disputes Service step 6 (later release): open cases are listed oldest",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-149",
+      "name": "TC-01-58 TC-02-149 TC-03-153 TC-04-190 Returns and Disputes Service step 6 (later release): open cases are listed oldest",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-153",
+      "name": "TC-01-58 TC-02-149 TC-03-153 TC-04-190 Returns and Disputes Service step 6 (later release): open cases are listed oldest",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-190",
+      "name": "TC-01-58 TC-02-149 TC-03-153 TC-04-190 Returns and Disputes Service step 6 (later release): open cases are listed oldest",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-59",
+      "name": "TC-01-59 TC-02-150 TC-03-154 TC-04-191 Returns and Disputes Service step 7 (later release): an agent reply is recorded a",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-150",
+      "name": "TC-01-59 TC-02-150 TC-03-154 TC-04-191 Returns and Disputes Service step 7 (later release): an agent reply is recorded a",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-154",
+      "name": "TC-01-59 TC-02-150 TC-03-154 TC-04-191 Returns and Disputes Service step 7 (later release): an agent reply is recorded a",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-191",
+      "name": "TC-01-59 TC-02-150 TC-03-154 TC-04-191 Returns and Disputes Service step 7 (later release): an agent reply is recorded a",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-60",
+      "name": "TC-01-60 TC-02-151 TC-03-155 TC-04-192 Returns and Disputes Service failure handling: if the refund fails the decision i",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-151",
+      "name": "TC-01-60 TC-02-151 TC-03-155 TC-04-192 Returns and Disputes Service failure handling: if the refund fails the decision i",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-155",
+      "name": "TC-01-60 TC-02-151 TC-03-155 TC-04-192 Returns and Disputes Service failure handling: if the refund fails the decision i",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-192",
+      "name": "TC-01-60 TC-02-151 TC-03-155 TC-04-192 Returns and Disputes Service failure handling: if the refund fails the decision i",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-74",
+      "name": "TC-02-74 A dispute is decided only once: the second decision is refused",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-108",
+      "name": "TC-04-108 A seller must give a reason when answering a request: the answer is refused and the case stays open",
+      "status": "passed"
+    }
+  ],
+  "target": "local",
+  "evidence": "real-run"
+}

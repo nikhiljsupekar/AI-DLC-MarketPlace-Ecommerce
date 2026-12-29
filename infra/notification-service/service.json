@@ -1,0 +1,14 @@
+{
+  "name": "infra-notification-service",
+  "kind": "infrastructure",
+  "service": "notification-service",
+  "environments": [
+    "dev",
+    "test",
+    "perf",
+    "stage",
+    "prod"
+  ],
+  "cloud": "GCP",
+  "tool": "Terraform"
+}

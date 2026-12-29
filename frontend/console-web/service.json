@@ -1,0 +1,53 @@
+{
+  "name": "console-web",
+  "kind": "frontend application",
+  "container": "Console Web",
+  "language": "react",
+  "runtime": "static assets built with Node.js 24",
+  "cloud": "GCP",
+  "cloud_service": "Cloud Run",
+  "folder": "frontend/console-web",
+  "infra": "infra/console-web",
+  "pipeline": ".github/workflows/console-web.yml",
+  "entry": "src/main.jsx",
+  "operations": [],
+  "environment_variables": [
+    "API_BASE_URL",
+    "SIGN_IN_URL",
+    "CURRENCY"
+  ],
+  "commands": {
+    "install": "npm ci",
+    "unit": "npm test",
+    "integration": "npm run test:integration",
+    "build": "npm run build",
+    "coverage": "npx vitest run --coverage --coverage.include=\"src/**\" --coverage.reporter=lcov --coverage.reportsDirectory=coverage --coverage.thresholds.lines=100 --coverage.thresholds.branches=100"
+  },
+  "reporter": {
+    "unit": "tap",
+    "integration": "tap"
+  },
+  "local_only_environment_variables": [],
+  "coverage": {
+    "tool": "vitest",
+    "report": {
+      "format": "lcov",
+      "path": "coverage/lcov.info"
+    },
+    "thresholds": {
+      "lines": 100,
+      "branches": 100
+    },
+    "sources": {
+      "folder": "src",
+      "extensions": [
+        ".js",
+        ".jsx",
+        ".ts",
+        ".tsx"
+      ]
+    },
+    "exclude": []
+  },
+  "build_note": "npm run build produces dist/ (static assets); the Dockerfile serves them with nginx and writes config.js from the container environment"
+}

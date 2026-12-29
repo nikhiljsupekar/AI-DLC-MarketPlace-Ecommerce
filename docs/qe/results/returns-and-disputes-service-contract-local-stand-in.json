@@ -1,0 +1,291 @@
+{
+  "service": "returns-and-disputes-service",
+  "level": "contract",
+  "environment": "local-stand-in",
+  "command": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:50:23",
+  "finished": "2026-10-15T13:50:25",
+  "tool": "recording-proxy",
+  "passed": 24,
+  "failed": 0,
+  "skipped": 1,
+  "cases": [
+    {
+      "id": "TC-01-01",
+      "name": "TC-01-01 Scope guard: the case queue is not offered in release 1",
+      "status": "passed"
+    },
+    {
+      "id": "TC-01-03",
+      "name": "TC-01-03 Scope guard: resolving or escalating a case is not offered in release 1",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-22",
+      "name": "TC-02-22 Returns and Disputes Service handles listDisputes on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-23",
+      "name": "TC-02-23 Returns and Disputes Service refuses listDisputes without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-24",
+      "name": "TC-02-24 Returns and Disputes Service handles getDispute on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-25",
+      "name": "TC-02-25 Returns and Disputes Service refuses getDispute without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-26",
+      "name": "TC-02-26 Returns and Disputes Service handles createDisputeDecision on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-27",
+      "name": "TC-02-27 Returns and Disputes Service refuses createDisputeDecision without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-28",
+      "name": "TC-02-28 createDisputeDecision refuses a reason of 9 characters and accepts 10; the accepted action writes one audit ent",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-76",
+      "name": "TC-02-76 Dispute review shows the order history before the decision",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-30",
+      "name": "TC-03-30 Returns and Disputes Service handles createRequest on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-31",
+      "name": "TC-03-31 Returns and Disputes Service refuses createRequest without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-32",
+      "name": "TC-03-32 Returns and Disputes Service handles listRequests on dev for the customer",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-33",
+      "name": "TC-03-33 TC-04-42 Returns and Disputes Service refuses listRequests without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-42",
+      "name": "TC-03-33 TC-04-42 Returns and Disputes Service refuses listRequests without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-34",
+      "name": "TC-03-34 Returns and Disputes Service handles getRequest on dev for the customer",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-35",
+      "name": "TC-03-35 TC-04-44 Returns and Disputes Service refuses getRequest without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-44",
+      "name": "TC-03-35 TC-04-44 Returns and Disputes Service refuses getRequest without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-93",
+      "name": "TC-03-93 A request for an order outside the return period is refused",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-94",
+      "name": "TC-03-94 A request within the period reaches the seller and shows its status",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-98",
+      "name": "TC-03-98 API Entry routes a call with a valid token to the owning service",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-41",
+      "name": "TC-04-41 Returns and Disputes Service handles listRequests on dev for the seller",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-43",
+      "name": "TC-04-43 Returns and Disputes Service handles getRequest on dev for the seller",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-45",
+      "name": "TC-04-45 Returns and Disputes Service handles createRequestDecision on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-46",
+      "name": "TC-04-46 Returns and Disputes Service refuses createRequestDecision without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-109",
+      "name": "TC-04-109 Accepting a request asks the Payment Service for the refund",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-118",
+      "name": "TC-04-118 API Entry refuses a call when the role does not fit the route",
+      "status": "passed"
+    }
+  ],
+  "target": "local stand-in",
+  "evidence": "real-run",
+  "exchanges": 86,
+  "operations": {
+    "createRequest": {
+      "method": "POST",
+      "path": "/v1/requests",
+      "exchanges": 20,
+      "statuses": [
+        201,
+        403,
+        401,
+        409
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-08"
+      ]
+    },
+    "listRequests": {
+      "method": "GET",
+      "path": "/v1/requests",
+      "exchanges": 6,
+      "statuses": [
+        200,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-08",
+        "SCR-14"
+      ]
+    },
+    "getRequest": {
+      "method": "GET",
+      "path": "/v1/requests/{request_id}",
+      "exchanges": 8,
+      "statuses": [
+        200,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-08",
+        "SCR-14"
+      ]
+    },
+    "createRequestDecision": {
+      "method": "POST",
+      "path": "/v1/requests/{request_id}/decisions",
+      "exchanges": 12,
+      "statuses": [
+        201,
+        409,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-14"
+      ]
+    },
+    "listDisputes": {
+      "method": "GET",
+      "path": "/v1/disputes",
+      "exchanges": 10,
+      "statuses": [
+        200,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-19"
+      ]
+    },
+    "getDispute": {
+      "method": "GET",
+      "path": "/v1/disputes/{dispute_id}",
+      "exchanges": 6,
+      "statuses": [
+        200,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-19"
+      ]
+    },
+    "createDisputeDecision": {
+      "method": "POST",
+      "path": "/v1/disputes/{dispute_id}/decisions",
+      "exchanges": 5,
+      "statuses": [
+        201,
+        403,
+        401,
+        400
+      ],
+      "violations": [
+        "createDisputeDecision POST /v1/disputes/64fa9311-0a20-4b81-bfbf-f92ab2c464be/decisions -> 400: request $.reason: shorter than minLength 10"
+      ],
+      "screens": [
+        "SCR-19"
+      ]
+    }
+  },
+  "violations": [
+    "PUT /__seed/orders_fake/58c143d5-c92b-40ae-8534-d04b7f76767c -> 204: PUT /__seed/orders_fake/58c143d5-c92b-40ae-8534-d04b7f76767c matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/fc4f7832-b879-427c-9edd-715709b1a190 -> 204: PUT /__seed/orders_fake/fc4f7832-b879-427c-9edd-715709b1a190 matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/17545c83-650c-41b4-81cc-a9db190ad129 -> 204: PUT /__seed/orders_fake/17545c83-650c-41b4-81cc-a9db190ad129 matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/1d366132-67c2-4570-b098-fdda11b3b348 -> 204: PUT /__seed/orders_fake/1d366132-67c2-4570-b098-fdda11b3b348 matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/456d7ff7-ae32-4b5f-a257-374dfb9496ec -> 204: PUT /__seed/orders_fake/456d7ff7-ae32-4b5f-a257-374dfb9496ec matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/bf17c58e-9465-4633-b77a-4bb3961e1340 -> 204: PUT /__seed/orders_fake/bf17c58e-9465-4633-b77a-4bb3961e1340 matches no operation of the OpenAPI documents",
+    "createDisputeDecision POST /v1/disputes/64fa9311-0a20-4b81-bfbf-f92ab2c464be/decisions -> 400: request $.reason: shorter than minLength 10",
+    "GET /v1/audit-entries -> 404: GET /v1/audit-entries matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/913830d9-e79c-45d7-bf27-756557eed5a8 -> 204: PUT /__seed/orders_fake/913830d9-e79c-45d7-bf27-756557eed5a8 matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/e923e972-3531-4531-8a93-c82b8afd0a4a -> 204: PUT /__seed/orders_fake/e923e972-3531-4531-8a93-c82b8afd0a4a matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/0df4c074-4232-4bce-9856-bb98dfc39491 -> 204: PUT /__seed/orders_fake/0df4c074-4232-4bce-9856-bb98dfc39491 matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/7a116c1f-ffc9-4b68-bc52-2e8adbe4a889 -> 204: PUT /__seed/orders_fake/7a116c1f-ffc9-4b68-bc52-2e8adbe4a889 matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/87d2a570-8ffc-4b61-9520-fd79ee417167 -> 204: PUT /__seed/orders_fake/87d2a570-8ffc-4b61-9520-fd79ee417167 matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/bfd904e3-08b0-449f-8479-2b27f1376549 -> 204: PUT /__seed/orders_fake/bfd904e3-08b0-449f-8479-2b27f1376549 matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/0f8cee67-2791-4ed3-8e39-f80b3ffa0f0d -> 204: PUT /__seed/orders_fake/0f8cee67-2791-4ed3-8e39-f80b3ffa0f0d matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/0e1ee1fa-0f02-4bb2-8245-4945797bfd0d -> 204: PUT /__seed/orders_fake/0e1ee1fa-0f02-4bb2-8245-4945797bfd0d matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/c912eabb-fdb2-4bc6-bf41-f546f7106b85 -> 204: PUT /__seed/orders_fake/c912eabb-fdb2-4bc6-bf41-f546f7106b85 matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/ae8c93d6-f58b-440a-809e-0e158992cf7f -> 204: PUT /__seed/orders_fake/ae8c93d6-f58b-440a-809e-0e158992cf7f matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/e291fcfb-0bb8-45ec-9fcd-cd25c0d7ded7 -> 204: PUT /__seed/orders_fake/e291fcfb-0bb8-45ec-9fcd-cd25c0d7ded7 matches no operation of the OpenAPI documents",
+    "PUT /__seed/orders_fake/b918b3ff-50e0-4e74-a438-66874fc9686b -> 204: PUT /__seed/orders_fake/b918b3ff-50e0-4e74-a438-66874fc9686b matches no operation of the OpenAPI documents"
+  ],
+  "fixtures": [
+    "qa/e2e/fixtures/recorded/createRequest.json",
+    "qa/e2e/fixtures/recorded/createRequestDecision.json",
+    "qa/e2e/fixtures/recorded/listDisputes.json",
+    "qa/e2e/fixtures/recorded/getDispute.json",
+    "qa/e2e/fixtures/recorded/createDisputeDecision.json",
+    "qa/e2e/fixtures/recorded/listRequests.json",
+    "qa/e2e/fixtures/recorded/getRequest.json"
+  ]
+}

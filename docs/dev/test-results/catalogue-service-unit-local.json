@@ -1,0 +1,107 @@
+{
+  "service": "catalogue-service",
+  "level": "unit",
+  "environment": "local",
+  "command": "node --test --test-reporter=tap \"tests/unit/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:41:19",
+  "finished": "2026-10-15T13:41:20",
+  "tool": "tap",
+  "passed": 33,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "id": "TC-02-93",
+      "name": "TC-02-93 TC-04-131 Catalogue Service step 1: the caller holds the seller role for listing changes or the operator role f",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-131",
+      "name": "TC-02-93 TC-04-131 Catalogue Service step 1: the caller holds the seller role for listing changes or the operator role f",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-94",
+      "name": "TC-02-94 TC-04-132 Catalogue Service step 2: a draft is saved with the required fields still missing; the extra category",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-132",
+      "name": "TC-02-94 TC-04-132 Catalogue Service step 2: a draft is saved with the required fields still missing; the extra category",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-95",
+      "name": "TC-02-95 TC-04-133 Catalogue Service step 3: a time-limited signed link is returned only while the listing has fewer tha",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-133",
+      "name": "TC-02-95 TC-04-133 Catalogue Service step 3: a time-limited signed link is returned only while the listing has fewer tha",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-93",
+      "name": "TC-04-93 Catalogue Service accepts the eighth photo and refuses the ninth naming the limit of 8",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-96",
+      "name": "TC-02-96 TC-04-134 Catalogue Service step 4: a listing is published only when no required field is missing, unpublishing",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-134",
+      "name": "TC-02-96 TC-04-134 Catalogue Service step 4: a listing is published only when no required field is missing, unpublishing",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-97",
+      "name": "TC-02-97 TC-04-135 Catalogue Service step 5: a removal needs a reason of at least 10 characters, hides the listing and p",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-135",
+      "name": "TC-02-97 TC-04-135 Catalogue Service step 5: a removal needs a reason of at least 10 characters, hides the listing and p",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-98",
+      "name": "TC-02-98 TC-04-136 Catalogue Service step 6: an operator adds a category with a unique name and its extra fields so new ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-136",
+      "name": "TC-02-98 TC-04-136 Catalogue Service step 6: an operator adds a category with a unique name and its extra fields so new ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-99",
+      "name": "TC-02-99 TC-04-137 Catalogue Service failure handling: when an event cannot be published the change is kept and the even",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-137",
+      "name": "TC-02-99 TC-04-137 Catalogue Service failure handling: when an event cannot be published the change is kept and the even",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-90",
+      "name": "TC-04-90 Catalogue Service refuses a draft from a seller who is not approved and stores nothing",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-91",
+      "name": "TC-04-91 Catalogue Service lists the required fields still missing and keeps publication refused",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-95",
+      "name": "TC-04-95 Catalogue Service refuses a photo of a type that is not accepted and issues no link",
+      "status": "passed"
+    }
+  ],
+  "target": "local",
+  "evidence": "real-run"
+}

@@ -1,0 +1,208 @@
+{
+  "service": "settlement-service",
+  "level": "contract",
+  "environment": "local-stand-in",
+  "command": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:49:34",
+  "finished": "2026-10-15T13:49:36",
+  "tool": "recording-proxy",
+  "passed": 17,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "id": "TC-01-66",
+      "name": "TC-01-66 TC-03-161 Settlement Service works with its real dependencies on dev: a commission change, a fee preview and a ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-161",
+      "name": "TC-01-66 TC-03-161 Settlement Service works with its real dependencies on dev: a commission change, a fee preview and a ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-18",
+      "name": "TC-02-18 Settlement Service handles listCommissions on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-19",
+      "name": "TC-02-19 TC-04-36 Settlement Service refuses listCommissions without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-36",
+      "name": "TC-02-19 TC-04-36 Settlement Service refuses listCommissions without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-20",
+      "name": "TC-02-20 Settlement Service handles createCommission on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-21",
+      "name": "TC-02-21 Settlement Service refuses createCommission without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-65",
+      "name": "TC-02-65 A reason of 9 characters is refused and 10 is accepted",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-66",
+      "name": "TC-02-66 A new rate applies to later orders only: the first order keeps its fixed rate",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-33",
+      "name": "TC-04-33 Settlement Service handles getFeePreview on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-34",
+      "name": "TC-04-34 Settlement Service refuses getFeePreview without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-35",
+      "name": "TC-04-35 Settlement Service handles listCommissions on dev for the seller",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-37",
+      "name": "TC-04-37 Settlement Service handles listPayoutStatements on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-38",
+      "name": "TC-04-38 Settlement Service refuses listPayoutStatements without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-39",
+      "name": "TC-04-39 Settlement Service handles getPayoutStatement on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-40",
+      "name": "TC-04-40 Settlement Service refuses getPayoutStatement without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-110",
+      "name": "TC-04-110 A payout statement uses the commission fixed on each order",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-113",
+      "name": "TC-04-113 Fee preview refuses a price of zero or below",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-119",
+      "name": "TC-04-119 API Entry applies the rate limit with a retry hint",
+      "status": "passed"
+    }
+  ],
+  "target": "local stand-in",
+  "evidence": "real-run",
+  "exchanges": 1073,
+  "operations": {
+    "getFeePreview": {
+      "method": "GET",
+      "path": "/v1/fee-previews/{price}",
+      "exchanges": 7,
+      "statuses": [
+        200,
+        403,
+        401,
+        400
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-22"
+      ]
+    },
+    "listCommissions": {
+      "method": "GET",
+      "path": "/v1/commissions",
+      "exchanges": 1036,
+      "statuses": [
+        200,
+        401,
+        403,
+        429
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-16",
+        "SCR-22"
+      ]
+    },
+    "createCommission": {
+      "method": "POST",
+      "path": "/v1/commissions",
+      "exchanges": 13,
+      "statuses": [
+        201,
+        403,
+        401,
+        400
+      ],
+      "violations": [
+        "createCommission POST /v1/commissions -> 400: request $.reason: shorter than minLength 10"
+      ],
+      "screens": [
+        "SCR-16"
+      ]
+    },
+    "listPayoutStatements": {
+      "method": "GET",
+      "path": "/v1/payout-statements",
+      "exchanges": 3,
+      "statuses": [
+        200,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-15"
+      ]
+    },
+    "getPayoutStatement": {
+      "method": "GET",
+      "path": "/v1/payout-statements/{statement_id}",
+      "exchanges": 7,
+      "statuses": [
+        200,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-15"
+      ]
+    }
+  },
+  "violations": [
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "createCommission POST /v1/commissions -> 400: request $.reason: shorter than minLength 10",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents",
+    "POST /__event -> 204: POST /__event matches no operation of the OpenAPI documents"
+  ],
+  "fixtures": [
+    "qa/e2e/fixtures/recorded/listCommissions.json",
+    "qa/e2e/fixtures/recorded/createCommission.json",
+    "qa/e2e/fixtures/recorded/getFeePreview.json",
+    "qa/e2e/fixtures/recorded/getPayoutStatement.json",
+    "qa/e2e/fixtures/recorded/listPayoutStatements.json"
+  ]
+}

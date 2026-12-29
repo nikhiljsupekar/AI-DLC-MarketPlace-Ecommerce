@@ -1,0 +1,14 @@
+{
+  "name": "infra-inventory-service",
+  "kind": "infrastructure",
+  "service": "inventory-service",
+  "environments": [
+    "dev",
+    "test",
+    "perf",
+    "stage",
+    "prod"
+  ],
+  "cloud": "GCP",
+  "tool": "Terraform"
+}

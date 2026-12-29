@@ -1,0 +1,26 @@
+{
+  "operationId": "deleteCartItem",
+  "method": "DELETE",
+  "path": "/v1/carts/a2efdd2c-3bf7-4be5-b38e-298465cf2448/items/cf5ebe2c-0b84-47ca-b745-5541ceab9258",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57201",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 204,
+  "response": {
+    "headers": {},
+    "body": null
+  },
+  "recorded_from": "ordering-service",
+  "environment": "local-stand-in"
+}

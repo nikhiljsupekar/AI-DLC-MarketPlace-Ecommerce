@@ -1,0 +1,14 @@
+{
+  "name": "infra-image-store",
+  "kind": "infrastructure",
+  "service": "image-store",
+  "environments": [
+    "dev",
+    "test",
+    "perf",
+    "stage",
+    "prod"
+  ],
+  "cloud": "GCP",
+  "tool": "Terraform"
+}

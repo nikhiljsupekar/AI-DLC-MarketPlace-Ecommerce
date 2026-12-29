@@ -1,0 +1,127 @@
+{
+  "service": "storefront-web",
+  "level": "unit",
+  "environment": "local",
+  "command": "npm test",
+  "exit_code": 0,
+  "started": "2026-10-14T20:14:05",
+  "finished": "2026-10-14T20:14:08",
+  "tool": "tap",
+  "passed": 71,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "id": "TC-03-162",
+      "name": "tests/unit/app.test.jsx > Storefront Web algorithm > TC-03-162 step 1: the address resolves to a storefront screen and a",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-162",
+      "name": "tests/unit/app.test.jsx > Storefront Web algorithm > TC-03-162 step 1: an unknown address shows the page not found state",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-163",
+      "name": "tests/unit/app.test.jsx > Storefront Web algorithm > TC-03-163 step 2: the screen asks the API with the session token an",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-164",
+      "name": "tests/unit/app.test.jsx > Storefront Web design system > TC-03-164 step 3: the styles use the tokens of the design syste",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-166",
+      "name": "tests/unit/app.test.jsx > Storefront Web design system > TC-03-166 step 5: the empty state shows when the data set is em",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-167",
+      "name": "tests/unit/app.test.jsx > Storefront Web design system > TC-03-167 failure handling: a failed request shows what happene",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-40",
+      "name": "tests/unit/browse.test.jsx > SCR-01 Browse by category > TC-03-40 Browse by category: the empty state is shown with a wa",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-41",
+      "name": "tests/unit/browse.test.jsx > SCR-01 Browse by category > TC-03-41 Browse by category: the error state is shown with a re",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-45",
+      "name": "tests/unit/browse.test.jsx > SCR-02 Search, filter and sort > TC-03-45 Search, filter and sort: the empty state is shown",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-46",
+      "name": "tests/unit/browse.test.jsx > SCR-02 Search, filter and sort > TC-03-46 Search, filter and sort: the error state is shown",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-164",
+      "name": "tests/unit/browse.test.jsx > product cards > TC-03-164 prices come from one currency setting and show image, title, pric",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-59",
+      "name": "tests/unit/orders.test.jsx > SCR-07 Track an order > TC-03-59 Track an order: the empty state is shown with a way forwar",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-60",
+      "name": "tests/unit/orders.test.jsx > SCR-07 Track an order > TC-03-60 Track an order: the error state is shown with a retry and ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-62",
+      "name": "tests/unit/orders.test.jsx > SCR-08 Request a cancellation or return > TC-03-62 Request a cancellation or return: the er",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-64",
+      "name": "tests/unit/orders.test.jsx > SCR-09 Rate a purchase > TC-03-64 Rate a purchase: the error state is shown with the reason",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-49",
+      "name": "tests/unit/shopping.test.jsx > SCR-03 Product page > TC-03-49 Product page: the error state is shown with a retry and no",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-51",
+      "name": "tests/unit/shopping.test.jsx > SCR-04 Cart > TC-03-51 Cart: the empty state is shown with a way forward and no error # t",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-52",
+      "name": "tests/unit/shopping.test.jsx > SCR-04 Cart > TC-03-52 Cart: the error state is shown with a retry and no internal detail",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-54",
+      "name": "tests/unit/shopping.test.jsx > SCR-05 Create an account and sign in > TC-03-54 Create an account and sign in: the error ",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-57",
+      "name": "tests/unit/shopping.test.jsx > SCR-06 Check out and pay > TC-03-57 Check out and pay: the error state is shown with a re",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-165",
+      "name": "tests/unit/shopping.test.jsx > SCR-06 Check out and pay > TC-03-165 at checkout the order summary is shown and the custo",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-165",
+      "name": "tests/unit/shopping.test.jsx > SCR-06 Check out and pay > TC-03-165 on return the order status is read from the Ordering",
+      "status": "passed"
+    }
+  ],
+  "target": "local",
+  "evidence": "real-run"
+}

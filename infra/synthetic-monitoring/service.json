@@ -1,0 +1,13 @@
+{
+  "name": "infra-synthetic-monitoring",
+  "kind": "infrastructure",
+  "service": "synthetic-monitoring",
+  "environments": [
+    "stage",
+    "prod"
+  ],
+  "cloud": "GCP",
+  "tool": "Terraform",
+  "owner": "devops",
+  "state": "gcs"
+}

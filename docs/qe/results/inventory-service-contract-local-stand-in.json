@@ -1,0 +1,108 @@
+{
+  "service": "inventory-service",
+  "level": "contract",
+  "environment": "local-stand-in",
+  "command": "node --test --test-reporter=tap \"tests/integration/**/*.test.mjs\"",
+  "exit_code": 0,
+  "started": "2026-10-15T13:49:20",
+  "finished": "2026-10-15T13:49:21",
+  "tool": "recording-proxy",
+  "passed": 5,
+  "failed": 0,
+  "skipped": 3,
+  "cases": [
+    {
+      "id": "TC-01-30",
+      "name": "TC-01-30 TC-02-124 Inventory Service works with its real dependencies on dev: a stock change is stored and the availabil",
+      "status": "passed"
+    },
+    {
+      "id": "TC-02-124",
+      "name": "TC-01-30 TC-02-124 Inventory Service works with its real dependencies on dev: a stock change is stored and the availabil",
+      "status": "passed"
+    },
+    {
+      "id": "TC-03-88",
+      "name": "TC-03-88 Only one of 100 simultaneous orders for the last unit succeeds",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-23",
+      "name": "TC-04-23 Inventory Service handles getStock on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-24",
+      "name": "TC-04-24 Inventory Service refuses getStock without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-25",
+      "name": "TC-04-25 Inventory Service handles updateStock on dev",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-26",
+      "name": "TC-04-26 Inventory Service refuses updateStock without the right role or token",
+      "status": "passed"
+    },
+    {
+      "id": "TC-04-100",
+      "name": "TC-04-100 Stock of zero blocks ordering",
+      "status": "skipped"
+    },
+    {
+      "id": "TC-04-101",
+      "name": "TC-04-101 Stock is never set below the reserved units",
+      "status": "skipped"
+    }
+  ],
+  "target": "local stand-in",
+  "evidence": "real-run",
+  "exchanges": 16,
+  "operations": {
+    "getStock": {
+      "method": "GET",
+      "path": "/v1/stocks/{listing_id}",
+      "exchanges": 6,
+      "statuses": [
+        200,
+        403,
+        401
+      ],
+      "violations": [],
+      "screens": [
+        "SCR-12"
+      ]
+    },
+    "updateStock": {
+      "method": "PUT",
+      "path": "/v1/stocks/{listing_id}",
+      "exchanges": 5,
+      "statuses": [
+        200,
+        400,
+        403,
+        401
+      ],
+      "violations": [
+        "updateStock PUT /v1/stocks/4de3df0d-9d69-48cb-9065-8376c763c6b8 -> 400: request $.stock_quantity: below minimum 0"
+      ],
+      "screens": [
+        "SCR-12"
+      ]
+    }
+  },
+  "violations": [
+    "PUT /__seed/stocks/4de3df0d-9d69-48cb-9065-8376c763c6b8 -> 204: PUT /__seed/stocks/4de3df0d-9d69-48cb-9065-8376c763c6b8 matches no operation of the OpenAPI documents",
+    "updateStock PUT /v1/stocks/4de3df0d-9d69-48cb-9065-8376c763c6b8 -> 400: request $.stock_quantity: below minimum 0",
+    "PUT /__seed/stocks/2087ccbb-a71e-489f-86c5-7d2373ad33cc -> 204: PUT /__seed/stocks/2087ccbb-a71e-489f-86c5-7d2373ad33cc matches no operation of the OpenAPI documents",
+    "PUT /__seed/stocks/090591d4-f188-4472-9011-f2a64fa14d7f -> 204: PUT /__seed/stocks/090591d4-f188-4472-9011-f2a64fa14d7f matches no operation of the OpenAPI documents",
+    "PUT /__seed/stocks/92354eec-48d4-43ea-b458-90836f94d3f6 -> 204: PUT /__seed/stocks/92354eec-48d4-43ea-b458-90836f94d3f6 matches no operation of the OpenAPI documents",
+    "PUT /__seed/stocks/a057a1a2-f7b0-4645-b4fb-afaf14faf089 -> 204: PUT /__seed/stocks/a057a1a2-f7b0-4645-b4fb-afaf14faf089 matches no operation of the OpenAPI documents"
+  ],
+  "fixtures": [
+    "qa/e2e/fixtures/recorded/updateStock.json",
+    "qa/e2e/fixtures/recorded/getStock.json"
+  ]
+}

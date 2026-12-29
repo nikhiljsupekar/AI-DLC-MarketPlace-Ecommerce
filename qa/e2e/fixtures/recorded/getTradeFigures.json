@@ -1,0 +1,36 @@
+{
+  "operationId": "getTradeFigures",
+  "method": "GET",
+  "path": "/v1/trade-figures/2026-10",
+  "query": "",
+  "request": {
+    "headers": {
+      "host": "127.0.0.1:57391",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "authorization": "[redacted]",
+      "accept-language": "*",
+      "sec-fetch-mode": "cors",
+      "user-agent": "node",
+      "accept-encoding": "gzip, deflate"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "period": "2026-10",
+      "completed_orders": 0,
+      "active_sellers": 0,
+      "new_listings": 0,
+      "repeat_customers": 0,
+      "open_disputes": 0,
+      "generated_at": "2026-10-15T08:19:07.977Z"
+    }
+  },
+  "recorded_from": "audit-and-insight-service",
+  "environment": "local-stand-in"
+}
